@@ -705,7 +705,7 @@ body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!impor
   function scrim(x,y0,y1,c0,c1){var g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0));}
   function ls(x,v){if('letterSpacing' in x)x.letterSpacing=v;}
   function wlogo(x,px,py,w){if(logoW.complete&&logoW.naturalWidth)x.drawImage(logoW,px,py,w,w*190/848);}
-  function nameAt(x,rx,ry,rw,rh,alpha,dark,left){var s=Math.min(rw/LW,rh/LH),w=LW*s,h=LH*s,ox=left?rx:rx+(rw-w)/2,oy=ry+(rh-h)/2;drawNameLayout(x,ox,oy,s,alpha,{solid:true,trace:false,dark:dark});x.drawImage(ink,ox,oy,w,h);}
+  function nameAt(x,rx,ry,rw,rh,alpha,dark,left){var s=Math.min(rw/LW,rh/LH),w=LW*s,h=LH*s,ox=rx+(rw-w)/2,   /* always centred */oy=ry+(rh-h)/2;drawNameLayout(x,ox,oy,s,alpha,{solid:true,trace:false,dark:dark});x.drawImage(ink,ox,oy,w,h);}
   var TAG_EN="Take Taiwan's Zhuyin home";
   function sty0(x){ // minimal white: a quiet white card
     bgFill(x,0,0,W,H);if(photo){scrim(x,0,320,'rgba(20,18,19,.35)','rgba(20,18,19,0)');wlogo(x,M,92,300);}else if(logoD.complete&&logoD.naturalWidth)x.drawImage(logoD,M,92,300,300*190/848);
@@ -775,7 +775,7 @@ body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!impor
   }
   function sty6(x){ // collage: a tilted instant photo taped onto the paper
     paperBg(x,W,H,true);x.drawImage(logoD,M,72,240,240*190/848);
-    var pw=760,ph=820,cx=W/2+10,cy=650;
+    var pw=760,ph=820,cx=W/2,cy=650;
     x.save();x.translate(cx,cy);x.rotate(-3.5*Math.PI/180);
     x.save();x.shadowColor='rgba(57,53,54,.25)';x.shadowBlur=40;x.shadowOffsetY=16;x.fillStyle='#fff';x.fillRect(-pw/2,-ph/2,pw,ph);x.restore();
     bgFill(x,-pw/2+28,-ph/2+28,pw-56,ph-150);

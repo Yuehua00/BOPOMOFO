@@ -1063,8 +1063,8 @@ main{overflow-x:clip}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
   body>*:not(#printSheet){display:none!important}
-  #printSheet{display:block!important}
-  #printSheet img{display:block;width:100vw;height:100vh;object-fit:contain}
+  #printSheet{display:block!important;width:100vw;height:99vh;overflow:hidden;page-break-after:avoid;break-after:avoid;page-break-inside:avoid}
+  #printSheet img{display:block;width:100%;height:100%;object-fit:contain}
 }
 .sy-say.on svg{fill:#fff;stroke:#fff}
 
@@ -2503,10 +2503,10 @@ C.merch.forEach((p, i) => {
   };
 
   // ---- print: the pattern on a photo card (300 dpi), name + Zhuyin underneath ----
-  // Paper defaults to 4×6 in (10×15 cm) photo paper; add ?paper=a6 / 5x7 / 3x5 / a4 to the address to change it.
+  // Paper defaults to A5 (148×210 mm); add ?paper=4x6 / a6 / 5x7 / 3x5 / a4 to the address to change it.
   // At the venue, open the site in Chrome started with --kiosk-printing so this prints straight away, no dialog.
-  const PAPERS = {'4x6': [101.6, 152.4, '4in 6in'], '5x7': [127, 177.8, '5in 7in'], '3x5': [89, 127, '89mm 127mm'], a6: [105, 148, 'A6'], a4: [210, 297, 'A4']};
-  const PAPER = PAPERS[(new URLSearchParams(location.search).get('paper') || '').toLowerCase()] || PAPERS['4x6'];
+  const PAPERS = {'4x6': [101.6, 152.4, '4in 6in'], '5x7': [127, 177.8, '5in 7in'], '3x5': [89, 127, '89mm 127mm'], a5: [148, 210, 'A5'], a6: [105, 148, 'A6'], a4: [210, 297, 'A4']};
+  const PAPER = PAPERS[(new URLSearchParams(location.search).get('paper') || '').toLowerCase()] || PAPERS.a5;
   const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
   async function sheetBlob() {
     const px = mm => Math.round(mm / 25.4 * 300), W = px(PAPER[0]), H = px(PAPER[1]);
