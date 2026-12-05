@@ -313,6 +313,8 @@ body.en #lead{order:2;font-size:.8rem}
 body.en .heroart,body.en .tones{order:3}
 body.en .card h2 em{grid-row:1;font-family:var(--en);font-weight:600;font-size:1.15rem;color:var(--ink);line-height:1.2}
 body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!important;color:var(--muted);letter-spacing:0!important;transform:none!important}
+/* English mode is English only: no Chinese helper text */
+body.en .zhw,body.en .zhw-only,body.en h1 #ttlZh,body.en #lead,body.en .card h2 .tt{display:none!important}
 </style>
 
 <div class="float" id="float" aria-hidden="true"></div>
@@ -347,7 +349,7 @@ body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!impor
     <div class="zref" id="zref" aria-live="polite"></div>
     <div class="pad" id="pad"><canvas id="guides" width="930" height="758"></canvas><canvas id="ink" class="ink" width="930" height="758" aria-label="手寫區"></canvas><div class="padcover" id="padCover" role="button" tabindex="0" aria-label="點一下開始書寫">點一下開始書寫<small>Tap to start writing</small></div></div>
     <div class="tools">
-      <div class="grp"><span class="lbl">筆色 Pen colour</span><div class="pens" id="pens" role="group" aria-label="筆色"></div></div>
+      <div class="grp"><span class="lbl">筆色 <small>Pen colour</small></span><div class="pens" id="pens" role="group" aria-label="筆色"></div></div>
       <div class="acts">
         <button class="btn alt sm" id="btnUndo" type="button" disabled>返回上一筆<small>Undo last stroke</small></button>
         <button class="btn alt sm" id="btnRedo" type="button" disabled>重做<small>Redo</small></button>
@@ -357,8 +359,8 @@ body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!impor
     </div>
     <p class="hint" style="margin-top:6px">注音符號表（點一下會念出發音）<span class="en2">Zhuyin chart (tap a symbol to hear it)</span></p>
     <div class="chart" aria-label="注音符號對照">
-      <p>聲母 Initials</p><div id="chInit"></div>
-      <p>介音・韻母 Medials & Finals</p><div id="chFin"></div>
+      <p>聲母 <small>Initials</small></p><div id="chInit"></div>
+      <p>介音・韻母 <small>Medials &amp; Finals</small></p><div id="chFin"></div>
     </div>
     <p class="hint" id="sayMsg" aria-live="polite" style="min-height:1.7em;color:var(--ink);font-weight:700"></p>
   </section>
@@ -457,9 +459,9 @@ body.en .card h2 .tt{grid-row:2;font-size:.78rem!important;font-weight:400!impor
     <div class="dots4" aria-hidden="true"><i style="--c:var(--grey);--dl:0s"></i><i style="--c:var(--teal);--dl:.15s"></i><i style="--c:var(--pink);--dl:.3s"></i><i style="--c:var(--gold);--dl:.45s"></i></div>
     <p class="cta">喜歡這個計畫嗎？<small>Enjoy the project? Follow or support us.</small></p>
     <div class="links">
-      <a class="site ig" href="https://www.instagram.com/bopomofo.ntnu/" target="_blank" rel="noopener"><span class="t">追蹤 Instagram</span><small>@bopomofo.ntnu</small></a>
-      <a class="site" href="https://yuehua00.github.io/BOPOMOFO/" target="_blank" rel="noopener"><span class="t">看完整 BOPOMOFO 網站</span><small>Visit the full site</small></a>
-      <a class="site" href="https://www.instagram.com/bopomofo.ntnu/" target="_blank" rel="noopener" style="background:var(--teal)"><span class="t">贊助支持</span><small>Support us</small></a>
+      <a class="site ig" href="https://www.instagram.com/bopomofo.ntnu/" target="_blank" rel="noopener"><span class="t"><span class="zhw-only">追蹤 Instagram</span></span><small>@bopomofo.ntnu</small></a>
+      <a class="site" href="https://yuehua00.github.io/BOPOMOFO/" target="_blank" rel="noopener"><span class="t"><span class="zhw-only">看完整 BOPOMOFO 網站</span></span><small>Visit the full site</small></a>
+      <a class="site" href="https://www.instagram.com/bopomofo.ntnu/" target="_blank" rel="noopener" style="background:var(--teal)"><span class="t"><span class="zhw-only">贊助支持</span></span><small>Support us</small></a>
     </div>
     <hr>
     <dl class="kv">
