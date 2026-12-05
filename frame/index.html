@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NEZBNVBRVF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEZBNVBRVF',{page_title:'注音打卡框 Zhuyin frame'});</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* in-page camera */
 .cam{position:fixed;inset:0;z-index:200;background:#111;display:flex;flex-direction:column}
 .cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#111}
@@ -49,7 +49,8 @@ a{color:var(--ink);text-underline-offset:3px}a:hover{color:var(--pink)}
 @keyframes logoIn{from{opacity:0;transform:translateX(-18px) scale(.9)}}
 
 /* ---- title + copy motion ---- */
-h1{margin:0;font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.25;font-weight:900;text-wrap:balance}
+h1{margin:0;font-size:clamp(1.9rem,8vw,2.5rem);line-height:2;font-weight:900;text-wrap:balance}   /* leading = one full character */
+h1 #ttlEn{line-height:1.5}
 h1 .ch{display:inline-block;animation:fadeIn .9s ease both;animation-delay:calc(var(--n)*70ms + .2s)}
 @keyframes hop{0%{opacity:0;transform:translateY(.7em) rotate(-14deg)}100%{opacity:1;transform:none}}
 @keyframes wave{0%,22%,100%{transform:none;color:var(--ink)}8%{transform:translateY(-.26em) rotate(-7deg);color:var(--c)}14%{transform:translateY(.03em);color:var(--c)}}
@@ -920,9 +921,17 @@ body.en .zhw,body.en .zhw-only,body.en h1 #ttlZh,body.en #lead,body.en .card h2 
   // ---- stats: anonymous events + opt-in image upload to a Google Sheet backend (off while TRACK_URL is empty) ----
   var VID=(function(){try{var k='bpmf_vid',v=localStorage.getItem(k);if(!v){v='v'+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem(k,v);}return v;}catch(e){return 'v'+Math.random().toString(36).slice(2,10);}})();
   function track(ev,meta){
+    try{if(typeof window.gtag==='function')window.gtag('event',ev,meta?{detail:String(meta).slice(0,90)}:{});}catch(e){}
     if(!TRACK_URL)return;
     try{fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'event',id:VID,event:ev,meta:meta||'',ua:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'})});}catch(e){}
   }
+  // click tracking: every link (where it goes) and every button (which one) is counted in Google Analytics
+  document.addEventListener('click',function(e){
+    var t=e.target.closest&&e.target.closest('a[href],button');if(!t||typeof window.gtag!=='function')return;
+    var label=(t.getAttribute('aria-label')||t.textContent||'').replace(/\s+/g,' ').trim().slice(0,60);
+    try{if(t.tagName==='A')window.gtag('event','link_click',{link_url:t.href,link_text:label,outbound:t.host!==location.host});
+    else window.gtag('event','button_click',{button_id:t.id||'',button_text:label});}catch(err){}
+  },true);
   var pendingData=null,uploaded=false;
   function onImageMade(){
     uploaded=false;pendingData=null;$('upConsent').checked=false;$('upMsg').textContent='';

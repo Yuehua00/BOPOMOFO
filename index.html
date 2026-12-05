@@ -337,7 +337,9 @@ body.grid-on .grid-bg{opacity:1}
 .chip:hover .in,.chip:focus-visible .in{box-shadow:0 14px 30px -12px rgba(57,53,54,.45)}
 .chip:hover .z{animation:wob .6s var(--spring)}
 .chip.f:hover .in::before{transform:rotate(90deg)}
-.chip.hl .in{outline:4px solid var(--pink);outline-offset:4px}
+.chip{outline:none;-webkit-tap-highlight-color:transparent}
+.field.hlon .chip:not(.hl) .in{opacity:.28}
+.chip .in{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .3s}
 .chip.enter .in{animation:chipIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*20ms)}
 @keyframes chipIn{from{transform:scale(0) rotate(-60deg)}}
 @keyframes bob{to{translate:0 -6px}}
@@ -388,12 +390,26 @@ body.grid-on .grid-bg{opacity:1}
 .dr-illus .var img{width:100%;filter:none;animation:none}
 @keyframes pickUp{from{transform:translateY(30px) scale(.8) rotate(-8deg);opacity:0}}
 .dr-img .ph{aspect-ratio:4/3}
+.dr-slot{margin-top:2rem}.dr-slot .ph{aspect-ratio:4/3}
+.dr-spread{margin-top:2rem}
+.dr-spread .sp{display:grid;grid-template-columns:1fr 1fr;box-shadow:0 10px 24px -12px rgba(57,53,54,.35);cursor:zoom-in}
+.dr-spread .sp img{display:block;width:100%;height:auto}
+.dr-spread .sp img:first-child{box-shadow:inset -8px 0 10px -8px rgba(0,0,0,.25)}
+.dr-spread .ph{aspect-ratio:1.41}
+.dr-spread .cap{margin:.6rem 0 0;font-size:.75rem;color:var(--muted);text-align:center}
 .dr-txt{margin-top:2rem}
 .dr-txt p{margin:0 0 1rem;line-height:1.9}
 .dr-txt p.en{font-family:var(--en);font-size:.9rem;color:var(--muted);line-height:1.65}
-.dr-motif{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.75rem;border-top:1px dashed var(--line)}
-.dr-motif .g{width:72px;height:72px;flex:none;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
-.dr-motif p{margin:0;font-size:.88rem;color:var(--muted)}
+.dr-motif{margin-top:2rem;padding-top:1.75rem;border-top:1px dashed var(--line);text-align:center}
+.dr-motif .lbl{margin:0 0 1.1rem;font-size:.8rem;font-weight:700;color:var(--ink)}
+.dr-motif .lbl span{font-family:var(--en);font-weight:400;color:var(--muted);margin-left:.35rem}
+.dr-motif .eqn{display:flex;align-items:center;justify-content:center;gap:.6rem;margin:0 0 1.1rem}
+.dr-motif .eqn b{position:relative;width:48px;height:48px;display:grid;place-items:center;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line);font-size:1.45rem;font-weight:900;color:var(--ink)}
+.dr-motif .eqn b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--c)}
+.dr-motif .eqn b.on{background:var(--c);color:#fff;box-shadow:none}
+.dr-motif .eqn i{font-style:normal;font-family:var(--en);font-size:1rem;color:var(--muted)}
+.dr-motif .g{width:76px;height:76px;flex:none;margin-left:.1rem;background:var(--c);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.dr-motif p{margin:0;font-size:.85rem;color:var(--muted)}
 .dr-actions{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:.6rem;margin-top:2rem}
 .dr-actions .btn{justify-content:center;text-align:center;width:100%;padding-inline:.6rem;white-space:nowrap;font-size:.92rem}
 @media (max-width:640px){
@@ -531,7 +547,8 @@ body.grid-on .grid-bg{opacity:1}
 .ps:hover{transform:translateY(-2px)}
 .ps[aria-pressed="true"]::before{transform:none}
 .pv{position:relative}
-.pv canvas{width:100%;display:block;aspect-ratio:4/3;background:var(--ground)}
+.pv canvas{width:100%;display:block;aspect-ratio:1/1;background:var(--ground)}
+.pv-tabs{display:none!important}   /* product mock-ups retired: the preview is the printed fabric itself */
 .pv-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
 @media (max-width:820px){#symBtns{display:grid;grid-template-columns:repeat(4,1fr)}#symBtns .sym-g{grid-column:1/-1}#symBtns .sbtn{width:100%;padding-left:.2rem;padding-right:.2rem;text-align:center;align-items:center;justify-content:center}#symBtns .sbtn[data-k=oct],#symBtns .sbtn[data-k=octdrop]{grid-column:span 2}#symBtns [hidden]{display:none}}   /* phones: repeat styles on the same four-column grid; the two eight-way ones split the row */
 @media (max-width:820px){.pv-tabs{display:grid;grid-template-columns:repeat(4,1fr)}.pv-tabs .sbtn{width:100%;padding-left:.2rem;padding-right:.2rem;text-align:center;align-items:center;justify-content:center}}   /* phones: four equal tabs, as wide as the preview */
@@ -844,7 +861,7 @@ main>section.pre-rule::before{--rule:0}
 
 /* preview stays in view while you adjust the controls below it */
 #pv{position:sticky;top:calc(72px + env(safe-area-inset-top,0px));z-index:6;border-radius:14px;box-shadow:0 10px 24px -18px rgba(57,53,54,.45)}
-@media (max-width:900px){#pv{top:calc(62px + env(safe-area-inset-top,0px));aspect-ratio:16/10}}
+@media (max-width:900px){#pv{top:calc(62px + env(safe-area-inset-top,0px));aspect-ratio:1/1}}
 
 /* pull-down-to-close for every pop-up card: a small grab bar hints at it */
 .pull-bar{position:absolute;left:50%;top:7px;width:38px;height:4px;border-radius:2px;background:rgba(57,53,54,.22);transform:translateX(-50%);z-index:5;pointer-events:none}
@@ -1800,7 +1817,7 @@ function renderField(enter) {
   const c = C.categories[catIdx], mobile = innerWidth <= 820;
   const pos = layout(c.items.length, mobile);
   field.innerHTML = '';
-  field.style.setProperty('--c', COL[c.color]);
+  field.style.setProperty('--c', COL[c.color]); field.classList.toggle('hlon', !!highlight);
   c.items.forEach((it, i) => {
     const b = el('button', 'chip f' + (enter && !RM ? ' enter' : '') + (highlight && highlight.has(it.z) ? ' hl' : ''));
     const w = mobile ? 21 : 16;
@@ -1876,12 +1893,12 @@ function openDrawer(ci, ii) {
   const motif = C.motifs.find(m => m.letters.includes(it.z));
   drBody.innerHTML = `
     <div class="dr-hero"><div class="dr-z">${it.z}</div><div>${bpmfTitle(it)}<div class="py">${(it.zhuyin || '').trim().split(/\s+/).map(zy2py).join(' ')}</div><div class="e">${it.en || ''}</div></div></div>
-    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : ''}
-    <div class="dr-img">${it.featured
-      ? `<img src="assets/book/${String(it.page).padStart(2,'0')}.jpg" alt="${it.word} 讀本內頁" data-page="${it.page}" title="點擊放大">`
-      : (it.illustration ? '' : `<div class="ph"><div><b>插畫待補</b>Illustration placeholder<br>${it.word}</div></div>`)}</div>
     <div class="dr-txt">${it.zh ? `<p>${it.zh}</p><p class="en">${it.enDesc || ''}</p>` : `<p style="color:var(--muted)">${ci === 3 ? '這件插畫收錄在「挑一樣臺灣味」，文化介紹與英文說明待補。<span class="te">Part of the illustration pile — story coming soon.</span>' : `此詞彙已列入「${c.glyph}」詞彙表，文化介紹、插畫與英文說明待補。<span class="te">Listed under ${c.en}; story and illustration coming soon.</span>`}</p>`}</div>
-    ${motif ? `<div class="dr-motif"><span class="g"></span><p>對應圖騰 Motif：<b style="color:var(--ink)">${motif.letters.join(' + ')}</b><br>「${it.z}」與外型相似的符號融合成這組單位圖形。<span class="te">${it.z} fuses with look-alike symbols into this unit motif.</span></p></div>` : ''}
+    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : `<div class="dr-slot"><div class="ph"><div><b>插畫待補</b>Illustration coming soon<br>${it.word}</div></div></div>`}
+    <div class="dr-spread">${it.featured
+      ? `<div class="sp">${[it.page, it.page + 1].map(pg => `<img src="assets/book/${String(pg).padStart(2,'0')}.jpg" alt="${it.word} 讀本第 ${pg} 頁" data-page="${it.page}" title="點擊放大" onerror="this.remove()">`).join('')}</div><p class="cap">讀本跨頁<span class="te">Book spread · tap to zoom</span></p>`
+      : `<div class="ph"><div><b>跨頁設計待補</b>Book spread coming soon<br>${it.word}</div></div>`}</div>
+    ${motif ? `<div class="dr-motif"><p class="lbl">對應圖騰<span>Motif</span></p><div class="eqn" aria-label="${motif.letters.join(' + ')}">${motif.letters.map(l => `<b class="${l === it.z ? 'on' : ''}">${l}</b>`).join('<i>+</i>')}<i>=</i><span class="g"></span></div><p>「${it.z}」與外型相似的符號融合成這組單位圖形。<span class="te">${it.z} fuses with look-alike symbols into this unit motif.</span></p></div>` : ''}
     <div class="dr-actions">${it.featured ? `<button class="btn" data-go="${it.page}"><span>翻到讀本這頁 →<span class="te">Open in reader</span></span></button>` : ''}<button class="btn ghost" data-lab="${it.z}"><span>拿「${it.z}」去玩印花<span class="te">Make a pattern with ${it.z}</span></span></button></div>`;
   $('#drPrev').disabled = ii === 0; $('#drNext').disabled = ii === CATS[ci].items.length - 1;
   drBody.scrollTop = 0;
@@ -1897,7 +1914,7 @@ drBody.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'), l = e.target.closest('[data-lab]'), im = e.target.closest('img[data-page]');
   if (g) { closeDrawer(); goPage(+g.dataset.go); document.getElementById('book').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
   if (l) { closeDrawer(); labAddLetter(l.dataset.lab); document.getElementById('lab').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
-  if (im) openZoom([+im.dataset.page]);
+  if (im) openZoom([+im.dataset.page, +im.dataset.page + 1]);
 });
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (zoom.classList.contains('open')) closeZoom(); else if (drawer.classList.contains('open')) closeDrawer(); }
@@ -2303,7 +2320,8 @@ function drawEditor() {
 }
 function drawPreview() {
   const r = pv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
-  const W = Math.round(r.width * dpr), H = Math.round(r.width * .75 * dpr); if (!W) return;
+  const W = Math.round(r.width * dpr), H = W; if (!W) return;   // square, like the printed swatch
+  L.product = 'swatch';
   pv.width = W; pv.height = H; const x = pv.getContext('2d');
   const pat = makePattern(x, L.scale);
   const k = dpr * r.width / 400; // product drawings in a 400×300 space
@@ -3313,6 +3331,8 @@ C.merch.forEach((p, i) => {
     if (t.matches('.mv-card')) return send('video_open', {card: t.getAttribute('aria-label') || ''});
     if (t.id === 'vdShare') return send('video_share');
     if (t.matches('.sp-b')) return send(t.dataset.k === 'support' ? 'support_click' : 'instagram_click');
+    // any other link: where it goes (outbound links included), so every link's clicks are counted
+    if (t.matches('a[href]')) return send('link_click', {link_url: t.href, link_text: txt(t), outbound: t.host !== location.host});
   }, true);
   // a word card opening, from anywhere on the page
   const dr = document.getElementById('drawer');
