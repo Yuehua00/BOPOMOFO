@@ -963,8 +963,8 @@ main>section.pre-rule::before{--rule:0}
 .wb-now b{font-size:2rem;line-height:1;color:var(--pink)}
 .wb-now span{font-family:var(--en);font-weight:600;font-size:.85rem;line-height:1.3}
 .wb-now .ti{font-weight:400;color:var(--muted);font-size:.72rem}
-.wb{--wl:#7fc3b9;--wl2:#c4e3de;margin-top:1rem;background:#fff;padding:14px 14px 18px;border-radius:4px;box-shadow:0 1px 0 #eee,0 20px 40px -24px rgba(57,53,54,.35),0 0 0 1px #ececec;max-width:760px;position:relative}
-.wb-head{position:relative;border:1.5px solid var(--wl);border-bottom:0;height:62px;display:flex;align-items:center;gap:1.4rem;padding:0 2.6rem 0 1rem;color:#5aa79c;font-size:.85rem}
+.wb{--wl:#80CFCB;--wl2:#CCECEA;margin-top:1rem;background:#fff;padding:14px 14px 18px;border-radius:4px;box-shadow:0 1px 0 #eee,0 20px 40px -24px rgba(57,53,54,.35),0 0 0 1px #ececec;max-width:760px;position:relative}
+.wb-head{position:relative;border:1.5px solid var(--wl);border-bottom:0;height:62px;display:flex;align-items:center;gap:1.4rem;padding:0 2.6rem 0 1rem;color:#009E96;font-size:.85rem}
 .wb-name{display:flex;align-items:flex-end;gap:.4rem}
 .wb-name i{display:inline-block;width:5.5rem;border-bottom:1px solid var(--wl);height:1.1em}
 .wb-lesson b{font-size:1.3rem;color:var(--ink);margin-left:.2rem;vertical-align:-.1em}
@@ -3014,7 +3014,7 @@ C.merch.forEach((p, i) => {
   const SY = 'ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ'.split('');
   const PY = {ㄅ:'b',ㄆ:'p',ㄇ:'m',ㄈ:'f',ㄉ:'d',ㄊ:'t',ㄋ:'n',ㄌ:'l',ㄍ:'g',ㄎ:'k',ㄏ:'h',ㄐ:'j',ㄑ:'q',ㄒ:'x',ㄓ:'zh',ㄔ:'ch',ㄕ:'sh',ㄖ:'r',ㄗ:'z',ㄘ:'c',ㄙ:'s',ㄧ:'i',ㄨ:'u',ㄩ:'ü',ㄚ:'a',ㄛ:'o',ㄜ:'e',ㄝ:'ê',ㄞ:'ai',ㄟ:'ei',ㄠ:'ao',ㄡ:'ou',ㄢ:'an',ㄣ:'en',ㄤ:'ang',ㄥ:'eng',ㄦ:'er'};
   const grp = i => i < 21 ? ['聲母', 'Initial'] : i < 24 ? ['介音', 'Medial'] : ['韻母', 'Final'];
-  const INK = {pencil: 'rgba(64,60,61,.92)', red: '#E40077'}, LINE = '#7fc3b9', LINE2 = '#c4e3de', FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
+  const INK = {pencil: 'rgba(64,60,61,.92)', red: '#E40077'}, LINE = '#80CFCB', LINE2 = '#CCECEA', FONT = '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif';
   const bx = bg.getContext('2d'), ix = ink.getContext('2d');
   let si = 0, tool = 'pencil', strokes = [], cur = null, W = 0, H = 0, dpr = 1, G = null;
   // geometry: columns of [big square | narrow zhuyin strip], read right-to-left like a real exercise book
@@ -3035,7 +3035,7 @@ C.merch.forEach((p, i) => {
       bx.strokeStyle = LINE; bx.lineWidth = 1.2; bx.strokeRect(x + .5, y + .5, G.S, G.S); bx.strokeRect(n + .5, y + .5, G.N, G.S);
       // model in the first column: one printed, then fading tracing copies
       if (c === 0 && r < 3) { bx.fillStyle = r === 0 ? '#393536' : r === 1 ? '#d9d9db' : '#ececed'; bx.font = `400 ${G.S * .62}px ${FONT}`; bx.textAlign = 'center'; bx.textBaseline = 'middle'; bx.fillText(sym, x + G.S / 2, y + G.S * .53); }
-      if (c === 0 && r === 0) { bx.fillStyle = '#5aa79c'; bx.font = `600 ${Math.min(G.N * .42, 13)}px Poppins, sans-serif`; bx.fillText(PY[sym], n + G.N / 2, y + G.S / 6 + 1); }
+      if (c === 0 && r === 0) { bx.fillStyle = '#009E96'; bx.font = `600 ${Math.min(G.N * .42, 13)}px Poppins, sans-serif`; bx.fillText(PY[sym], n + G.N / 2, y + G.S / 6 + 1); }
     }
     bx.strokeStyle = LINE; bx.lineWidth = 1.5; bx.strokeRect(.75, .75, G.w - 1.5, G.h - 1.5);
   }
@@ -3128,10 +3128,10 @@ C.merch.forEach((p, i) => {
     const x = c.getContext('2d'); x.scale(k, k); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
     // header box: name line, lesson symbol, 訂正
     x.strokeStyle = LINE; x.lineWidth = 1.5; x.strokeRect(pad + .75, pad + .75, W - 1.5, hh);
-    x.fillStyle = '#5aa79c'; x.font = `400 13px ${FONT}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('姓名', pad + 14, pad + hh / 2);
+    x.fillStyle = '#009E96'; x.font = `400 13px ${FONT}`; x.textBaseline = 'middle'; x.textAlign = 'left'; x.fillText('姓名', pad + 14, pad + hh / 2);
     x.beginPath(); x.moveTo(pad + 48, pad + hh / 2 + 9); x.lineTo(pad + 120, pad + hh / 2 + 9); x.lineWidth = 1; x.stroke();
     x.fillText('練習', pad + 140, pad + hh / 2); x.fillStyle = '#393536'; x.font = `400 20px ${FONT}`; x.fillText(SY[si], pad + 172, pad + hh / 2);
-    x.fillStyle = '#5aa79c'; x.font = `400 11px ${FONT}`; x.textAlign = 'center'; x.fillText('訂', pad + W - 14, pad + hh / 2 - 9); x.fillText('正', pad + W - 14, pad + hh / 2 + 9);
+    x.fillStyle = '#009E96'; x.font = `400 11px ${FONT}`; x.textAlign = 'center'; x.fillText('訂', pad + W - 14, pad + hh / 2 - 9); x.fillText('正', pad + W - 14, pad + hh / 2 + 9);
     x.drawImage(bg, pad, pad + hh, W, H); x.drawImage(ink, pad, pad + hh, W, H);
     if (stamp.classList.contains('on')) { const r = stamp.getBoundingClientRect(), hr = head.getBoundingClientRect(), cx = pad + r.left - hr.left + r.width / 2, cy = pad + r.top - hr.top + r.height / 2;
       x.save(); x.translate(cx, cy); x.rotate(-12 * Math.PI / 180); x.globalAlpha = .88; x.strokeStyle = x.fillStyle = '#E40077'; x.lineWidth = 3;
