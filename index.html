@@ -2273,7 +2273,7 @@ function drawTile(T, clear) {
   }
   return c;
 }
-window.__bpmfPattern = (c, sc) => makePattern(c, sc); window.__bpmfScale = () => L.scale; window.__bpmfPvW = () => pv.getBoundingClientRect().width || 400;
+window.__bpmfPattern = (c, sc) => makePattern(c, sc); window.__bpmfScale = () => L.scale; window.__bpmfPvW = () => pv.getBoundingClientRect().width || 400;  window.__bpmfSym = () => L.sym;
 function makePattern(ctx, scaleCss) {
   const dpr = Math.min(devicePixelRatio || 1, 2), T = Math.round(scaleCss * dpr);
   let tile = drawTile(T);
@@ -2286,7 +2286,7 @@ function makePattern(ctx, scaleCss) {
   }
   const TT = tile.width;
   if (L.sym === 'drop' || L.sym === 'octdrop') { const s = document.createElement('canvas'); s.width = TT * 2; s.height = TT; const x = s.getContext('2d'); x.drawImage(tile, 0, 0); x.drawImage(tile, TT, -TT / 2); x.drawImage(tile, TT, TT / 2); tile = s; }
-  const p = ctx.createPattern(tile, 'repeat');
+  const p = ctx.createPattern(tile, 'repeat'); p.__w = tile.width; p.__h = tile.height;
   if (L.sym === 'diag' && p.setTransform) p.setTransform(new DOMMatrix().rotate(45));
   return p;
 }
@@ -2510,21 +2510,35 @@ C.merch.forEach((p, i) => {
   const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
   async function sheetBlob() {
     const px = mm => Math.round(mm / 25.4 * 300), W = px(PAPER[0]), H = px(PAPER[1]);
-    const M = px(6), capH = Math.round(W * .36), pw = W - 2 * M, ph = H - M - capH;   // 6 mm white edge: this printer can't print borderless
+    const M = px(6), capH = Math.round(W * .36), pw = W - 2 * M;   // 6 mm white edge: this printer can't print borderless
     const name = window.__bpmfName && window.__bpmfName();
     const ink = '#393536', pink = '#E40077', zh = '"Noto Sans TC", sans-serif';
     if (document.fonts) await document.fonts.load(`900 40px ${zh}`, (name || []).map(e => e.c + e.zy).join('') + '臺灣注音印花').catch(() => {});
     const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    x.save(); x.translate(M, M); x.beginPath(); x.rect(0, 0, pw, ph); x.clip();
-    x.fillStyle = window.__bpmfPattern(x, window.__bpmfScale() * (pw / window.__bpmfPvW()) / dpr); x.fillRect(0, 0, pw, ph);
+    // caption height, worked out first so pattern + caption can sit centred on the card
+    const hasName = name && name.length, cs = hasName ? Math.min(capH * .36, pw / (name.length * 1.55)) : 0, wmH = hasName ? capH * .1 : capH * .16;
+    const capBlock = capH * .1 + (hasName ? cs + capH * .1 : capH * .12) + wmH + capH * .09 + capH * .03;
+    // pattern: whole repeats only — nudge the scale so a whole number of columns fills the width, then keep only whole rows
+    let sc = window.__bpmfScale() * (pw / window.__bpmfPvW()) / dpr, pat = window.__bpmfPattern(x, sc);
+    const snap = (window.__bpmfSym && window.__bpmfSym()) !== 'diag' && pat.__w > 0;
+    let bw = pw, bh = H - 2 * M - capBlock;
+    if (snap) {
+      const cols = Math.max(1, Math.round(pw / pat.__w));
+      sc *= pw / (cols * pat.__w); pat = window.__bpmfPattern(x, sc);
+      bw = Math.min(pw, cols * pat.__w); bh = Math.max(1, Math.floor(bh / pat.__h)) * pat.__h;
+    }
+    const top = Math.round(M + (H - 2 * M - bh - capBlock) / 2), left = Math.round((W - bw) / 2);
+    x.save(); x.translate(left, top); x.beginPath(); x.rect(0, 0, bw, bh); x.clip();
+    x.fillStyle = pat; x.fillRect(0, 0, bw, bh);
     x.restore();
+    const ph = bh;
     // caption: the name, each character with its Zhuyin standing beside it as in a textbook; then the wordmark
-    let y = M + ph + capH * .1;
+    let y = top + ph + capH * .1;
     x.textBaseline = 'middle';
-    if (name && name.length) {
-      const cs = Math.min(capH * .36, pw / (name.length * 1.55)), zs = cs * .27, gap = cs * .08, step = cs + gap + zs + cs * .22;
+    if (hasName) {
+      const zs = cs * .27, gap = cs * .08, step = cs + gap + zs + cs * .22;
       let cx = W / 2 - (step * name.length - cs * .22) / 2; const cy = y + cs / 2;
       name.forEach(e => {
         x.fillStyle = ink; x.textAlign = 'center'; x.font = `900 ${cs}px ${zh}`; x.fillText(e.c, cx + cs / 2, cy);
@@ -2539,7 +2553,6 @@ C.merch.forEach((p, i) => {
       y += cs + capH * .1;
     } else y += capH * .12;
     const wm = await loadImg('assets/brand/wordmark-color.png');
-    const wmH = name && name.length ? capH * .1 : capH * .16;
     if (wm) { const wmW = wmH * wm.naturalWidth / wm.naturalHeight; x.drawImage(wm, (W - wmW) / 2, y, wmW, wmH); }
     y += wmH + capH * .09;
     const d = new Date();
