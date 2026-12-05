@@ -878,21 +878,23 @@ main>section.pre-rule::before{--rule:0}
 .bubbles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.bubbles{display:none}}
 
-/* music: a small frosted record that spins while the lo-fi plays; label appears on hover */
-.music{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 8px 22px -10px rgba(57,53,54,.45);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
+/* music: a clear glass bead with four brand-colour level bars that dance while the lo-fi plays; label appears on hover */
+.music{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:46px;height:46px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.62),rgba(255,255,255,.18));-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),inset 0 -6px 10px -6px rgba(255,255,255,.7),0 6px 18px -8px rgba(57,53,54,.28);transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
 .music:hover{transform:scale(1.06)}
 .music:active{transform:scale(.94)}
-.music .disc{width:30px;height:30px;border-radius:50%;background:repeating-radial-gradient(circle,#393536 0 1.2px,#4a4647 1.2px 2.4px);position:relative;box-shadow:0 1px 2px rgba(0,0,0,.25);animation:spin 3.2s linear infinite;animation-play-state:paused}
-.music .disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 45%,transparent 60%,rgba(255,255,255,.12))}
-.music .disc i{position:absolute;left:50%;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%;background:var(--pink);box-shadow:inset 0 0 0 3.5px var(--pink),inset 0 0 0 5px #fff;transition:background .3s}
-.music:not(.on) .disc{filter:grayscale(1) opacity(.55)}
-.music.on .disc{animation-play-state:running}
-.music.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 0 0 4px color-mix(in srgb,var(--pink) 18%,transparent),0 8px 22px -10px rgba(57,53,54,.45)}
+.music .eq{display:flex;align-items:center;gap:3px;height:18px}
+.music .eq i{width:3px;height:22%;border-radius:3px;background:var(--c);opacity:.5;transition:opacity .4s,height .4s}
+.music .eq i:nth-child(1){--c:var(--pink)}.music .eq i:nth-child(2){--c:var(--teal)}.music .eq i:nth-child(3){--c:var(--gold)}.music .eq i:nth-child(4){--c:#929399}
+.music.on .eq i{opacity:.9;animation:eq .9s ease-in-out infinite}
+.music.on .eq i:nth-child(2){animation-duration:1.1s;animation-delay:-.35s}
+.music.on .eq i:nth-child(3){animation-duration:.75s;animation-delay:-.55s}
+.music.on .eq i:nth-child(4){animation-duration:1s;animation-delay:-.2s}
+.music.on{box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 -6px 10px -6px rgba(255,255,255,.7),0 0 0 5px rgba(255,255,255,.35),0 6px 18px -8px rgba(57,53,54,.28)}
 @keyframes spin{to{transform:rotate(360deg)}}
-.music .lb{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;font-size:.75rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.3rem .6rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.music .lb{position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;font-size:.75rem;font-weight:700;color:var(--ink);background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(12px) saturate(1.5);backdrop-filter:blur(12px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);border-radius:999px;padding:.3rem .7rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
 .music .lb small{font-family:var(--en);font-weight:400;opacity:.6;margin-left:.3rem}
 .music:hover .lb,.music:focus-visible .lb{opacity:1;transform:translate(0,-50%)}
-@media (max-width:600px){.music{width:40px;height:40px;left:12px;bottom:12px}.music .disc{width:26px;height:26px}}
+@media (max-width:600px){.music{width:40px;height:40px;left:12px;bottom:12px}.music .eq{height:15px}}
 
 
 /* ---------- just-for-fun heart: tap as much as you like, the count adds up ---------- */
@@ -1611,7 +1613,7 @@ html.intro-on{overflow:hidden}
 
 <a class="totop" id="toTop" href="#home" aria-label="回到最上方 Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg><span class="lb">回到最上方<small>Top</small></span></a>
 <button class="likes" id="likeBtn" type="button" aria-label="按愛心"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.6A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6c0 6-7.5 10.6-7.5 10.6z"/></svg><span class="lk-n" id="likeN">0</span></button>
-<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="背景音樂"><span class="disc" aria-hidden="true"><i></i></span><span class="lb" id="musicLb">配樂 關 Music off<small>Lo-fi</small></span></button>
+<button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="背景音樂"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb" id="musicLb">配樂 關 Music off<small>Lo-fi</small></span></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="content.js"></script>
@@ -2412,17 +2414,19 @@ C.merch.forEach((p, i) => {
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) { btn.hidden = true; return; }
   let ctx, master, lp, noiseBuf, timer, nextT = 0, step = 0, playing = false, crackle;
   let pref = null; try { pref = localStorage.getItem('bpmf-music'); } catch (e) {}
-  const BPM = 74, S16 = 60 / BPM / 4, SWING = .18;
+  const BPM = 88, S16 = 60 / BPM / 4, SWING = .12;
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
-  // Dm9 – G13 – Cmaj9 – Am9 (voicings as MIDI notes), bass roots
-  const CH = [[50, 53, 57, 60, 64], [43, 53, 57, 59, 64], [48, 52, 55, 59, 62], [45, 52, 55, 60, 64]];
-  const BASS = [38, 31, 36, 33];
-  const PENTA = [69, 72, 74, 76, 79, 81];
+  // bright & bouncy: Fmaj9 – Em7 – Dm9 – Cmaj9/G6 (voicings as MIDI notes), bass roots
+  const CH = [[53, 57, 60, 64, 67], [52, 55, 59, 62, 67], [50, 53, 57, 60, 64], [48, 52, 55, 59, 62]];
+  const BASS = [41, 40, 38, 36];
+  const PENTA = [72, 74, 76, 79, 81, 84];
+  // a little hook that comes back every two bars (16th-step: note)
+  const HOOK = [{2: 76, 6: 79, 10: 81, 14: 79}, {2: 76, 6: 74, 12: 72}];
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   function init() {
     ctx = new AC();
     master = ctx.createGain(); master.gain.value = 0;
-    lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600; lp.Q.value = .4;
+    lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3600; lp.Q.value = .4;
     const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -18; comp.ratio.value = 3;
     lp.connect(comp); comp.connect(master); master.connect(ctx.destination);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -2432,7 +2436,7 @@ C.merch.forEach((p, i) => {
     for (let i = 0; i < v.length; i++) v[i] = (Math.random() * 2 - 1) * .012 + (Math.random() < .00045 ? (Math.random() * 2 - 1) * .5 : 0);
     crackle = ctx.createBufferSource(); crackle.buffer = vb; crackle.loop = true;
     const vf = ctx.createBiquadFilter(); vf.type = 'bandpass'; vf.frequency.value = 3000; vf.Q.value = .5;
-    const vg = ctx.createGain(); vg.gain.value = .55; crackle.connect(vf); vf.connect(vg); vg.connect(master); crackle.start();
+    const vg = ctx.createGain(); vg.gain.value = .35; crackle.connect(vf); vf.connect(vg); vg.connect(master); crackle.start();
   }
   function keys(t, notes, dur, vel) {   // warm electric-piano-ish voice with tremolo
     const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vel, t + .025); g.gain.exponentialRampToValueAtTime(vel * .35, t + .6); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
@@ -2446,13 +2450,15 @@ C.merch.forEach((p, i) => {
   function schedule() {
     while (nextT < ctx.currentTime + .15) {
       const s16 = step % 16, bar = Math.floor(step / 16) % 4, t = nextT + (s16 % 2 ? S16 * SWING : 0) + (rnd() - .5) * .008;
-      if (s16 === 0) keys(t, CH[bar], S16 * 15, .07);
-      if (s16 === 10 && rnd() < .5) keys(t, CH[bar].slice(2), S16 * 5, .045);
-      if (s16 === 0 || (s16 === 10 && rnd() < .6)) bass(t, BASS[bar], S16 * 5);
-      if (s16 === 0 || s16 === 7 && rnd() < .4 || s16 === 8 && rnd() < .3) kick(t);
-      if (s16 === 4 || s16 === 12) noise(t, 'bandpass', 1800, .18, .16);
-      if (s16 % 2 === 0) noise(t, 'highpass', 7500, .05, s16 % 4 ? .035 : .055);
-      if ((s16 === 6 || s16 === 14) && rnd() < .35) keys(t, [PENTA[Math.floor(rnd() * PENTA.length)]], S16 * 6, .05);
+      if (s16 === 0) keys(t, CH[bar], S16 * 7, .06);
+      if (s16 === 3 || s16 === 6 || s16 === 11) keys(t, CH[bar].slice(1, 4), S16 * 2.5, .04);   // short offbeat stabs = bounce
+      if (s16 === 0 || s16 === 7 || s16 === 10) bass(t, s16 === 7 ? BASS[bar] + 12 : BASS[bar], S16 * 3);
+      if (s16 === 0 || s16 === 8 || (s16 === 10 && rnd() < .5)) kick(t);
+      if (s16 === 4 || s16 === 12) noise(t, 'bandpass', 2000, .16, .17);
+      noise(t, 'highpass', 8000, .04, s16 % 4 === 2 ? .06 : s16 % 2 ? .02 : .035);   // 16th hats, open on the "and"
+      const h = HOOK[Math.floor(step / 16) % 2][s16];
+      if (h && Math.floor(step / 32) % 2) keys(t, [h], S16 * 3, .05);
+      else if ((s16 === 6 || s16 === 14) && rnd() < .3) keys(t, [PENTA[Math.floor(rnd() * PENTA.length)]], S16 * 3, .04);
       nextT += S16; step++;
     }
   }
