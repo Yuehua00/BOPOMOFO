@@ -52,7 +52,7 @@ window.BPMF_CONTENT = {
       key: "food", glyph: "食", en: "Food", color: "pink",
       line: "食，記錄味蕾的鄉愁。", lineEn: "Flavors of home.",
       items: [
-        { z: "ㄅ", word: "刈包", en: "Gua Bao", illustration: "assets/illus/guabao.webp", zhuyin: "ㄍㄨㄚˋ ㄅㄠ", featured: false },
+        { z: "ㄅ", word: "刈包", en: "Gua Bao", illustration: "assets/illus/guabao.webp", zhuyin: "ㄧˋ ㄅㄠ", featured: false },
         { z: "ㄉ", word: "豆花", illustration: "assets/illus/douhua.webp", variants: [{ name: "紅豆粉圓綠豆款", en: "Red bean, pearl & mung bean", img: "assets/illus/douhua.webp", c: "#7A2E3A" }, { name: "花生仙草芋圓款", en: "Peanut, grass jelly & taro ball", img: "assets/illus/douhua2.webp", c: "#C98A3C" }], en: "Tofu Pudding", zhuyin: "ㄉㄡˋ ㄏㄨㄚ", featured: true, no: "01", page: 19,
           zh: "一種臺灣常見的傳統甜品，以滑嫩豆花為主，常搭配糖水、花生、紅豆、粉圓或仙草一起享用。",
           enDesc: "A traditional Taiwanese dessert featuring silky tofu pudding, often served with syrup, peanuts, red beans, tapioca pearls, or grass jelly." },
