@@ -1153,6 +1153,12 @@ html.en .meta .en{font-size:1.15em;font-weight:700;color:var(--ink);opacity:1}
 html.en .te,html.en .ti{display:inline;font-size:1em;opacity:1;margin:0;color:inherit;letter-spacing:inherit;line-height:inherit}
 html.en .chip .wd small{display:block;font-size:1em;font-weight:700}
 html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
+
+/* merch pre-order call to action */
+.preorder{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin:2rem 0 0;padding:1.25rem 1.4rem;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
+.preorder p{margin:0;font-weight:700;line-height:1.5}
+.preorder .btn{background:var(--pink);border-color:var(--pink)}
+@media (max-width:600px){.preorder .btn{width:100%;justify-content:center}}
 </style>
 
 <!-- ============ INTRO: a two-second opening — ㄅㄆㄇㄈ drop in, become the wordmark, the curtain lifts ============ -->
@@ -1564,6 +1570,7 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
     <h2 class="sec rv">把注音帶走<small>Things to take home</small></h2>
     <p class="lead rv" style="margin-top:1rem">透過吊飾、自組飾品與 NFC 明信片等周邊，把注音符號帶進日常生活。滑過商品切換視角。<span class="eno">Charms, DIY accessories and NFC postcards bring Zhuyin into everyday life. Hover a product to change the view.</span></p>
     <div class="shelf" id="shelf"></div>
+    <div class="preorder rv"><p>喜歡這些周邊嗎？現在就能預購，展場取貨。<span class="te">Like what you see? Pre-order now and collect at the exhibition.</span></p><a class="btn" href="https://docs.google.com/forms/d/1CK3CE6w8Gkupceup-5vd_y18XPsLUCHaohQ0u5Ghz_U/viewform" target="_blank" rel="noopener"><span>立即預購 →<span class="te">Pre-order</span></span></a></div>
     <div class="materials rv" aria-label="臺灣日常材質">
       <figure tabindex="0" role="button" data-mat="0" style="--t:url('assets/texture/grid.jpg')"><figcaption>白磁磚<span>Bathroom tiles</span></figcaption><i class="mz" aria-hidden="true">⌕</i></figure>
       <figure tabindex="0" role="button" data-mat="1" style="--t:url('assets/texture/nylon.jpg')"><figcaption>茄芷袋<span>Nylon market bag</span></figcaption><i class="mz" aria-hidden="true">⌕</i></figure>
