@@ -1145,6 +1145,7 @@ html.intro-on{overflow:hidden}
 .langbtn b[data-l="en"]{font-family:var(--en)}
 html:not(.en) .langbtn b[data-l="zh"],html.en .langbtn b[data-l="en"]{background:var(--ink);color:#fff}
 @media (max-width:900px){.langbtn{order:2;margin-left:auto}.menu-btn{order:3}}
+zh-t{display:inline}   /* wrapper for Chinese text beside an English line: not a span, so span styles (block, small, grey) never reach it */
 html.en .zhw,html.en .zh-o{display:none!important}
 html:not(.en) .eno{display:none!important}
 html.en .closing p>span,html.en .team em.role>i,html.en .team>div>span,html.en .school p>span,html.en .sp-t>span,html.en .legal p>span,html.en figcaption>span,html.en .sp-b i{font-size:1em;opacity:1;margin:0}
@@ -3373,7 +3374,7 @@ C.merch.forEach((p, i) => {
     const kids = [...E.childNodes];
     if (!kids.some(n => n.nodeType === 1 && n.matches(EN))) return;
     kids.forEach(n => {
-      if (n.nodeType === 3) { if (CJK.test(n.textContent)) { const w = document.createElement('span'); w.className = 'zhw'; w.textContent = n.textContent; E.replaceChild(w, n); } }
+      if (n.nodeType === 3) { if (CJK.test(n.textContent)) { const w = document.createElement('zh-t'); w.className = 'zhw'; w.textContent = n.textContent; E.replaceChild(w, n); } }
       else if (n.nodeType === 1 && !n.matches(EN) && !n.classList.contains('zhw')) {
         if (n.tagName === 'BR') n.classList.add('zhw');
         else if (HAN.test(n.textContent) && !n.querySelector(EN)) n.classList.add('zhw');
