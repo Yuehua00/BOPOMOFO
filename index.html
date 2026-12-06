@@ -1138,6 +1138,20 @@ html.intro-on{overflow:hidden}
 .view-tog button[aria-pressed="true"]{background:var(--ink);color:#fff}
 .view-tog button[aria-pressed="true"] .ti{color:rgba(255,255,255,.7)}
 @media (max-width:760px){.view-tog{display:flex}.reader.spread .book-stage{display:flex}.reader.spread .single{display:none}}
+
+/* ---------- language switch: 中 / EN. English mode is English only ---------- */
+.langbtn{order:3;display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--ink);background:rgba(255,255,255,.7);padding:0;height:32px;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;flex:none}
+.langbtn b{display:grid;place-items:center;min-width:34px;height:100%;padding:0 .4rem;font-size:.78rem;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
+.langbtn b[data-l="en"]{font-family:var(--en)}
+html:not(.en) .langbtn b[data-l="zh"],html.en .langbtn b[data-l="en"]{background:var(--ink);color:#fff}
+@media (max-width:900px){.langbtn{order:2;margin-left:auto}.menu-btn{order:3}}
+html.en .zhw,html.en .zh-o{display:none!important}
+html:not(.en) .eno{display:none!important}
+html.en .closing p>span,html.en .team em.role>i,html.en .team>div>span,html.en .school p>span,html.en .sp-t>span,html.en .legal p>span,html.en figcaption>span,html.en .sp-b i{font-size:1em;opacity:1;margin:0}
+html.en .meta .en{font-size:1.15em;font-weight:700;color:var(--ink);opacity:1}
+html.en .te,html.en .ti{display:inline;font-size:1em;opacity:1;margin:0;color:inherit;letter-spacing:inherit;line-height:inherit}
+html.en .chip .wd small{display:block;font-size:1em;font-weight:700}
+html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
 </style>
 
 <!-- ============ INTRO: a two-second opening — ㄅㄆㄇㄈ drop in, become the wordmark, the curtain lifts ============ -->
@@ -1148,6 +1162,7 @@ html.intro-on{overflow:hidden}
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="BOPOMOFO 首頁"><img src="assets/brand/logo-h.png" alt="BOPOMOFO Taiwanese Pattern Design"></a>
+    <button class="langbtn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><b data-l="en">EN</b></button>
     <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <ul class="nav" id="nav">
       <li><a href="#about"><i>ㄅ</i><span>關於<span class="te">About</span></span></a></li>
@@ -1205,41 +1220,41 @@ html.intro-on{overflow:hidden}
               <img class="tone t-fo" src="assets/brand/tone-fo.png" alt="" style="left:76.101%;top:60.285%">
             </div>
             <ul class="tone-key">
-              <li style="--c:var(--grey)">ㄅ + 平</li><li style="--c:var(--teal)">ㄆ + 上</li><li style="--c:var(--pink)">ㄇ + 去</li><li style="--c:var(--gold)">ㄈ + 入</li>
+              <li style="--c:var(--grey)">ㄅ + 平<span class="eno">BO · tone 1</span></li><li style="--c:var(--teal)">ㄆ + 上<span class="eno">PO · tone 2</span></li><li style="--c:var(--pink)">ㄇ + 去<span class="eno">MO · tone 3</span></li><li style="--c:var(--gold)">ㄈ + 入<span class="eno">FO · tone 4</span></li>
             </ul>
           </div>
-          <div class="st-combo" id="stCombo"><div class="cv"></div><p class="cc"></p><div class="cnav"><button class="cb" id="cPrev" aria-label="上一個組合" tabindex="-1">←</button><div class="cd"></div><button class="cb" id="cNext" aria-label="下一個組合" tabindex="-1">→</button></div><p class="chint">左右滑動切換組合</p></div>
+          <div class="st-combo" id="stCombo"><div class="cv"></div><p class="cc"></p><div class="cnav"><button class="cb" id="cPrev" aria-label="上一個組合" tabindex="-1">←</button><div class="cd"></div><button class="cb" id="cNext" aria-label="下一個組合" tabindex="-1">→</button></div><p class="chint">左右滑動切換組合<span class="eno">Swipe to switch lockups</span></p></div>
           <div class="st-motifs" id="stMotifs"></div>
         </div>
       </div>
       <div class="steps">
         <article class="step on" data-step="1">
           <span class="k">01 | Why Zhuyin</span>
-          <h3>臺灣獨有的<em>一套符號</em></h3>
+          <h3>臺灣獨有的<em>一套符號</em><span class="eno">A set of symbols <em>only Taiwan has</em></span></h3>
           <p>注音符號不僅是臺灣獨有的語言學習系統，更承載著多數人成長過程中的共同記憶。然而在全球化語境下，注音長期被視為教育工具，缺乏與當代生活及國際文化溝通的連結。</p>
           <p class="en">Zhuyin is a language learning system unique to Taiwan, and a memory most people here share. Yet it has long been seen as a mere educational tool.</p>
         </article>
         <article class="step" data-step="2">
           <span class="k">02 | Logo</span>
-          <h3>把「ㄅ」轉一圈，<br>成為<em>我們的品牌、臺灣的記憶</em></h3>
+          <h3>把「ㄅ」轉一圈，<br>成為<em>我們的品牌、臺灣的記憶</em><span class="eno">Spin ㄅ around and it becomes <em>our brand, and a memory of Taiwan</em></span></h3>
           <p>標誌由注音「ㄅ」出發，經旋轉、鏡射與重組，形成連續的圖騰結構。符號不再只代表發音，而是成為視覺設計的基本單元。</p>
           <p class="en">The mark starts from ㄅ. Rotated, mirrored and recombined, the symbol becomes a unit of visual design.</p>
         </article>
         <article class="step" data-step="3">
           <span class="k">03 | Logotype</span>
-          <h3>四個 O，<em>納入四個聲調</em></h3>
+          <h3>四個 O，<em>納入四個聲調</em><span class="eno">Four O’s <em>hold the four tones</em></span></h3>
           <p>BO、PO、MO、FO 的 O 分別藏著平、上、去、入四聲。四種顏色也成為整個系統的色彩：灰、青、紅、金。</p>
           <p class="en">Each O in BO·PO·MO·FO carries one of the four tones, and each tone has its own colour.</p>
         </article>
         <article class="step" data-step="combo">
           <span class="k">04 | Logotype Combination</span>
-          <h3>標誌與字標的<em>組合規範</em></h3>
+          <h3>標誌與字標的<em>組合規範</em><span class="eno">How the mark and logotype <em>combine</em></span></h3>
           <p>標誌、BOPOMOFO 字標與 TAIWANESE PATTERN DESIGN 副標，可依版面需求組成直式、橫式與兩行等不同版本，應用在書封、周邊與數位媒材上。</p>
           <p class="en">The mark, the BOPOMOFO logotype and the tagline combine into vertical, horizontal and two-line lockups for different layouts.</p>
         </article>
         <article class="step" data-step="4">
           <span class="k">05 | Visual Translation</span>
-          <h3>外型相似的符號，<em>融合成圖騰</em></h3>
+          <h3>外型相似的符號，<em>融合成圖騰</em><span class="eno">Look-alike symbols <em>fuse into motifs</em></span></h3>
           <p>我們將外型相似的注音符號融合重組，發展成圖騰化的單位圖形，並結合臺灣在地文化意象進行轉化，成為具現代美學的連續圖形。</p>
           <p class="en">Similar-looking symbols are fused into nine unit motifs, then tiled into continuous patterns.</p>
         </article>
@@ -1259,7 +1274,7 @@ html.intro-on{overflow:hidden}
         <div class="eyebrow">Colour</div>
         <h3 style="font-size:clamp(1.5rem,calc(min(100vw,var(--col))*3/100),2.2rem);margin:.5rem 0 1rem;line-height:1.3">色彩依注音發音<br>延伸文化聯想<span class="te" style="font-size:.5em;margin-top:.3rem">Colours drawn from Zhuyin sounds and the culture they evoke</span></h3>
         <p class="lead">臺灣紅、臺灣青、臺灣金，三種顏色對應食、景、物三個章節，在整個網站中作為分類色使用。<span class="te">Taiwan Red, Teal and Gold mark the Food, Scenery and Objects chapters across the site.</span></p>
-        <p class="src">色彩參考來源：<a href="https://egretfnd.org.tw/new.html" target="_blank" rel="noopener">egretfnd.org.tw</a></p>
+        <p class="src">色彩參考來源：<span class="eno">Colour reference: </span><a href="https://egretfnd.org.tw/new.html" target="_blank" rel="noopener">egretfnd.org.tw</a></p>
       </div>
       <div class="cards rv">
         <figure><button class="cbtn" data-sw="0" aria-label="臺灣紅，查看色號"><img src="assets/brand/card-red.jpg" alt=""><span>More ＋</span></button></figure>
@@ -1309,7 +1324,7 @@ html.intro-on{overflow:hidden}
       <button type="button" class="wb-rand" id="wbRand">隨機<span class="ti">Random</span></button>
     </div>
     <div class="wb rv" id="wb">
-      <div class="wb-head"><span class="wb-name">姓名<i></i></span><span class="wb-lesson">練習 <b id="wbHeadSym">ㄅ</b></span><span class="wb-fix">訂正</span></div>
+      <div class="wb-head"><span class="wb-name">姓名<span class="eno">Name</span><i></i></span><span class="wb-lesson">練習<span class="eno">Practice</span> <b id="wbHeadSym">ㄅ</b></span><span class="wb-fix">訂正<span class="eno">Fix</span></span></div>
       <div class="wb-grid" id="wbGrid"><canvas id="wbBg" aria-hidden="true"></canvas><canvas id="wbInk" aria-label="書寫區 Writing area"></canvas><button type="button" class="wb-gate" id="wbGate"><span>點一下開始寫字<small>Tap to start writing</small></span></button></div>
       <div class="wb-stamp" id="wbStamp" aria-hidden="true"></div>
     </div>
@@ -1482,7 +1497,7 @@ html.intro-on{overflow:hidden}
         <div class="range"><span style="font-size:.8rem">小<span class="ti">S</span></span><input type="range" id="scale" min="40" max="200" value="96" aria-label="圖案大小"><span style="font-size:.8rem">大<span class="ti">L</span></span></div>
         <span class="lbl">單位間距<span class="ti">Spacing</span></span>
         <div class="range"><span style="font-size:.8rem">窄<span class="ti">Tight</span></span><input type="range" id="gap" min="60" max="180" value="100" aria-label="單位間距"><span style="font-size:.8rem">寬<span class="ti">Loose</span></span></div>
-        <div class="stamp" id="stamp" aria-hidden="true"><span>BOPOMOFO<b>已儲存</b><i>SAVED</i></span></div>
+        <div class="stamp" id="stamp" aria-hidden="true"><span>BOPOMOFO<b>已儲存</b><i class="en2">SAVED</i></span></div>
         <div class="st-h" id="step5"><i>5</i><span><b>完成！存下來或分享</b><span class="ti">Save or share it</span></span></div>
         <div class="pv-acts">
           <button class="sbtn" id="pSave" type="button">儲存圖片<span class="te">Save</span></button>
@@ -1546,7 +1561,7 @@ html.intro-on{overflow:hidden}
   <div class="wrap">
     <div class="eyebrow rv"><b>ㄉ</b>Merchandise</div>
     <h2 class="sec rv">把注音帶走<small>Things to take home</small></h2>
-    <p class="lead rv" style="margin-top:1rem">透過吊飾、自組飾品與 NFC 明信片等周邊，把注音符號帶進日常生活。滑過商品切換視角。</p>
+    <p class="lead rv" style="margin-top:1rem">透過吊飾、自組飾品與 NFC 明信片等周邊，把注音符號帶進日常生活。滑過商品切換視角。<span class="eno">Charms, DIY accessories and NFC postcards bring Zhuyin into everyday life. Hover a product to change the view.</span></p>
     <div class="shelf" id="shelf"></div>
     <div class="materials rv" aria-label="臺灣日常材質">
       <figure tabindex="0" role="button" data-mat="0" style="--t:url('assets/texture/grid.jpg')"><figcaption>白磁磚<span>Bathroom tiles</span></figcaption><i class="mz" aria-hidden="true">⌕</i></figure>
@@ -1713,14 +1728,14 @@ const stage = $('#stage'), stM = $('#stMotifs');
 const toneCols = ['grey','teal','pink','gold'];
 C.motifs.forEach((m,i) => { const d = el('div'); d.style.setProperty('--c', COL[toneCols[i%4]]); d.style.setProperty('--m', motifURL(m.id)); d.style.setProperty('--i', i); d.appendChild(el('i')); stM.appendChild(d); });
 // logotype combinations from the CIS sheet, cycled while that step is on screen
-const COMBOS = [['c1','直式組合（標準）'],['c2','直式・標誌＋字標'],['c3','直式・標誌＋副標'],['c4','橫式組合'],['c5','橫式・兩行字標'],['c6','橫式・兩行字標＋副標'],['c7','橫式・標誌＋字標'],['c8','橫式・標誌＋副標']];
+const COMBOS = [['c1','直式組合（標準）','Vertical (standard)'],['c2','直式・標誌＋字標','Vertical · mark + logotype'],['c3','直式・標誌＋副標','Vertical · mark + tagline'],['c4','橫式組合','Horizontal'],['c5','橫式・兩行字標','Horizontal · two-line logotype'],['c6','橫式・兩行字標＋副標','Horizontal · two-line logotype + tagline'],['c7','橫式・標誌＋字標','Horizontal · mark + logotype'],['c8','橫式・標誌＋副標','Horizontal · mark + tagline']];
 const cv = $('#stCombo .cv'), cc = $('#stCombo .cc'), cd = $('#stCombo .cd');
 let comboI = 0, comboT = null;
 COMBOS.forEach(([f], i) => {
   const im = el('img', (i > 2 ? 'wide' : i === 2 ? 'small' : '') + (i === 0 || i === 2 ? ' up' : i === 1 ? ' up2' : '')); im.src = `assets/brand/combo/${f}.png`; im.alt = ''; cv.appendChild(im);
   const d = el('button'); d.tabIndex = -1; d.setAttribute('aria-label', COMBOS[i][1]); d.onclick = () => { showCombo(i); comboRun(true); }; cd.appendChild(d);
 });
-function showCombo(i) { comboI = i; [...cv.children].forEach((n,j) => n.classList.toggle('on', j === i)); [...cd.children].forEach((n,j) => n.classList.toggle('on', j === i)); cc.textContent = COMBOS[i][1]; }
+function showCombo(i) { comboI = i; [...cv.children].forEach((n,j) => n.classList.toggle('on', j === i)); [...cd.children].forEach((n,j) => n.classList.toggle('on', j === i)); cc.innerHTML = COMBOS[i][1] + '<span class="eno">' + COMBOS[i][2] + '</span>'; }
 // swipe / drag the logotype combos (auto-cycle restarts after each swipe)
 { const cvEl = $('#stCombo .cv'); let x0 = null;
   const step = d => { showCombo((comboI + d + COMBOS.length) % COMBOS.length); comboRun(true); };
@@ -1894,11 +1909,11 @@ function openDrawer(ci, ii) {
   drBody.innerHTML = `
     <div class="dr-hero"><div class="dr-z">${it.z}</div><div>${bpmfTitle(it)}<div class="py">${(it.zhuyin || '').trim().split(/\s+/).map(zy2py).join(' ')}</div><div class="e">${it.en || ''}</div></div></div>
     <div class="dr-txt">${it.zh ? `<p>${it.zh}</p><p class="en">${it.enDesc || ''}</p>` : `<p style="color:var(--muted)">${ci === 3 ? '這件插畫收錄在「挑一樣臺灣味」，文化介紹與英文說明待補。<span class="te">Part of the illustration pile — story coming soon.</span>' : `此詞彙已列入「${c.glyph}」詞彙表，文化介紹、插畫與英文說明待補。<span class="te">Listed under ${c.en}; story and illustration coming soon.</span>`}</p>`}</div>
-    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : `<div class="dr-slot"><div class="ph"><div><b>插畫待補</b>Illustration coming soon<br>${it.word}</div></div></div>`}
+    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : `<div class="dr-slot"><div class="ph"><div><b>插畫待補<span class="eno">Illustration coming soon</span></b><span class="zh-o">Illustration coming soon<br>${it.word}</span></div></div></div>`}
     <div class="dr-spread">${it.featured
       ? `<div class="sp">${[it.page, it.page + 1].map(pg => `<img src="assets/book/${String(pg).padStart(2,'0')}.jpg" alt="${it.word} 讀本第 ${pg} 頁" data-page="${it.page}" title="點擊放大" onerror="this.remove()">`).join('')}</div><p class="cap">讀本跨頁<span class="te">Book spread · tap to zoom</span></p>`
-      : `<div class="ph"><div><b>跨頁設計待補</b>Book spread coming soon<br>${it.word}</div></div>`}</div>
-    ${motif ? `<div class="dr-motif"><p class="lbl">對應圖騰<span>Motif</span></p><div class="eqn" aria-label="${motif.letters.join(' + ')}">${motif.letters.map(l => `<b class="${l === it.z ? 'on' : ''}">${l}</b>`).join('<i>+</i>')}<i>=</i><span class="g"></span></div><p>「${it.z}」與外型相似的符號融合成這組單位圖形。<span class="te">${it.z} fuses with look-alike symbols into this unit motif.</span></p></div>` : ''}
+      : `<div class="ph"><div><b>跨頁設計待補<span class="eno">Book spread coming soon</span></b><span class="zh-o">Book spread coming soon<br>${it.word}</span></div></div>`}</div>
+    ${motif ? `<div class="dr-motif"><p class="lbl">對應圖騰<span class="en2">Motif</span></p><div class="eqn" aria-label="${motif.letters.join(' + ')}">${motif.letters.map(l => `<b class="${l === it.z ? 'on' : ''}">${l}</b>`).join('<i>+</i>')}<i>=</i><span class="g"></span></div><p>「${it.z}」與外型相似的符號融合成這組單位圖形。<span class="te">${it.z} fuses with look-alike symbols into this unit motif.</span></p></div>` : ''}
     <div class="dr-actions">${it.featured ? `<button class="btn" data-go="${it.page}"><span>翻到讀本這頁 →<span class="te">Open in reader</span></span></button>` : ''}<button class="btn ghost" data-lab="${it.z}"><span>拿「${it.z}」去玩印花<span class="te">Make a pattern with ${it.z}</span></span></button></div>`;
   $('#drPrev').disabled = ii === 0; $('#drNext').disabled = ii === CATS[ci].items.length - 1;
   drBody.scrollTop = 0;
@@ -2408,7 +2423,7 @@ C.merch.forEach((p, i) => {
   // views: every photo given, padded with placeholders up to two (shot 1 / in-use detail)
   const ph = (k, t, sub) => `<div class="ph v"><div class="t"><b>商品照待補 · 視角 ${k}<span class="te">Photo coming · view ${k}</span></b>${sub}</div></div>`;
   const vs = p.images.map((s, j) => `<img class="v" src="${s}" alt="${p.name} 視角 ${j + 1}" loading="lazy">`);
-  if (vs.length < 1) vs.push(ph(1, '', p.en)); if (vs.length < 2) vs.push(ph(2, '', '情境／細節 · In use / detail'));
+  if (vs.length < 1) vs.push(ph(1, '', p.en)); if (vs.length < 2) vs.push(ph(2, '', '<span class="zh-o">情境／細節 · </span>In use / detail'));
   d.innerHTML = `<div class="card" tabindex="0" aria-label="${p.name}，按 Enter 切換視角"><div class="views${vs.length < 2 ? ' one' : ''}">${vs.map(() => '<i></i>').join('')}</div><div class="vw">${vs.join('')}</div></div>
     <div class="meta"><h3>${p.name}</h3><span class="en">${p.en}</span></div><p class="note">${p.note}${p.noteEn ? `<span class="te">${p.noteEn}</span>` : ''}</p>`;
   const card = d.querySelector('.card'), dots = [...d.querySelectorAll('.views i')], imgs = [...d.querySelectorAll('.vw .v')];
@@ -2503,7 +2518,7 @@ C.merch.forEach((p, i) => {
 (() => {
   const $ = q => document.querySelector(q);
   const use = n => (window.claude && typeof window.claude.use === 'function') ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
-  const msg = (t, k = '') => { const m = $('#pMsg'); m.textContent = t; m.className = 'pv-msg ' + k; };
+  const msg = (t, k = '') => { const m = $('#pMsg'); if (document.documentElement.classList.contains('en') && t.includes(' · ')) t = t.slice(t.indexOf(' · ') + 3); m.textContent = t; m.className = 'pv-msg ' + k; };   // EN mode: English half only
   // the finished pattern as a 1080×1080 PNG
   function patternBlob() {
     const c = document.createElement('canvas'); c.width = c.height = 1080; const x = c.getContext('2d');
@@ -3345,4 +3360,46 @@ C.merch.forEach((p, i) => {
 })();
 </script>
 
+<script>
+/* ---------- LANGUAGE: 中 (bilingual, as designed) / EN (English only).
+   Chinese text that sits next to an English line (.te / .ti / small / p.en / .line-en) is wrapped once and hidden in EN.
+   Zhuyin symbols and the Chinese words being taught stay — they are the content. ---------- */
+(() => {
+  const EN = '.te,.ti,.eno,small,.en2,.closing p>span,.team em.role>i,.team>div>span,.school p>span,.sp-t>span,.legal p>span,figcaption>span,.sp-b i', CJK = /[㐀-鿿！-～　-〿]/, HAN = /[㐀-鿿]/;
+  const root = document.documentElement, btn = document.getElementById('langBtn');
+  const SKIP = 'script,style,textarea,canvas,svg,#langBtn,#drTitle,.dr-z,.bz';
+  function prep(E) {
+    if (E.closest(SKIP)) return;
+    const kids = [...E.childNodes];
+    if (!kids.some(n => n.nodeType === 1 && n.matches(EN))) return;
+    kids.forEach(n => {
+      if (n.nodeType === 3) { if (CJK.test(n.textContent)) { const w = document.createElement('span'); w.className = 'zhw'; w.textContent = n.textContent; E.replaceChild(w, n); } }
+      else if (n.nodeType === 1 && !n.matches(EN) && !n.classList.contains('zhw')) {
+        if (n.tagName === 'BR') n.classList.add('zhw');
+        else if (HAN.test(n.textContent) && !n.querySelector(EN)) n.classList.add('zhw');
+      }
+    });
+  }
+  function pairs(R) {
+    R.querySelectorAll('.en,.line-en').forEach(e => { const p = e.previousElementSibling; if (p && !p.matches('.en,.line-en') && HAN.test(p.textContent)) p.classList.add('zhw'); });
+  }
+  function all(R) {
+    R = R || document.body;
+    R.querySelectorAll(EN).forEach(e => e.parentElement && prep(e.parentElement));
+    pairs(R);
+  }
+  let busy = false;
+  const mo = new MutationObserver(() => { if (busy) return; busy = true; try { all(document.body); } catch (e) {} busy = false; });
+  function set(m, save) {
+    root.classList.toggle('en', m === 'en'); root.lang = m === 'en' ? 'en' : 'zh-Hant';
+    btn && btn.setAttribute('aria-pressed', m === 'en');
+    if (save) { try { localStorage.setItem('bpmf_lang', m); } catch (e) {} try { history.replaceState(null, '', m === 'en' ? '#en' : location.pathname + location.search); } catch (e) {} }
+    try { window.bpmfTrack && window.bpmfTrack('language_switch', {lang: m}); } catch (e) {}
+  }
+  all(); mo.observe(document.body, {childList: true, subtree: true});
+  let start = 'zh'; try { if (/#en\b/.test(location.hash) || localStorage.getItem('bpmf_lang') === 'en') start = 'en'; } catch (e) {}
+  set(start, false);
+  btn && btn.addEventListener('click', () => set(root.classList.contains('en') ? 'zh' : 'en', true));
+})();
+</script>
 </body></html>
