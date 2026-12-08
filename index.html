@@ -1151,6 +1151,7 @@ html.intro-on{overflow:hidden}
 .langbtn b[data-l="en"]{font-family:var(--en)}
 html:not(.en) .langbtn b[data-l="zh"],html.en .langbtn b[data-l="en"]{background:var(--ink);color:#fff}
 @media (max-width:900px){.langbtn{order:2;margin-left:auto}.menu-btn{order:3}}
+.nm-en{display:none;font-weight:inherit}html.en .nm-en{display:inline}
 zh-t{display:inline}   /* wrapper for Chinese text beside an English line: not a span, so span styles (block, small, grey) never reach it */
 html.en .zhw,html.en .zh-o{display:none!important}
 html:not(.en) .eno{display:none!important}
@@ -1612,7 +1613,7 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
         <div><em class="role">執行編輯<i>Editor</i></em>吳儀妮<span>YI-NI WU</span></div>
       </div>
     </div>
-    <div class="school"><p>國立臺灣師範大學　圖文傳播學系<span>National Taiwan Normal University · Department of Graphic Arts and Communications</span></p><p>指導老師　涂卉<span>Advisor: Prof. Hui Tu</span></p></div>
+    <div class="school"><p>國立臺灣師範大學　圖文傳播學系<span>National Taiwan Normal University · Department of Graphic Arts and Communications</span></p><p>指導老師　涂卉<span>Advisor: <b class="nm-en">涂卉 </b>Prof. Hui Tu</span></p></div>
     <!-- 支持區：把 href="#" 換成正式的 IG 帳號網址與贊助連結 -->
     <div class="support">
       <p class="sp-t">喜歡這個計畫嗎？<span>Enjoy the project? Follow or support us.</span></p>

@@ -539,10 +539,10 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
     </div>
     <hr>
     <dl class="kv">
-      <dt>視覺統籌<small>Art Direction</small></dt><dd>黃語涵<small>YU-HAN HUANG</small></dd>
-      <dt>插畫設計<small>Illustration</small></dt><dd>蕭卉琪<small>HUI-CHI HSIAO</small></dd>
-      <dt>執行編輯<small>Editor</small></dt><dd>吳儀妮<small>YI-NI WU</small></dd>
-      <dt>指導老師<small>Advisor</small></dt><dd>涂卉<small>Prof. Hui Tu</small></dd>
+      <dt>視覺統籌<small>Art Direction</small></dt><dd class="nm">黃語涵<small>YU-HAN HUANG</small></dd>
+      <dt>插畫設計<small>Illustration</small></dt><dd class="nm">蕭卉琪<small>HUI-CHI HSIAO</small></dd>
+      <dt>執行編輯<small>Editor</small></dt><dd class="nm">吳儀妮<small>YI-NI WU</small></dd>
+      <dt>指導老師<small>Advisor</small></dt><dd class="nm">涂卉<small>Prof. Hui Tu</small></dd>
       <dt>執行單位<small>Executing unit</small></dt><dd>國立臺灣師範大學　圖文傳播學系<small>National Taiwan Normal University · Department of Graphic Arts and Communications</small></dd>
     </dl>
     <hr>
@@ -1191,7 +1191,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   var EN_SEL='small,span.en2',body=document.body,mode='zh',busy=false;
   function isEn(n){return n.nodeType===1&&n.matches&&n.matches(EN_SEL);}
   function prep(E){
-    if(!E||E.nodeType!==1||E.closest('h1,h2,header.top,script,style,textarea,canvas,button.langbtn'))return;
+    if(!E||E.nodeType!==1||E.closest('h1,h2,header.top,script,style,textarea,canvas,button.langbtn,dd.nm'))return;
     var kids=Array.prototype.slice.call(E.childNodes),hasEn=kids.some(isEn);
     if(!hasEn)return;
     kids.forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var w=document.createElement('span');w.className='zhw';w.textContent=n.textContent;E.replaceChild(w,n);}});
