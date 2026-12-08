@@ -751,7 +751,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   function newPat(){var m,prev=pat&&pat.m;do{m=Math.floor(Math.random()*9);}while(m===prev);
     pat={m:m,way:WAYS[Math.floor(Math.random()*WAYS.length)],lay:LAY[Math.floor(Math.random()*LAY.length)]};}
   function drawPattern(x,w,h){
-    var cs=Math.round(Math.min(w,h)/3.2),P=pat,rows=Math.ceil(h/cs)+2,cols=Math.ceil(w/cs)+2,ox=(w-cols*cs)/2,oy=(h-rows*cs)/2;
+    var cs=Math.round(Math.min(w,h)/6.4),P=pat,rows=Math.ceil(h/cs)+2,cols=Math.ceil(w/cs)+2,ox=(w-cols*cs)/2,oy=(h-rows*cs)/2;
     paperBg(x,w,h,false);
     for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
       var col=P.way.fg[(P.lay==='check'?(r+c):0)%P.way.fg.length],im=tinted(P.m,col);if(!im)continue;
