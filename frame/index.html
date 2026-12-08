@@ -812,11 +812,13 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   var M=88;
   function scrim(x,y0,y1,c0,c1){var g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0));}
   function ls(x,v){if('letterSpacing' in x)x.letterSpacing=v;}
+  // random pattern: keep a clean paper band at the top so the logo never sits on the motifs
+  function logoBand(x){if(photo)return;x.save();x.beginPath();x.rect(0,0,W,250);x.clip();paperBg(x,W,H,false);x.restore();}
   function wlogo(x,px,py,w){if(logoW.complete&&logoW.naturalWidth)x.drawImage(logoW,px,py,w,w*190/848);}
   function nameAt(x,rx,ry,rw,rh,alpha,dark,left){var s=Math.min(rw/LW,rh/LH),w=LW*s,h=LH*s,ox=rx+(rw-w)/2,   /* always centred */oy=ry+(rh-h)/2;drawNameLayout(x,ox,oy,s,alpha,{solid:true,trace:false,dark:dark});x.drawImage(ink,ox,oy,w,h);}
   var TAG_EN="Take Taiwan's Zhuyin home";
   function sty0(x){ // minimal white: a quiet white card
-    bgFill(x,0,0,W,H);if(photo){scrim(x,0,320,'rgba(20,18,19,.35)','rgba(20,18,19,0)');wlogo(x,M,92,300);}else if(logoD.complete&&logoD.naturalWidth)x.drawImage(logoD,M,92,300,300*190/848);
+    bgFill(x,0,0,W,H);if(photo){scrim(x,0,320,'rgba(20,18,19,.35)','rgba(20,18,19,0)');wlogo(x,M,92,300);}else if(logoD.complete&&logoD.naturalWidth){logoBand(x);x.drawImage(logoD,M,92,300,300*190/848);}
     x.save();x.shadowColor='rgba(20,18,19,.2)';x.shadowBlur=60;x.shadowOffsetY=16;x.fillStyle='rgba(255,255,255,.95)';x.fillRect(M,880,W-2*M,960);x.restore();
     var ix=M+44,iw=W-2*M-88;
     txt(x,'我的名字，用注音寫','500 30px '+ZH,COL.ink,ix,924);ls(x,'2px');txt(x,'MY NAME IN ZHUYIN','400 20px '+EN,COL.grey,ix+iw,930,'right');ls(x,'0px');
@@ -826,7 +828,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
     txt(x,TAG_EN+'　把臺灣的注音，帶走','400 22px '+EN,COL.grey,ix,1748);
   }
   function sty1(x){ // ink: a dim photo, text straight on it
-    bgFill(x,0,0,W,H);x.fillStyle='rgba(20,18,19,.3)';x.fillRect(0,0,W,H);scrim(x,900,H,'rgba(20,18,19,0)','rgba(20,18,19,.6)');wlogo(x,M,92,300);
+    bgFill(x,0,0,W,H);x.fillStyle='rgba(20,18,19,.3)';x.fillRect(0,0,W,H);scrim(x,900,H,'rgba(20,18,19,0)','rgba(20,18,19,.6)');if(photo)wlogo(x,M,92,300);else{logoBand(x);x.drawImage(logoD,M,92,300,300*190/848);}
     txt(x,'我的名字，用注音寫','500 36px '+ZH,'#fff',M,960);ls(x,'2px');txt(x,'MY NAME IN ZHUYIN','400 20px '+EN,'rgba(255,255,255,.7)',M,1016);ls(x,'0px');
     nameAt(x,M,1070,W-2*M,590,.95,true,true);
     txt(x,'#BOPOMOFO','600 34px '+EN,'#fff',M,1722);txt(x,HANDLE,'400 24px '+EN,'rgba(255,255,255,.8)',W-M,1729,'right');
@@ -858,7 +860,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   }
   function sty4(x){ // centred, bright
     bgFill(x,0,0,W,H);x.fillStyle='rgba(255,255,255,.14)';x.fillRect(0,0,W,H);
-    scrim(x,0,340,'rgba(255,255,255,.72)','rgba(255,255,255,0)');scrim(x,900,H,'rgba(255,255,255,0)','rgba(255,255,255,.95)');
+    scrim(x,0,340,'rgba(255,255,255,.72)','rgba(255,255,255,0)');scrim(x,900,H,'rgba(255,255,255,0)','rgba(255,255,255,.95)');logoBand(x);
     x.drawImage(logoD,(W-300)/2,92,300,300*190/848);
     txt(x,'我的名字，用注音寫','500 40px '+ZH,COL.ink,W/2,980,'center');ls(x,'3px');txt(x,'MY NAME IN ZHUYIN','400 20px '+EN,COL.grey,W/2,1036,'center');ls(x,'0px');
     nameAt(x,M,1090,W-2*M,590,1,false);
