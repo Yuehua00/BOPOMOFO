@@ -517,6 +517,13 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .sbtn:active{transform:scale(.94);background:var(--pink);color:#fff}
 .sbtn[aria-pressed="true"]{background:var(--ink);color:#fff}
 .sbtn:disabled{opacity:.35;pointer-events:none}
+.pal-wrap{margin-top:1rem}.pal-wrap .lbl{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:.6rem;margin-top:0}.pal-wrap .lbl .ti{grid-column:1}.pal-hint{display:none;grid-column:2;grid-row:1;font-style:normal;font-size:.72rem;color:var(--muted,#929399)}
+@media (max-width:760px){
+  .pal-wrap{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:20;padding:.6rem .7rem .7rem;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px var(--line),0 10px 26px -14px rgba(57,53,54,.45)}
+  .pal-hint{display:inline}
+  .pal-wrap .palette{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;max-height:none;margin-top:.45rem;padding:2px 2px 6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .pal-wrap .palette button{flex:0 0 42px;width:42px;height:42px;scroll-snap-align:start}
+}
 .palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:4px;margin-top:1rem;max-height:172px;overflow-y:auto;padding:2px}
 .palette button{aspect-ratio:1;border:1px solid var(--line);background:var(--paper);font-weight:900;font-size:1.05rem;border-radius:6px;transition:transform .25s var(--spring),background .2s,color .2s}
 .palette button:hover{transform:translateY(-3px) rotate(-8deg);background:var(--pink);color:#fff;border-color:var(--pink)}
@@ -1492,6 +1499,10 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
           <div class="ed-wrap"><p class="ed-cap" id="edCap">在左上虛線格裡排列，其他格會自動對稱<span class="te">Arrange inside the dashed top-left cell; the rest mirrors automatically</span></p>
             <div class="ed" id="ed"><canvas id="edCanvas"></canvas><div class="quad" id="quad"><span>在這一格排列<span class="te">Arrange in this cell</span></span></div></div>
           </div>
+          <div class="pal-wrap">
+            <span class="lbl">點注音加入格子<span class="ti">Tap a symbol to add it</span><em class="pal-hint" aria-hidden="true">左右滑動 ⇆</em></span>
+            <div class="palette" id="palette"></div>
+          </div>
           <div class="ed-ctl">
             <button class="sbtn" id="tRot" disabled>旋轉 90°<span class="te">Rotate</span></button>
             <button class="sbtn" id="tBig" disabled>放大<span class="te">Bigger</span></button>
@@ -1500,8 +1511,6 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
             <button class="sbtn" id="tShuffle">隨機<span class="te">Random</span></button>
             <button class="sbtn" id="tClear">清空<span class="te">Clear</span></button>
           </div>
-          <span class="lbl">點一下加入符號<span class="ti">Tap to add a symbol</span></span>
-          <div class="palette" id="palette"></div>
         </div>
 
         <div id="motifUI" hidden>
