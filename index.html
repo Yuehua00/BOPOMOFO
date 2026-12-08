@@ -455,7 +455,11 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .face img{width:100%;height:100%;object-fit:cover}
 .face.front{box-shadow:inset 18px 0 24px -18px rgba(0,0,0,.25)}
 .face.back{transform:rotateY(180deg);box-shadow:inset -18px 0 24px -18px rgba(0,0,0,.25)}
-.book-shadow{position:absolute;inset:auto 6% -18px;height:22px;background:radial-gradient(ellipse at center,rgba(0,0,0,.22),transparent 70%);pointer-events:none}
+.book-shadow{display:none}
+/* shadow sits behind the book (soft drop shadow), not as a puddle under it */
+.book::before{content:"";position:absolute;top:0;bottom:0;left:0;right:0;transform:translateZ(-2px);box-shadow:14px 22px 46px -10px rgba(57,53,54,.34),4px 6px 14px -4px rgba(57,53,54,.18);pointer-events:none;transition:left .8s var(--ease),right .8s var(--ease)}
+.book.closed-front::before{left:50%}
+.book.closed-back::before{right:50%}
 .single{display:none;position:relative;width:min(100%,420px);aspect-ratio:641/910;overflow:hidden;background:#fff;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);touch-action:pan-y}
 .single{perspective:1600px;overflow:visible}
 .single>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
