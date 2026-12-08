@@ -1,0 +1,171 @@
+/**
+ * BOPOMOFO 後台 v2（jessica940803 帳號）
+ * 1. 打卡框：回饋、匿名使用事件、同意上傳的作品圖
+ * 2. 主網站：公開作品牆（任何人免登入發布印花，可刪除自己的）
+ * 先執行 setup（建立試算表與資料夾），再部署成「網頁應用程式」：執行身分＝我，存取權＝所有人
+ */
+const TOKEN = 'bpmf-0c3148e87881a000';
+const WALL_MAX = 200;   // 作品牆最多顯示幾件
+
+const SHEETS = {
+  feedback: ['時間', '領獎代碼', '訪客ID', 'Q1 想到臺灣第一個浮現的', 'Q2 對注音的印象改變', 'Q3 最能認識臺灣文化的方式', 'Q4 最想帶走的周邊', 'Q5 留一句話'],
+  event: ['時間', '訪客ID', '事件', '細節', '裝置'],
+  image: ['時間', '訪客ID', '樣式', '圖片連結'],
+  wall: ['時間', '訪客ID', '檔案ID', '已刪除'],
+};
+const TAB = { feedback: '回饋', event: '使用事件', image: '作品圖', wall: '作品牆' };
+
+function props() { return PropertiesService.getScriptProperties(); }
+
+function setup() {
+  const p = props();
+  let ss;
+  if (p.getProperty('SHEET_ID')) ss = SpreadsheetApp.openById(p.getProperty('SHEET_ID'));
+  else { ss = SpreadsheetApp.create('BOPOMOFO 網站後台紀錄'); p.setProperty('SHEET_ID', ss.getId()); }
+  ss.setSpreadsheetTimeZone('Asia/Taipei');
+  Object.keys(SHEETS).forEach(k => {
+    const sh = ss.getSheetByName(TAB[k]) || ss.insertSheet(TAB[k]);
+    if (sh.getLastRow() === 0) { sh.appendRow(SHEETS[k]); sh.setFrozenRows(1); sh.getRange(1, 1, 1, SHEETS[k].length).setFontWeight('bold').setBackground('#F2F2F2'); }
+  });
+  const first = ss.getSheetByName('工作表1') || ss.getSheetByName('Sheet1');
+  if (first && first.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(first);
+  ['IMAGE_FOLDER:BOPOMOFO 打卡作品', 'WALL_FOLDER:BOPOMOFO 作品牆'].forEach(s => {
+    const [key, name] = s.split(':');
+    if (!p.getProperty(key)) p.setProperty(key, DriveApp.createFolder(name).getId());
+  });
+  Logger.log('試算表：' + ss.getUrl());
+  return ss;
+}
+
+function sheet(k) { return SpreadsheetApp.openById(props().getProperty('SHEET_ID')).getSheetByName(TAB[k]); }
+const clip = (v, n) => String(v == null ? '' : v).slice(0, n || 500);
+function out(s) { return ContentService.createTextOutput(s); }
+function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+function saveJpeg(folderKey, dataUrl, name) {
+  const blob = Utilities.newBlob(Utilities.base64Decode(dataUrl.split(',')[1]), 'image/jpeg', name + '.jpg');
+  return DriveApp.getFolderById(props().getProperty(folderKey)).createFile(blob);
+}
+
+function doPost(e) {
+  let d; try { d = JSON.parse(e.postData.contents); } catch (err) { return out('bad json'); }
+  if (!d || d.token !== TOKEN) return out('denied');
+  const lock = LockService.getScriptLock(); lock.waitLock(15000);
+  try {
+    const now = new Date(), stamp = Utilities.formatDate(now, 'Asia/Taipei', 'yyyyMMdd-HHmmss');
+    if (d.type === 'feedback') {
+      const a = d.answers || {};
+      sheet('feedback').appendRow([now, clip(d.code, 40), clip(d.id, 60), clip(a.q1), clip(a.q2), clip(a.q3), clip(a.q4), clip(a.q5, 1000)]);
+    } else if (d.type === 'event') {
+      sheet('event').appendRow([now, clip(d.id, 60), clip(d.event, 60), clip(d.meta, 200), clip(d.ua, 20)]);
+    } else if (d.type === 'image' && /^data:image\/jpeg;base64,/.test(d.image || '')) {
+      const f = saveJpeg('IMAGE_FOLDER', d.image, stamp + '-' + clip(d.id, 12));
+      sheet('image').appendRow([now, clip(d.id, 60), clip(d.style, 40), f.getUrl()]);
+    } else if (d.type === 'wall' && /^data:image\/jpeg;base64,/.test(d.image || '') && d.image.length < 3e6) {
+      const f = saveJpeg('WALL_FOLDER', d.image, stamp + '-' + clip(d.id, 12));
+      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      sheet('wall').appendRow([now, clip(d.id, 60), f.getId(), '']);
+      CacheService.getScriptCache().remove('wall');
+    } else if (d.type === 'wallDel') {
+      const sh = sheet('wall'), v = sh.getDataRange().getValues();
+      for (let r = 1; r < v.length; r++) if (v[r][2] === d.file && v[r][1] === d.id) {
+        sh.getRange(r + 1, 4).setValue('yes');
+        try { DriveApp.getFileById(d.file).setTrashed(true); } catch (err) {}
+      }
+      CacheService.getScriptCache().remove('wall');
+    }
+    return out('ok');
+  } finally { lock.releaseLock(); }
+}
+
+function doGet(e) {
+  if (e && e.parameter && e.parameter.wall) {
+    const cache = CacheService.getScriptCache(), hit = cache.get('wall');
+    if (hit) return json(JSON.parse(hit));
+    const v = sheet('wall').getDataRange().getValues().slice(1).filter(r => r[2] && !r[3]);
+    const list = v.reverse().slice(0, WALL_MAX).map(r => ({
+      id: r[2], v: r[1], t: new Date(r[0]).getTime(),
+      src: 'https://drive.google.com/thumbnail?id=' + r[2] + '&sz=w800'
+    }));
+    cache.put('wall', JSON.stringify(list), 30);
+    return json(list);
+  }
+  return out('BOPOMOFO backend is running');
+}
+
+/**
+ * BOPOMOFO 周邊商品線上選購表單（12/18–12/20 選購・先匯款・2027 年 1 月寄出）
+ * 執行 createShopForm：建立表單＋回覆試算表，並設定 12/20 23:59 自動關閉
+ * 匯款帳號請建好後到表單「編輯連結」自己貼進說明（取代【帳號】）
+ */
+const SHOP_CLOSE_AT = new Date('2026-12-20T23:59:00+08:00');
+
+function createShopForm() {
+  const form = FormApp.create('BOPOMOFO 周邊商品選購｜把注音帶回家');
+  form.setDescription(
+    '臺灣注音印花 BOPOMOFO 周邊商品線上選購。\n' +
+    '📅 選購期間：2026/12/18（五）～12/20（日）23:59\n' +
+    '📦 寄送：預計 2027 年 1 月以中華郵政寄出，運費 NT$60，滿 NT$399 免運。\n' +
+    '💳 請先完成匯款，再填寫本表單並填上轉帳帳號末五碼；未完成匯款的訂單恕不保留。\n' +
+    '匯款資訊：國泰世華銀行（013）　帳號：【帳號】　戶名：黃語涵\n' +
+    '國立臺灣師範大學 圖文傳播學系 116 級畢業展 · IG @bopomofo.ntnu');
+  form.setProgressBar(true);
+  form.setConfirmationMessage('收到你的訂單了，謝謝！確認款項後會私訊 IG 通知，商品預計 2027 年 1 月以中華郵政寄出。');
+
+  const num = FormApp.createTextValidation().setHelpText('請填數字，不需要的填 0').requireWholeNumber().build();
+  const qty = (t, h) => form.addTextItem().setTitle(t).setHelpText(h || '').setValidation(num).setRequired(true);
+
+  form.addSectionHeaderItem().setTitle('訂購人');
+  form.addTextItem().setTitle('姓名').setRequired(true);
+  form.addTextItem().setTitle('IG 帳號').setHelpText('確認訂單和出貨通知會私訊這個帳號').setRequired(true);
+
+  form.addSectionHeaderItem().setTitle('01 注音吊飾 · Charms');
+  qty('注音壓克力片 NT$10／個', 'Zhuyin Acrylic Charm');
+  form.addTextItem().setTitle('想要哪些注音符號？').setHelpText('例如：ㄅ×2、ㄇ×1（沒買注音壓克力片可留空）');
+  qty('幾何壓克力片 NT$20／個', 'Geometric Acrylic Charm');
+  qty('鋼絲圈 NT$5／個', 'Wire Ring · 買 4 個壓克力・免費送 1 個');
+
+  form.addSectionHeaderItem().setTitle('02 互動小物 · Play');
+  qty('搖搖樂 NT$80／個', 'Shake Shake');
+  form.addGridItem().setTitle('鍵盤 NT$30／一鍵').setHelpText('Keycap · 每一列選數量，不需要的選 0')
+    .setRows(['1 鍵款 NT$30', '2 鍵款 NT$60', '3 鍵款 NT$90', '4 鍵款 NT$120', '5 鍵款 NT$150'])
+    .setColumns(['0', '1', '2', '3']).setRequired(true);
+
+  form.addSectionHeaderItem().setTitle('03 配件・紙品 · Extras');
+  qty('飾品 NT$80／個', 'Accessory');
+  qty('糖果包＋珠鏈 NT$5／個', 'Candy Pack + Bead Chain');
+  qty('明信片 NT$15／張', 'Postcard');
+
+  form.addSectionHeaderItem().setTitle('寄送資料').setHelpText('預計 2027 年 1 月以中華郵政寄出 · 運費 NT$60，滿 NT$399 免運');
+  form.addTextItem().setTitle('收件人姓名').setRequired(true);
+  form.addTextItem().setTitle('收件人手機').setRequired(true)
+    .setValidation(FormApp.createTextValidation().setHelpText('請填 10 碼手機號碼，例如 0912345678')
+      .requireTextMatchesPattern('^09\\d{8}$').build());
+  form.addParagraphTextItem().setTitle('收件地址（含郵遞區號）').setHelpText('以中華郵政寄送 · 運費 NT$60，滿 NT$399 免運').setRequired(true);
+
+  form.addSectionHeaderItem().setTitle('付款').setHelpText('匯款資訊：國泰世華銀行（013）　帳號：【帳號】　戶名：黃語涵');
+  form.addTextItem().setTitle('轉帳帳號末五碼（請先完成匯款）').setHelpText('請先匯款完成再填寫，我們會以末五碼對帳')
+    .setValidation(FormApp.createTextValidation().setHelpText('請填 5 位數字').requireTextMatchesPattern('^\\d{5}$').build())
+    .setRequired(true);
+  form.addParagraphTextItem().setTitle('備註');
+
+  const sheet = SpreadsheetApp.create('BOPOMOFO 線上選購訂單');
+  sheet.setSpreadsheetTimeZone('Asia/Taipei');
+  form.setDestination(FormApp.DestinationType.SPREADSHEET, sheet.getId());
+
+  PropertiesService.getScriptProperties().setProperty('SHOP_FORM_ID', form.getId());
+  if (SHOP_CLOSE_AT > new Date()) ScriptApp.newTrigger('closeForm').timeBased().at(SHOP_CLOSE_AT).create();
+
+  Logger.log('填寫連結：' + form.getPublishedUrl());
+  Logger.log('編輯連結：' + form.getEditUrl());
+  Logger.log('訂單試算表：' + sheet.getUrl());
+}
+
+function closeForm() {
+  const form = FormApp.openById(PropertiesService.getScriptProperties().getProperty('SHOP_FORM_ID'));
+  form.setCustomClosedFormMessage('BOPOMOFO 周邊選購已於 12/20 截止，謝謝大家！商品預計 2027 年 1 月寄出。');
+  form.setAcceptingResponses(false);
+}
+
+/** 一次完成：建立後台試算表＋資料夾，再建立選購表單 */
+function start() { setup(); createShopForm(); }
