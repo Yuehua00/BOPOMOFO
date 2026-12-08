@@ -1149,7 +1149,7 @@ html:not(.en) .langbtn b[data-l="zh"],html.en .langbtn b[data-l="en"]{background
 zh-t{display:inline}   /* wrapper for Chinese text beside an English line: not a span, so span styles (block, small, grey) never reach it */
 html.en .zhw,html.en .zh-o{display:none!important}
 html:not(.en) .eno{display:none!important}
-html.en .closing p>span,html.en .team em.role>i,html.en .team>div>span,html.en .school p>span,html.en .sp-t>span,html.en .legal p>span,html.en figcaption>span,html.en .sp-b i{font-size:1em;opacity:1;margin:0}
+html.en .closing p>span,html.en .team em.role>i,html.en .school p>span,html.en .sp-t>span,html.en .legal p>span,html.en figcaption>span,html.en .sp-b i{font-size:1em;opacity:1;margin:0}
 html.en .meta .en{font-size:1.15em;font-weight:700;color:var(--ink);opacity:1}
 html.en .te,html.en .ti{display:inline;font-size:1em;opacity:1;margin:0;color:inherit;letter-spacing:inherit;line-height:inherit}
 html.en .chip .wd small{display:block;font-size:1em;font-weight:700}
@@ -3404,7 +3404,7 @@ C.merch.forEach((p, i) => {
    Chinese text that sits next to an English line (.te / .ti / small / p.en / .line-en) is wrapped once and hidden in EN.
    Zhuyin symbols and the Chinese words being taught stay — they are the content. ---------- */
 (() => {
-  const EN = '.te,.ti,.eno,small,.en2,.closing p>span,.team em.role>i,.team>div>span,.school p>span,.sp-t>span,.legal p>span,figcaption>span,.sp-b i', CJK = /[㐀-鿿！-～　-〿]/, HAN = /[㐀-鿿]/;
+  const EN = '.te,.ti,.eno,small,.en2,.closing p>span,.team em.role>i,.school p>span,.sp-t>span,.legal p>span,figcaption>span,.sp-b i', CJK = /[㐀-鿿！-～　-〿]/, HAN = /[㐀-鿿]/;
   const root = document.documentElement, btn = document.getElementById('langBtn');
   const SKIP = 'script,style,textarea,canvas,svg,#langBtn,#drTitle,.dr-z,.bz';
   function prep(E) {
