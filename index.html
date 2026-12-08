@@ -4,7 +4,7 @@
 <meta name="description" content="BOPOMOFO — Visual Translation of Taiwanese Zhuyin. Explore Taiwanese culture through Bopomofo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lato:wght@300;400;700;900&display=swap">
 <style>
 /* Layout concept: an exhibition floor on the poster's grey dot grid — hard-edged
    tiles in the four tone colours, oversized Zhuyin, one interaction idea per room.
@@ -22,7 +22,7 @@
   --line:#DCDBDC;
   --muted:#6E6B6D;
   --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --en:"Poppins","Noto Sans TC",system-ui,sans-serif;
+  --en:"Lato","Noto Sans TC",system-ui,sans-serif;
   --col:100vw;   /* mobile-first: phone layout is the base, wider screens get the breakpoints below */
   --gut-l:max(16px, env(safe-area-inset-left, 0px));
   --gut-r:max(16px, env(safe-area-inset-right, 0px));
@@ -2533,7 +2533,7 @@ C.merch.forEach((p, i) => {
     const dpr = Math.min(devicePixelRatio || 1, 2);
     x.fillStyle = window.__bpmfPattern(x, window.__bpmfScale() * 2.2 / dpr); x.fillRect(0, 0, 1080, 1080);
     x.fillStyle = 'rgba(255,255,255,.92)'; x.fillRect(820, 1024, 240, 40);
-    x.fillStyle = '#393536'; x.font = '600 20px Poppins, "Noto Sans TC", sans-serif'; x.textBaseline = 'middle'; x.fillText('BOPOMOFO · 注音印花', 836, 1045);
+    x.fillStyle = '#393536'; x.font = '600 20px Lato, "Noto Sans TC", sans-serif'; x.textBaseline = 'middle'; x.fillText('BOPOMOFO · 注音印花', 836, 1045);
     return new Promise(r => c.toBlob(r, 'image/png'));
   }
   const fname = () => `bopomofo-pattern-${new Date().toISOString().slice(0, 10)}.png`;
@@ -2603,7 +2603,7 @@ C.merch.forEach((p, i) => {
     if (wm) { const wmW = wmH * wm.naturalWidth / wm.naturalHeight; x.drawImage(wm, (W - wmW) / 2, y, wmW, wmH); }
     y += wmH + capH * .09;
     const d = new Date();
-    x.fillStyle = '#929399'; x.textAlign = 'center'; x.font = `500 ${capH * .055}px Poppins, ${zh}`;
+    x.fillStyle = '#929399'; x.textAlign = 'center'; x.font = `500 ${capH * .055}px Lato, ${zh}`;
     x.fillText(`臺灣注音印花 · @bopomofo.ntnu · ${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`, W / 2, y);
     return new Promise(r => c.toBlob(r, 'image/png'));
   }
@@ -3058,7 +3058,7 @@ C.merch.forEach((p, i) => {
       bx.strokeStyle = LINE; bx.lineWidth = 1.2; bx.strokeRect(x + .5, y + .5, G.S, G.S); bx.strokeRect(n + .5, y + .5, G.N, G.S);
       // model in the first column: one printed, then fading tracing copies
       if (c === 0 && r < 3) { bx.fillStyle = r === 0 ? '#393536' : r === 1 ? '#d9d9db' : '#ececed'; bx.font = `400 ${G.S * .62}px ${FONT}`; bx.textAlign = 'center'; bx.textBaseline = 'middle'; bx.fillText(sym, x + G.S / 2, y + G.S * .53); }
-      if (c === 0 && r === 0) { bx.fillStyle = '#009E96'; bx.font = `600 ${Math.min(G.N * .42, 13)}px Poppins, sans-serif`; bx.fillText(PY[sym], n + G.N / 2, y + G.S / 6 + 1); }
+      if (c === 0 && r === 0) { bx.fillStyle = '#009E96'; bx.font = `600 ${Math.min(G.N * .42, 13)}px Lato, sans-serif`; bx.fillText(PY[sym], n + G.N / 2, y + G.S / 6 + 1); }
     }
     bx.strokeStyle = LINE; bx.lineWidth = 1.5; bx.strokeRect(.75, .75, G.w - 1.5, G.h - 1.5);
   }
@@ -3160,7 +3160,7 @@ C.merch.forEach((p, i) => {
       x.save(); x.translate(cx, cy); x.rotate(-12 * Math.PI / 180); x.globalAlpha = .88; x.strokeStyle = x.fillStyle = '#E40077'; x.lineWidth = 3;
       x.beginPath(); x.arc(0, 0, r.width / 2 - 2, 0, 7); x.stroke(); x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, r.width / 2 - 7, 0, 7); x.stroke();
       x.font = `900 ${parseFloat(getComputedStyle(stamp).fontSize)}px ${FONT}`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(stamp.textContent, 0, 2); x.restore(); }
-    x.fillStyle = '#929399'; x.font = `600 12px Poppins, ${FONT}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillText('BOPOMOFO · 注音練習簿', W + pad, H + hh + pad + 20);
+    x.fillStyle = '#929399'; x.font = `600 12px Lato, ${FONT}`; x.textAlign = 'right'; x.textBaseline = 'alphabetic'; x.fillText('BOPOMOFO · 注音練習簿', W + pad, H + hh + pad + 20);
     const blob = await new Promise(r => c.toBlob(r, 'image/png')), name = `bopomofo-practice-${PY[SY[si]]}.png`;
     const dl = window.claude && typeof window.claude.use === 'function' ? await window.claude.use('downloads').catch(() => null) : null;
     if (dl) { dl.save({filename: name, data: blob}).catch(() => {}); return; }

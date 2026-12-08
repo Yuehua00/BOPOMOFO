@@ -55,7 +55,7 @@
 <title>注音打卡框</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Lato:wght@300;400;700;900&display=swap">
 <style>
 /* Layout concept: a phone-first three-step booth on the poster's dot grid.
    Motion: drifting dots and rising Zhuyin, a colour wave through the title, typed copy, headings that tighten into place,
@@ -65,7 +65,7 @@
   --ink:#393536; --grey:#929399; --teal:#009E96; --pink:#E40077; --gold:#BF9D5B;
   --paper:#FBFBFB; --card:#FFFFFF; --line:#DCDBDC; --dot:#F4F4F4; --muted:#6E6B6D; --tray:#F3F2F2;
   --zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
-  --en:"Poppins","Noto Sans TC",system-ui,sans-serif;
+  --en:"Lato","Noto Sans TC",system-ui,sans-serif;
   --spring:cubic-bezier(.34,1.56,.64,1); --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
@@ -788,7 +788,7 @@ body.en .zhw,body.en .zhw-only,body.en h1 #ttlZh,body.en #lead,body.en .card h2 
   function bgFill(x,rx,ry,rw,rh){if(photo)coverRect(x,photo,rx,ry,rw,rh);else{x.save();x.beginPath();x.rect(rx,ry,rw,rh);x.clip();x.translate(rx,ry);drawPattern(x,rw,rh);x.restore();}}
   function toneBar(x,y,h){TONES.forEach(function(col,i){x.fillStyle=col;x.fillRect(i*W/4,y,W/4,h);});}
   function txt(x,s,font,color,px,py,align){x.font=font;x.fillStyle=color;x.textAlign=align||'left';x.textBaseline='top';x.fillText(s,px,py);x.textAlign='left';}
-  var ZH='"Noto Sans TC",sans-serif',EN='Poppins,"Noto Sans TC",sans-serif';
+  var ZH='"Noto Sans TC",sans-serif',EN='Lato,"Noto Sans TC",sans-serif';
   var M=88;
   function scrim(x,y0,y1,c0,c1){var g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,c0);g.addColorStop(1,c1);x.fillStyle=g;x.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0));}
   function ls(x,v){if('letterSpacing' in x)x.letterSpacing=v;}
@@ -884,7 +884,7 @@ body.en .zhw,body.en .zhw-only,body.en h1 #ttlZh,body.en #lead,body.en .card h2 
   }
   var DRAW=[sty0,sty1,sty2,sty4,sty6];   // 紙卡 (sty3) and 雙色 (sty5) retired
   function render(){var c=$('story'),x=c.getContext('2d');x.save();x.clearRect(0,0,W,H);DRAW[styleIdx](x);x.restore();}
-  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 54px "Noto Sans TC"'),document.fonts.load('700 100px Poppins'),document.fonts.load('500 38px "Noto Sans TC"')]).then(render,render);}
+  if(document.fonts&&document.fonts.load){Promise.all([document.fonts.load('900 54px "Noto Sans TC"'),document.fonts.load('700 100px Lato'),document.fonts.load('500 38px "Noto Sans TC"')]).then(render,render);}
   render();
 
   // ---- name -> Zhuyin, using the same converter as the BOPOMOFO site ----
