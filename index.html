@@ -503,6 +503,7 @@ body.grid-on .grid-bg{opacity:1}
 .sym-g:first-child{margin-top:0}
 .ed .quad span{display:none!important;position:absolute;right:6px;bottom:4px;font-size:.7rem;color:var(--pink);font-weight:700;background:rgba(255,255,255,.85);padding:0 .3rem}
 .tok{position:absolute;translate:-50% -50%;border:0;background:transparent;color:transparent;font-weight:900;font-size:calc(var(--s)*18cqw);line-height:1;padding:.08em .12em;cursor:grab;touch-action:none;border-radius:6px;transform:rotate(var(--r))}
+@media (pointer:coarse){.tok{touch-action:pan-y}.tok.drag{touch-action:none;filter:drop-shadow(0 6px 10px rgba(57,53,54,.35))}}   /* swipe over a symbol scrolls; hold to drag */
 .tok:hover{outline:1.5px dashed var(--grey)}
 .tok.sel{outline:2px solid var(--teal);background:rgba(0,158,150,.06)}
 .tok:active{cursor:grabbing}
@@ -2210,12 +2211,28 @@ function renderTokens() {
   syncUI();
 }
 function startDrag(e, i) {
-  e.preventDefault(); L.sel = i; const t = L.tokens[i], node = e.currentTarget; node.setPointerCapture(e.pointerId);
-  ed.querySelectorAll('.tok').forEach((n,j) => n.classList.toggle('sel', j === i)); syncUI(); node.focus({preventScroll:true});
-  const r = ed.getBoundingClientRect(), ox = e.clientX - (r.left + t.x * r.width), oy = e.clientY - (r.top + t.y * r.height);
-  let moved = false;
-  const mv = ev => { moved = true; t.x = (ev.clientX - ox - r.left) / r.width; t.y = (ev.clientY - oy - r.top) / r.height; clampTokens(); node.style.left = t.x * 100 + '%'; node.style.top = t.y * 100 + '%'; drawAll(); };
-  const up = () => { node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up); };
+  // touch: a quick swipe scrolls the page; press and hold (≈0.18 s) or slide sideways to pick a symbol up
+  const node = e.currentTarget, touch = e.pointerType === 'touch', x0 = e.clientX, y0 = e.clientY;
+  if (!touch) e.preventDefault();
+  let armed = !touch, timer = 0;
+  const block = ev => { if (armed) ev.preventDefault(); };
+  const arm = () => {
+    armed = true; node.classList.add('drag'); try { node.setPointerCapture(e.pointerId); } catch (err) {}
+    if (touch && navigator.vibrate) navigator.vibrate(8);
+    L.sel = i; ed.querySelectorAll('.tok').forEach((n,j) => n.classList.toggle('sel', j === i)); syncUI(); node.focus({preventScroll:true});
+  };
+  const t = L.tokens[i], r = ed.getBoundingClientRect(), ox = x0 - (r.left + t.x * r.width), oy = y0 - (r.top + t.y * r.height);
+  const mv = ev => {
+    if (!armed) {
+      const dx = Math.abs(ev.clientX - x0), dy = Math.abs(ev.clientY - y0);
+      if (dy > 6 && dy >= dx) { done(); return; }          // vertical swipe → let the page scroll
+      if (dx > 6) { clearTimeout(timer); arm(); } else return;
+    }
+    t.x = (ev.clientX - ox - r.left) / r.width; t.y = (ev.clientY - oy - r.top) / r.height; clampTokens(); node.style.left = t.x * 100 + '%'; node.style.top = t.y * 100 + '%'; drawAll();
+  };
+  const done = () => { clearTimeout(timer); node.classList.remove('drag'); node.removeEventListener('pointermove', mv); node.removeEventListener('pointerup', up); node.removeEventListener('pointercancel', up); node.removeEventListener('touchmove', block); };
+  const up = () => { if (!armed) arm(); done(); };       // a tap still selects the symbol
+  if (touch) { timer = setTimeout(arm, 180); node.addEventListener('touchmove', block, {passive: false}); } else arm();
   node.addEventListener('pointermove', mv); node.addEventListener('pointerup', up); node.addEventListener('pointercancel', up);
 }
 ed.addEventListener('pointerdown', e => { if (e.target === ed || e.target === edCanvas) { L.sel = -1; ed.querySelectorAll('.tok').forEach(n => n.classList.remove('sel')); syncUI(); } });
@@ -3290,7 +3307,7 @@ C.merch.forEach((p, i) => {
   sayBtn.onclick = () => speak(sayBtn, inp.value.trim(), 'zh-TW', /zh[-_]TW/i);
   sayEn.onclick = () => speak(sayEn, enEl.classList.contains('wait') ? '' : enEl.textContent.trim(), 'en-US', /en[-_]US/i);
   if (TTS) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => {}); }
-  else document.querySelector('.sy-says').innerHTML = '<p class="sy-py">這個瀏覽器不支援朗讀<span class="ti">Read-aloud isn’t supported in this browser</span></p>';
+  else document.querySelector('.sy-says').innerHTML = '<p class="sy-py">App 內建的瀏覽器（例如 IG、LINE、Claude）沒有朗讀功能，用手機的 Safari 或 Chrome 開啟就能聽。<span class="ti">In-app browsers (Instagram, LINE, Claude…) can’t read aloud. Open this page in Safari or Chrome to listen.</span></p><a class="btn" href="https://yuehua00.github.io/BOPOMOFO/#say" target="_blank" rel="noopener" style="margin-top:.6rem">用瀏覽器開啟<span class="ti">Open in browser</span></a>';
   render();
 })();
 
