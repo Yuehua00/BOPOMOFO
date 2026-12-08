@@ -414,7 +414,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 
   <section class="card rv" style="--i:2" aria-labelledby="s2" id="c2">
     <h2 id="s2" class="pre"><span class="no" id="n2">2</span><span class="tt">寫下你的名字</span> <em>Write your name</em></h2>
-    <p class="hint">先輸入你的名字，下面會顯示每個字的注音；再對照淡淡的注音，在下方的格子裡由上往下，一格寫一個符號。<span class="en2">Type your name to see its Zhuyin, then trace each faint symbol in the boxes below, from top to bottom.</span></p>
+    <p class="hint">先輸入你的名字，下面會顯示每個字的注音；再對照淡淡的注音，在下方的格子裡由上往下，一格寫一個符號；金色線連起來的兩格，完成後會自動合成同一格。<span class="en2">Type your name to see its Zhuyin, then trace each faint symbol in the boxes below, one per box, from top to bottom. Two boxes joined by a gold line are merged into one in the result.</span></p>
     <div class="nm"><label for="nameIn">輸入你的名字（中文，最多 4 個字）<small>Type your name (Chinese characters, up to 4)</small></label><input id="nameIn" type="text" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：王小明" enterkeyhint="done"><p class="nmmsg" id="nmMsg" aria-live="polite"></p></div>
     <div class="zref" id="zref" aria-live="polite"></div>
     <div class="pad" id="pad"><canvas id="guides" width="930" height="758"></canvas><canvas id="ink" class="ink" width="930" height="758" aria-label="手寫區"></canvas><div class="padcover" id="padCover" role="button" tabindex="0" aria-label="點一下開始書寫">點一下開始書寫<small>Tap to start writing</small></div></div>
@@ -676,7 +676,36 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   function toneRem(c){if(c.tone==='˙')return 0;var n=rlen(c);return (n===2?2:(n===1&&c.syms[0])?1:n===1?1.5:.5)*1.485;}
   function curCols(){return NAMECOLS.length?NAMECOLS:[{ch:'',syms:['',''],tone:''},{ch:'',syms:['',''],tone:''},{ch:'',syms:['',''],tone:''}];}
   var NAMECOLS=[];
-  function calcLayout(){var cs=curCols(),ms=1;LABH=LAB0+(cs.some(function(c){return c.tone==='˙';})?DOTH:0);cs.forEach(function(c){ms=Math.max(ms,c.syms.length);});LW=cs.length*COLW+(cs.length-1)*CG;LH=LABH+ms*BOX+(ms-1)*VG;}
+  function calcLayout(){var cs=curCols(),ms=1;LABH=LAB0+(cs.some(function(c){return c.tone==='˙';})?DOTH:0);cs.forEach(function(c){ms=Math.max(ms,c.syms.length);});LW=cs.length*COLW+(cs.length-1)*CG;LH=LABH+ms*BOX+(ms-1)*VG;var mw=1;cs.forEach(function(c){mw=Math.max(mw,wboxes(c).length);});WLW=LW;WLH=LABH+mw*BOX+(mw-1)*VG;}
+  // writing pad: every symbol gets its own full-size box (easier on a phone); two symbols that share one box in the result are shrunk back into it
+  var WLW=930,WLH=758;
+  function wboxes(c){var o=[];c.syms.forEach(function(sym,j){var a=Array.from(sym||'');if(a.length===2){o.push({sym:a[0],j:j,part:1});o.push({sym:a[1],j:j,part:2});}else o.push({sym:sym,j:j,part:0});});return o;}
+  function wToneRect(c){if(c.tone==='˙')return toneRect(c);var k=wboxes(c).length,n=rlen(c),cy;
+    if(n===2)cy=LABH+(k-1)*(BOX+VG)-VG/2;else if(n===1&&c.syms[0])cy=LABH+BOX+VG/2;else if(n===1)cy=LABH+(BOX+VG)+BOX/2;else cy=LABH+BOX/2;
+    return {x:BOX+TG,y:cy-BOX*.25,w:TONEW,h:BOX*.5};}
+  function drawWriteGuides(ctx){var cs=curCols();ctx.save();
+    cs.forEach(function(c,i){var x0=i*(COLW+CG);
+      if(c.ch){ctx.font='900 54px "Noto Sans TC",sans-serif';ctx.fillStyle=COL.ink;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.ch,x0+BOX/2,LAB0*.45);}
+      var wb=wboxes(c);
+      wb.forEach(function(b,k){var bx=x0,by=LABH+k*(BOX+VG),bw=BOX;
+        ctx.fillStyle='#ffffff';ctx.fillRect(bx,by,bw,bw);
+        ctx.strokeStyle='#E3E3E5';ctx.lineWidth=3;ctx.setLineDash([]);ctx.beginPath();ctx.moveTo(bx+bw/2,by+12);ctx.lineTo(bx+bw/2,by+bw-12);ctx.moveTo(bx+12,by+bw/2);ctx.lineTo(bx+bw-12,by+bw/2);ctx.stroke();
+        if(b.sym){ctx.fillStyle='rgba(146,147,153,.30)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 '+Math.round(BOX*.66)+'px "Noto Sans TC",sans-serif';ctx.fillText(b.sym,bx+bw/2,by+bw/2+6);}
+        boxStroke(ctx,1,false,12);ctx.strokeRect(bx,by,bw,bw);
+        
+      });
+      wb.forEach(function(b,k){if(b.part===1){var by=LABH+k*(BOX+VG);ctx.fillStyle=COL.gold;ctx.fillRect(x0+BOX*.3,by+BOX-5,BOX*.4,VG+10);}});
+      if(c.tone&&c.syms.length){var tr=wToneRect(c);ctx.fillStyle='#ffffff';ctx.fillRect(x0+tr.x,tr.y,tr.w,tr.h);boxStroke(ctx,1,false,10);ctx.strokeRect(x0+tr.x,tr.y,tr.w,tr.h);
+        ctx.font='900 54px "Noto Sans TC",sans-serif';ctx.fillStyle='rgba(146,147,153,.40)';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(c.tone,x0+tr.x+tr.w/2,tr.y+tr.h/2);}
+    });ctx.restore();}
+  // copy the handwriting from the pad layout into the result layout
+  function composeInk(){var cv=document.createElement('canvas');cv.width=LW;cv.height=LH;var cx=cv.getContext('2d');
+    curCols().forEach(function(c,i){var x0=i*(COLW+CG);
+      wboxes(c).forEach(function(b,k){var sy=LABH+k*(BOX+VG),dy=LABH+b.j*(BOX+VG);
+        if(b.part===0)cx.drawImage(ink,x0,sy,BOX,BOX,x0,dy,BOX,BOX);
+        else cx.drawImage(ink,x0,sy,BOX,BOX,x0+BOX/4,dy+(b.part===2?BOX/2:0),BOX/2,BOX/2);});
+      if(c.tone&&c.syms.length){var a=wToneRect(c),t=toneRect(c);cx.drawImage(ink,x0+a.x,a.y,a.w,a.h,x0+t.x,t.y,t.w,t.h);}
+    });return cv;}
   function boxStroke(ctx,s,solid,dash){if(solid){ctx.strokeStyle='rgba(57,53,54,.3)';ctx.lineWidth=3*s;ctx.setLineDash([]);}else{ctx.strokeStyle='#9A9A9E';ctx.lineWidth=4*s;ctx.setLineDash([dash*s,(dash*.7)*s]);}}
   // vertical writing boxes: one column per character, one square per Zhuyin symbol, the tone mark in its own small box on the right
   function drawNameLayout(ctx,ox,oy,s,alpha,o){
@@ -706,8 +735,8 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
     ctx.restore();
   }
   var gctx=$('guides').getContext('2d');
-  function drawGuides(){gctx.clearRect(0,0,LW,LH);drawNameLayout(gctx,0,0,1,1,{solid:false,trace:true,dark:false});}
-  calcLayout();$('guides').width=LW;$('guides').height=LH;$('ink').width=LW;$('ink').height=LH;PW=LW;PH=LH;drawGuides();
+  function drawGuides(){gctx.clearRect(0,0,WLW,WLH);drawWriteGuides(gctx);}
+  calcLayout();$('guides').width=WLW;$('guides').height=WLH;$('ink').width=WLW;$('ink').height=WLH;PW=WLW;PH=WLH;drawGuides();
   // handwriting
   var ink=$('ink'),ictx=ink.getContext('2d'),pad=$('pad');
   function strokePath(s){ictx.save();if(s.r){ictx.beginPath();ictx.rect(s.r.x,s.r.y,s.r.w,s.r.h);ictx.clip();}try{strokePath0(s);}finally{ictx.restore();}}
@@ -815,7 +844,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   // random pattern: keep a clean paper band at the top so the logo never sits on the motifs
   function logoBand(x){if(photo)return;x.save();x.beginPath();x.rect(0,0,W,250);x.clip();paperBg(x,W,H,false);x.restore();}
   function wlogo(x,px,py,w){if(logoW.complete&&logoW.naturalWidth)x.drawImage(logoW,px,py,w,w*190/848);}
-  function nameAt(x,rx,ry,rw,rh,alpha,dark,left){var s=Math.min(rw/LW,rh/LH),w=LW*s,h=LH*s,ox=rx+(rw-w)/2,   /* always centred */oy=ry+(rh-h)/2;drawNameLayout(x,ox,oy,s,alpha,{solid:true,trace:false,dark:dark});x.drawImage(ink,ox,oy,w,h);}
+  function nameAt(x,rx,ry,rw,rh,alpha,dark,left){var s=Math.min(rw/LW,rh/LH),w=LW*s,h=LH*s,ox=rx+(rw-w)/2,   /* always centred */oy=ry+(rh-h)/2;drawNameLayout(x,ox,oy,s,alpha,{solid:true,trace:false,dark:dark});x.drawImage(composeInk(),ox,oy,w,h);}
   var TAG_EN="Take Taiwan's Zhuyin home";
   function sty0(x){ // minimal white: a quiet white card
     bgFill(x,0,0,W,H);if(photo){scrim(x,0,320,'rgba(20,18,19,.35)','rgba(20,18,19,0)');wlogo(x,M,92,300);}else if(logoD.complete&&logoD.naturalWidth){logoBand(x);x.drawImage(logoD,M,92,300,300*190/848);}
@@ -946,8 +975,8 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   function setCols(cols){
     var sig=JSON.stringify(cols);if(sig===lastSig)return;lastSig=sig;
     NAMECOLS=cols;calcLayout();
-    $('guides').width=LW;$('guides').height=LH;$('ink').width=LW;$('ink').height=LH;PW=LW;PH=LH;
-    pad.style.aspectRatio=LW+' / '+LH;pad.style.width=Math.max(42,Math.min(100,LW/930*100))+'%';
+    $('guides').width=WLW;$('guides').height=WLH;$('ink').width=WLW;$('ink').height=WLH;PW=WLW;PH=WLH;
+    pad.style.aspectRatio=WLW+' / '+WLH;pad.style.width=Math.max(42,Math.min(100,WLW/930*100))+'%';
     drawGuides();strokes=[];redoStack=[];redrawInk();pad.classList.remove('started');setDone(2,false);syncUndo();renderZref();render();if(typeof setWriting==='function')setWriting(false);
   }
   function capName(inp){
@@ -972,8 +1001,8 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   function writeRects(){
     var out=[];
     curCols().forEach(function(c,i){var x0=i*(COLW+CG);
-      c.syms.forEach(function(sym,j){out.push({x:x0,y:LABH+j*(BOX+VG),w:BOX,h:BOX});});
-      if(c.tone&&c.syms.length){var tr=toneRect(c);out.push({x:x0+tr.x,y:tr.y,w:tr.w,h:tr.h});}
+      wboxes(c).forEach(function(b,k){out.push({x:x0,y:LABH+k*(BOX+VG),w:BOX,h:BOX});});
+      if(c.tone&&c.syms.length){var tr=wToneRect(c);out.push({x:x0+tr.x,y:tr.y,w:tr.w,h:tr.h});}
     });
     return out;
   }
