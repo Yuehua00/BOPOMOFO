@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NEZBNVBRVF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEZBNVBRVF');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="BOPOMOFO 臺灣注音印花設計"><meta property="og:description" content="Visual Translation of Taiwanese Zhuyin — 國立臺灣師範大學 圖文傳播學系 畢業製作"><meta property="og:image" content="assets/merch/book-cover.webp"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
+<!doctype html><html lang="zh-Hant" translate="no" class="notranslate"><head><meta name="google" content="notranslate"><meta name="color-scheme" content="only light"><!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=G-NEZBNVBRVF"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-NEZBNVBRVF');</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta property="og:title" content="BOPOMOFO 臺灣注音印花設計"><meta property="og:description" content="Visual Translation of Taiwanese Zhuyin — 國立臺灣師範大學 圖文傳播學系 畢業製作"><meta property="og:image" content="assets/merch/book-cover.webp"><style>[hidden]{display:none!important}body{margin:0}</style></head><body>
 <title>BOPOMOFO</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="BOPOMOFO — Visual Translation of Taiwanese Zhuyin. Explore Taiwanese culture through Bopomofo.">
@@ -10,7 +10,7 @@
    tiles in the four tone colours, oversized Zhuyin, one interaction idea per room.
    Single light theme by choice: it is the CIS ground (#F8F8F8 / white). */
 :root{
-  color-scheme: light;
+  color-scheme: only light;
   --ink:#393536;      /* CIS dark */
   --grey:#929399;     /* 平 — BO */
   --teal:#009E96;     /* PANTONE 3295 C · CMYK C100 Y50 · 上 — PO  / 景 */
@@ -339,7 +339,8 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .chip:hover .in,.chip:focus-visible .in{box-shadow:0 14px 30px -12px rgba(57,53,54,.45)}
 .chip:hover .z{animation:wob .6s var(--spring)}
 .chip.f:hover .in::before{transform:rotate(90deg)}
-.chip{outline:none;-webkit-tap-highlight-color:transparent}
+.chip{outline:none;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.field{-webkit-user-select:none;user-select:none}
 .field.hlon .chip:not(.hl) .in{opacity:.28}
 .chip .in{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .3s}
 .chip.enter .in{animation:chipIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*20ms)}
