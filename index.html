@@ -1168,6 +1168,13 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
 
 .jumped{animation:jumped 1.4s ease}
 @keyframes jumped{0%{box-shadow:inset 0 0 0 3px var(--pink)}100%{box-shadow:inset 0 0 0 3px transparent}}
+
+/* "open in your browser" bar */
+#obBar{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:150;display:grid;grid-template-columns:1fr auto auto;gap:.4rem .8rem;align-items:center;padding:.8rem .9rem;background:#393536;color:#fff;box-shadow:0 12px 28px -12px rgba(20,18,19,.6)}
+#obBar p{margin:0;font-size:.85rem;line-height:1.4}#obBar small{display:block;font-size:.72rem;opacity:.7;font-weight:400}
+#obBar a{background:var(--pink);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;padding:.55rem .9rem;text-align:center;line-height:1.2}
+#obBar .ob-tip{grid-column:1/-1;font-size:.75rem;opacity:.85}
+#obBar .ob-x{border:0;background:none;color:#fff;font-size:1.3rem;line-height:1;padding:.2rem .3rem;cursor:pointer}
 </style>
 
 <!-- ============ INTRO: a two-second opening — ㄅㄆㄇㄈ drop in, become the wordmark, the curtain lifts ============ -->
@@ -3475,6 +3482,37 @@ C.merch.forEach((p, i) => {
   let start = 'zh'; try { if (/#en\b/.test(location.hash) || localStorage.getItem('bpmf_lang') === 'en') start = 'en'; } catch (e) {}
   set(start, false);
   btn && btn.addEventListener('click', () => set(root.classList.contains('en') ? 'zh' : 'en', true));
+})();
+</script>
+<script>
+/* Open in the phone's own browser: in-app browsers (LINE, Instagram, Facebook, Threads, WeChat…) and the
+   claude.ai preview can't use the camera properly, so send the visitor to Safari / Chrome first. */
+(function(){
+  var SITE='https://yuehua00.github.io/BOPOMOFO/';
+  var ua=navigator.userAgent||'', and=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+  var inApp=/\bLine\/|Instagram|FBAN|FBAV|FB_IAB|Barcelona|Threads|MicroMessenger|KAKAOTALK|; wv\)/i.test(ua);
+  var framed=false;try{framed=window.self!==window.top;}catch(e){framed=true;}
+  var here=location.href.split('#')[0], target=/github\.io/.test(location.host)?here:SITE;
+  function banner(){
+    if(document.getElementById('obBar'))return;
+    var b=document.createElement('div');b.id='obBar';
+    b.innerHTML='<p><b>用手機瀏覽器開啟，列印、朗讀等功能才能正常使用</b><small>Open in your phone browser so printing, read-aloud and more work</small></p>'+
+      '<a href="'+target+'" target="_blank" rel="noopener">開啟<small>Open</small></a>'+
+      (inApp&&ios?'<p class="ob-tip">若沒有跳轉：點右上角「⋯」→「在瀏覽器中開啟」<small>If nothing happens: tap “⋯” → “Open in browser”</small></p>':'');
+    document.body.appendChild(b);var x=b.querySelector('.ob-x');if(x)x.onclick=function(){b.remove();};
+  }
+  if(/\bLine\//i.test(ua)&&!/openExternalBrowser=1/.test(location.search)){   // LINE opens this in Safari / Chrome by itself
+    location.replace(here+(here.indexOf('?')<0?'?':'&')+'openExternalBrowser=1');return;
+  }
+  if(inApp&&and){                                   // Android: hand over to the default browser
+    location.href='intent://'+target.replace(/^https?:\/\//,'')+'#Intent;scheme=https;S.browser_fallback_url='+encodeURIComponent(target)+';end';
+    setTimeout(function(){document.readyState==='loading'?addEventListener('DOMContentLoaded',banner):banner();},1500);return;
+  }
+  if(inApp&&ios){                                   // iOS 17+: ask Safari to take over; otherwise show how
+    try{location.href='x-safari-'+target;}catch(e){}
+    setTimeout(function(){document.readyState==='loading'?addEventListener('DOMContentLoaded',banner):banner();},1200);return;
+  }
+  if(framed){document.readyState==='loading'?addEventListener('DOMContentLoaded',banner):banner();}   // e.g. the claude.ai preview
 })();
 </script>
 </body></html>
