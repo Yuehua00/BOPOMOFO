@@ -1520,7 +1520,7 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
           <button class="sbtn" id="pShare" type="button">分享<span class="te">Share</span></button>
           <button class="btn" id="pPost" type="button"><span>發布到作品牆 →<span class="te">Post to the wall</span></span></button>
         </div>
-        <button class="btn pv-print" id="pPrint" type="button"><span>列印成相片 →<span class="te">Print it as a photo</span></span></button>
+        <button class="btn pv-print" id="pPrint" type="button"><span>列印我的注音印花 →<span class="te">Print my Zhuyin pattern</span></span></button>
         <p class="pv-msg" id="pMsg" aria-live="polite"></p>
         <p class="pv-note">商品為模擬示意，實際印刷效果以成品為準。<span class="te">Mock-ups for illustration; actual prints may vary.</span></p>
       </div>
@@ -2645,7 +2645,10 @@ C.merch.forEach((p, i) => {
   }
   let printing = false;
   $('#pPrint').onclick = async () => {
-    if (printing) return; printing = true; msg('準備列印… · Preparing the print…');
+    if (printing) return;
+    let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+    if (framed) { msg('這個預覽畫面不能列印，請用瀏覽器開啟 yuehua00.github.io/BOPOMOFO 再按一次 · Printing isn’t available in this preview — open the site in your browser', 'err'); return; }
+    printing = true; msg('準備列印… · Preparing the print…');
     try {
       const url = URL.createObjectURL(await sheetBlob());
       let sheet = document.getElementById('printSheet');
