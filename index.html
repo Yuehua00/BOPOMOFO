@@ -1162,10 +1162,18 @@ html.en .chip .wd small{display:block;font-size:1em;font-weight:700}
 html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
 
 /* merch pre-order call to action */
-.preorder{display:flex;align-items:center;justify-content:space-between;gap:1rem 1.5rem;flex-wrap:wrap;margin:2rem 0 0;padding:1.25rem 1.4rem;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px var(--line)}
-.preorder p{margin:0;font-weight:700;line-height:1.5}
-.preorder .btn{background:var(--pink);border-color:var(--pink)}
-@media (max-width:600px){.preorder .btn{width:100%;justify-content:center}}
+.shopcta{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:1.5rem 2.5rem;margin:2.5rem 0 0;padding:2.4rem 2.2rem;background:var(--pink);color:#fff}
+.sc-pat{position:absolute;top:0;right:0;bottom:0;width:min(48%,360px);background:#fff;opacity:.16;-webkit-mask:url("assets/motifs/m3.png") 0 0/92px 92px repeat;mask:url("assets/motifs/m3.png") 0 0/92px 92px repeat;pointer-events:none}
+.sc-txt{position:relative;max-width:34rem}
+.sc-k{display:flex;align-items:center;gap:.8rem;margin:0 0 .9rem;font:700 .72rem/1 Lato,sans-serif;letter-spacing:.24em}
+.sc-dots{display:inline-flex;gap:.3rem}.sc-dots i{width:.5rem;height:.5rem;border-radius:50%;background:#fff}.sc-dots i:nth-child(1){background:var(--teal)}.sc-dots i:nth-child(2){background:var(--gold)}.sc-dots i:nth-child(3){background:#929399}
+.shopcta h3{margin:0 0 .6rem;font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;font-weight:900;color:#fff}
+.shopcta h3 small{display:block;margin-top:.25rem;font:400 .95rem/1.4 Lato,sans-serif;letter-spacing:.04em;opacity:.85}
+.shopcta .sc-d{margin:0;line-height:1.75;opacity:.95}.shopcta .sc-d .te{display:block;margin-top:.2rem;font-size:.85em;opacity:.85}
+html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-weight:900;letter-spacing:0;opacity:1}
+.shopcta .btn{position:relative;background:#fff;border-color:#fff;color:var(--pink);font-weight:700}
+.shopcta .btn:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+@media (max-width:600px){.shopcta{grid-template-columns:1fr;padding:2rem 1.4rem}.sc-pat{width:55%;opacity:.12}.shopcta .btn{width:100%;justify-content:center}}
 
 .jumped{animation:jumped 1.4s ease}
 @keyframes jumped{0%{box-shadow:inset 0 0 0 3px var(--pink)}100%{box-shadow:inset 0 0 0 3px transparent}}
@@ -1587,7 +1595,15 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
     <h2 class="sec rv">把注音帶走<small>Things to take home</small></h2>
     <p class="lead rv" style="margin-top:1rem">透過吊飾、自組飾品與 NFC 明信片等周邊，把注音符號帶進日常生活。滑過商品切換視角。<span class="eno">Charms, DIY accessories and NFC postcards bring Zhuyin into everyday life. Hover a product to change the view.</span></p>
     <div class="shelf" id="shelf"></div>
-    <div class="preorder rv"><p>喜歡這些周邊嗎？12/18–12/20 開放線上選購，先匯款完成即可下單，2027 年 1 月寄出。<span class="te">Like what you see? Order online 18–20 Dec: pay first, then fill in the form. Orders ship in January 2027.</span></p><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfh7d4nKtKtqZxC63BFKaDr9aqGcaguca7wOZPtnk_FbIIESA/viewform" target="_blank" rel="noopener"><span>線上選購 →<span class="te">Shop online</span></span></a></div>
+    <div class="shopcta rv">
+      <div class="sc-pat" aria-hidden="true"></div>
+      <div class="sc-txt">
+        <p class="sc-k">ONLINE SHOP<span class="sc-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span></p>
+        <h3>把注音帶回家<small>Take Zhuyin home</small></h3>
+        <p class="sc-d">吊飾、紓壓鍵盤、明信片⋯⋯喜歡哪一個，都能線上選購，寄到你家。<span class="te">Charms, keycaps, postcards and more: order online and we'll post them to you.</span></p>
+      </div>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfh7d4nKtKtqZxC63BFKaDr9aqGcaguca7wOZPtnk_FbIIESA/viewform" target="_blank" rel="noopener"><span>線上選購 →<span class="te">Shop online</span></span></a>
+    </div>
     <div class="materials rv" aria-label="臺灣日常材質">
       <figure tabindex="0" role="button" data-mat="0" style="--t:url('assets/texture/grid.jpg')"><figcaption>白磁磚<span>Bathroom tiles</span></figcaption><i class="mz" aria-hidden="true">⌕</i></figure>
       <figure tabindex="0" role="button" data-mat="1" style="--t:url('assets/texture/nylon.jpg')"><figcaption>茄芷袋<span>Nylon market bag</span></figcaption><i class="mz" aria-hidden="true">⌕</i></figure>
