@@ -1821,7 +1821,7 @@ C.motifs.forEach((m,i) => {
     [...strip.children].forEach(x => x.setAttribute('aria-pressed', x === b));
     const hits = []; C.categories.forEach((c, ci) => c.items.forEach((it, ii) => { if (m.letters.includes(it.z)) hits.push({it, ci, ii, c}); }));
     const res = $('#motifRes'); res.style.setProperty('--c', COL[toneCols[i%4]]);
-    res.innerHTML = `<p class="mr-h"><b>${m.letters.join(' + ')}</b> 出現在 ${hits.length} 個詞彙 · in ${hits.length} words</p><div class="mr-list">${hits.map((h, k) => `<button class="mr-chip" data-k="${k}"><b>${h.it.z}</b>${h.it.word}<small>${h.it.en || ''}</small></button>`).join('')}</div>`;
+    res.innerHTML = `<p class="mr-h"><b>${m.letters.join(' + ')}</b> <span class="zh-o">出現在 ${hits.length} 個詞彙 · </span>in ${hits.length} words</p><div class="mr-list">${hits.map((h, k) => `<button class="mr-chip" data-k="${k}"><b>${h.it.z}</b>${h.it.word}<small>${h.it.en || ''}</small></button>`).join('')}</div>`;
     res.querySelectorAll('.mr-chip').forEach(x => x.onclick = () => { const h = hits[+x.dataset.k]; openDrawer(h.ci, h.ii); });
     res.classList.remove('show'); void res.offsetWidth; res.classList.add('show');
   };
