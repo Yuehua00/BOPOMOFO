@@ -3497,7 +3497,7 @@ C.merch.forEach((p, i) => {
     if(document.getElementById('obBar'))return;
     var b=document.createElement('div');b.id='obBar';
     b.innerHTML='<p><b>用手機瀏覽器開啟，列印、朗讀等功能才能正常使用</b><small>Open in your phone browser so printing, read-aloud and more work</small></p>'+
-      '<a href="'+target+'" target="_blank" rel="noopener">開啟<small>Open</small></a>'+
+      '<a href="'+target+'" target="_blank" rel="noopener">開啟<small>Open</small></a><button type="button" class="ob-x" aria-label="關閉 Close">×</button>'+
       (inApp&&ios?'<p class="ob-tip">若沒有跳轉：點右上角「⋯」→「在瀏覽器中開啟」<small>If nothing happens: tap “⋯” → “Open in browser”</small></p>':'');
     document.body.appendChild(b);var x=b.querySelector('.ob-x');if(x)x.onclick=function(){b.remove();};
   }
