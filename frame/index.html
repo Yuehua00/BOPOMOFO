@@ -385,6 +385,16 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .fbstep,.fbwiz .fbq.cur{background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
 .fbwiz .fbq.cur{padding:14px}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card{background:rgba(255,255,255,.92)}}
+
+/* print: only the finished image, one page */
+#printSheet{display:none}
+@media print{
+  html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;min-height:0!important}
+  body::before,body::after{display:none!important}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block!important;position:fixed;inset:0;margin:0;overflow:hidden}
+  #printSheet img{display:block;width:100%;height:100%;object-fit:contain}
+}
 </style>
 
 <div class="float" id="float" aria-hidden="true"></div>
@@ -464,6 +474,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
       <p class="hint" id="upMsg" aria-live="polite"></p>
       <button class="btn alt" id="btnCopy" type="button">複製貼文文字<small>Copy caption</small></button>
       <a class="btn" id="btnIG" href="instagram://story-camera" style="background:var(--pink)">開啟我的 Instagram 限時動態<small>Open my Instagram Stories</small></a>
+      <button class="btn alt" id="btnPrint" type="button">列印這張圖<small>Print this image</small></button>
       <p class="hint">沒有跳轉到 Instagram？<a href="https://www.instagram.com/" target="_blank" rel="noopener">改開 Instagram 網頁</a><span class="en2">Nothing happened? Open Instagram on the web instead.</span></p>
       <p class="hint" id="copyMsg" aria-live="polite"></p>
     </div>
@@ -1008,6 +1019,14 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
       .catch(function(){uploaded=false;$('upMsg').textContent='上傳失敗，請稍後再試 Upload failed, please try again.';});
   }
   $('upConsent').addEventListener('change',function(e){if(e.target.checked)uploadImage();});
+  // print the finished image on one page (fits whatever paper the printer dialog picks)
+  (function(){var b=$('btnPrint');if(!b)return;b.addEventListener('click',function(){
+    var cv=$('story');if(!cv)return;track('print');
+    var sh=document.getElementById('printSheet');if(!sh){sh=document.createElement('div');sh.id='printSheet';sh.setAttribute('aria-hidden','true');document.body.appendChild(sh);}
+    var im=new Image();im.onload=function(){sh.innerHTML='';sh.appendChild(im);setTimeout(function(){window.print();},60);};im.src=cv.toDataURL('image/png');
+    var done=function(){removeEventListener('afterprint',done);setTimeout(function(){sh.innerHTML='';},500);};addEventListener('afterprint',done);
+  });})();
+
   document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;if(a.id==='btnIG')track('ig_open');else if(a.closest&&a.closest('.foot'))track('link',a.hostname||'');});
   if(!TRACK_URL){var cb=$('consentBox');if(cb)cb.hidden=true;$('upMsg').hidden=true;}
   track('view');
