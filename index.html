@@ -1160,6 +1160,9 @@ html.en p.en,html.en .line-en{font-size:inherit;color:inherit;opacity:1}
 .preorder p{margin:0;font-weight:700;line-height:1.5}
 .preorder .btn{background:var(--pink);border-color:var(--pink)}
 @media (max-width:600px){.preorder .btn{width:100%;justify-content:center}}
+
+.jumped{animation:jumped 1.4s ease}
+@keyframes jumped{0%{box-shadow:inset 0 0 0 3px var(--pink)}100%{box-shadow:inset 0 0 0 3px transparent}}
 </style>
 
 <!-- ============ INTRO: a two-second opening — ㄅㄆㄇㄈ drop in, become the wordmark, the curtain lifts ============ -->
@@ -1936,10 +1939,21 @@ drBody.addEventListener('click', e => {
   const vb = e.target.closest('[data-var]');
   if (vb && dr) { const it = CATS[dr.ci].items[dr.ii], v = it.variants[+vb.dataset.var]; const im = $('#drIllus'); im.style.animation = 'none'; void im.offsetWidth; im.style.animation = ''; im.src = v.img; $('#varName').innerHTML = v.name + (v.en ? `<span class="ti">${v.en}</span>` : ''); drBody.querySelectorAll('.var').forEach(b => b.classList.toggle('on', b === vb)); return; }
   const g = e.target.closest('[data-go]'), l = e.target.closest('[data-lab]'), im = e.target.closest('img[data-page]');
-  if (g) { closeDrawer(); goPage(+g.dataset.go); document.getElementById('book').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
-  if (l) { closeDrawer(); labAddLetter(l.dataset.lab); document.getElementById('lab').scrollIntoView({behavior: RM ? 'auto' : 'smooth'}); }
+  if (g) { const pg = +g.dataset.go; closeDrawer(); goPage(pg); jumpTo('book'); }
+  if (l) { closeDrawer(); labAddLetter(l.dataset.lab); jumpTo('lab'); }
   if (im) openZoom([+im.dataset.page, +im.dataset.page + 1]);
 });
+// jump to a section after the drawer closes: wait a frame (the drawer's focus return would otherwise cancel the scroll),
+// scroll with plain coordinates, then flash the section so the move is obvious
+function jumpTo(id) {
+  const t = document.getElementById(id); if (!t) return;
+  setTimeout(() => {
+    const y = t.getBoundingClientRect().top + scrollY - 70;
+    try { scrollTo({top: y, behavior: RM ? 'auto' : 'smooth'}); } catch (e) { scrollTo(0, y); }
+    setTimeout(() => { if (Math.abs(t.getBoundingClientRect().top - 70) > 40) { (document.scrollingElement || document.documentElement).scrollTop = y; t.scrollIntoView(); } }, 900);
+    t.classList.remove('jumped'); void t.offsetWidth; t.classList.add('jumped'); setTimeout(() => t.classList.remove('jumped'), 1600);
+  }, 80);
+}
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (zoom.classList.contains('open')) closeZoom(); else if (drawer.classList.contains('open')) closeDrawer(); }
   if (drawer.classList.contains('open') && e.key === 'Tab') { // focus trap
