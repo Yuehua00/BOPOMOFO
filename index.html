@@ -2662,15 +2662,17 @@ C.merch.forEach((p, i) => {
 
   // ---- wall ----
   const wallEl = $('#wallEl'); let works = [], myId = null, db = null, assets = null, mine = [];
+  // GitHub site: the Google Apps Script web app that stores the public pattern wall (empty = wall shows 'coming soon')
+  const WALL_URL = '', WALL_TOKEN = 'bpmf-0c3148e87881a000';
   const MAX_MINE = 12;
   const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
   function render() {
     $('#wCount').textContent = `${works.length} 件作品 · ${works.length} works`;
-    if (!works.length) { wallEl.innerHTML = `<div class="wall-empty">${db ? '還沒有作品，成為第一個發布印花的人吧！<span class="te">No patterns yet — be the first to post one!</span>' : '作品牆需要登入才看得到。<span class="te">Sign in to see the pattern wall.</span>'}</div>`; return; }
+    if (!works.length) { wallEl.innerHTML = `<div class="wall-empty">${db || WALL_URL ? '還沒有作品，成為第一個發布印花的人吧！<span class="te">No patterns yet — be the first to post one!</span>' : '作品牆需要登入才看得到。<span class="te">Sign in to see the pattern wall.</span>'}</div>`; return; }
     wallEl.innerHTML = '';
     works.forEach(w => {
       const f = document.createElement('figure'); f.className = 'wcard'; f.setAttribute('role', 'listitem');
-      const im = document.createElement('div'); im.className = 'im'; im.style.backgroundImage = `url("/_blob/${w.a}")`; im.setAttribute('role', 'img'); im.setAttribute('aria-label', '訪客印花作品');
+      const im = document.createElement('div'); im.className = 'im'; im.style.backgroundImage = `url("${w.src || '/_blob/' + w.a}")`; im.setAttribute('role', 'img'); im.setAttribute('aria-label', '訪客印花作品');
       const cap = document.createElement('figcaption'); cap.innerHTML = `<span>${w.own ? '<b>你的作品 Yours</b>　' : ''}${fmt(w.t)}</span>`;
       if (w.own) { const d = document.createElement('button'); d.className = 'del'; d.textContent = '刪除 Delete'; d.onclick = () => removeMine(w.a); cap.appendChild(d); }
       f.append(im, cap); wallEl.appendChild(f);
@@ -2679,11 +2681,11 @@ C.merch.forEach((p, i) => {
   const step = () => (wallEl.querySelector('.wcard')?.offsetWidth || 260) + 14;
   $('#wPrev').onclick = () => wallEl.scrollBy({left: -step(), behavior: 'smooth'});
   $('#wNext').onclick = () => wallEl.scrollBy({left: step(), behavior: 'smooth'});
-  async function removeMine(id) {
+  let removeMine = async function (id) {
     if (!db || !myId) return;
     const next = mine.filter(w => w.a !== id);
     try { await db.doc('gallery/' + myId).set({works: next}); if (assets) assets.delete(id).catch(() => {}); } catch (e) { msg('刪除失敗，請稍後再試 · Couldn’t delete, try again later', 'err'); }
-  }
+  };
   $('#pPost').onclick = async () => {
     if (!db || !assets || !myId) { msg('發布需要登入並擁有互動權限 · Posting needs a signed-in account with access', 'err'); return; }
     const btn = $('#pPost'); btn.disabled = true; msg('發布中… · Posting…');
@@ -2695,12 +2697,38 @@ C.merch.forEach((p, i) => {
     } catch (e) { msg(e && e.code === 'quota_exceeded' ? '作品牆空間已滿 · The wall is full' : '發布失敗 · Couldn’t post — you may only have view access', 'err'); }
     btn.disabled = false;
   };
-  // outside claude.ai (e.g. the GitHub Pages copy) there is no shared store yet: show the wall as "coming soon"
+  // outside claude.ai (the GitHub Pages site) the wall runs on the team's Google Sheet backend: anyone can post, no sign-in
   const standalone = !(window.claude && typeof window.claude.use === 'function');
   if (standalone) {
-    wallEl.innerHTML = '<div class="wall-empty">作品牆即將開放，敬請期待！<span class="te">The pattern wall is coming soon.</span></div>';
-    $('#wCount').textContent = 'Coming soon'; const pb = $('#pPost'); pb.disabled = true; pb.classList.add('soon');
-    pb.innerHTML = '<span>作品牆即將開放<span class="te">Pattern wall coming soon</span></span>';
+    if (!WALL_URL) {
+      wallEl.innerHTML = '<div class="wall-empty">作品牆即將開放，敬請期待！<span class="te">The pattern wall is coming soon.</span></div>';
+      $('#wCount').textContent = 'Coming soon'; const pb = $('#pPost'); pb.disabled = true; pb.classList.add('soon');
+      pb.innerHTML = '<span>作品牆即將開放<span class="te">Pattern wall coming soon</span></span>';
+      return;
+    }
+    let vid = ''; try { vid = localStorage.getItem('bpmf_vid') || ''; if (!vid) { vid = 'v' + Math.random().toString(36).slice(2, 12); localStorage.setItem('bpmf_vid', vid); } } catch (e) { vid = 'v' + Math.random().toString(36).slice(2, 12); }
+    const load = async () => {
+      try { const j = await (await fetch(WALL_URL + '?wall=1&_=' + Date.now())).json();
+        works = (Array.isArray(j) ? j : []).map(w => ({a: w.id, t: +w.t || 0, src: w.src, own: w.v === vid})); } catch (e) {}
+      render();
+    };
+    const send = body => fetch(WALL_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({token: WALL_TOKEN, id: vid}, body))});
+    removeMine = async id => { try { await send({type: 'wallDel', file: id}); works = works.filter(w => w.a !== id); render(); setTimeout(load, 2500); } catch (e) { msg('刪除失敗，請稍後再試 · Couldn’t delete, try again later', 'err'); } };
+    $('#pPost').onclick = async () => {
+      const btn = $('#pPost'); btn.disabled = true; msg('發布中… · Posting…');
+      try {
+        const bmp = await createImageBitmap(await patternBlob()), k = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
+        const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+        await send({type: 'wall', image: c.toDataURL('image/jpeg', .86)});
+        works.unshift({a: 'pending' + Date.now(), t: Date.now(), src: c.toDataURL('image/jpeg', .6), own: true}); render();
+        msg('已發布到作品牆！ · Posted to the wall!', 'ok'); navigator.vibrate && navigator.vibrate([18, 40, 18]);
+        setTimeout(() => $('#wall').scrollIntoView({behavior: 'smooth'}), 600); setTimeout(load, 4000);
+      } catch (e) { msg('發布失敗，請稍後再試 · Couldn’t post, please try again', 'err'); }
+      btn.disabled = false;
+    };
+    wallEl.innerHTML = '<div class="wall-empty">載入作品中…<span class="te">Loading the wall…</span></div>';
+    load(); setInterval(() => { if (!document.hidden) load(); }, 60000);
     return;
   }
   render();
