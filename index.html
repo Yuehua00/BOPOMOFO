@@ -2693,7 +2693,7 @@ C.merch.forEach((p, i) => {
   // ---- wall ----
   const wallEl = $('#wallEl'); let works = [], myId = null, db = null, assets = null, mine = [];
   // GitHub site: the Google Apps Script web app that stores the public pattern wall (empty = wall shows 'coming soon')
-  const WALL_URL = '', WALL_TOKEN = 'bpmf-0c3148e87881a000';
+  const WALL_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbyxFMcy2VOhVyUJMKKTDwDI35KOkgv8HaMZOwGUlYwAyfMobPR1rPKwUmHGwYi83jyP/exec' : '', WALL_TOKEN = 'bpmf-0c3148e87881a000';
   const MAX_MINE = 12;
   const fmt = t => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()}`; };
   function render() {
