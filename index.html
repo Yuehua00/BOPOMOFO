@@ -2109,7 +2109,7 @@ function loadNear() { const pgImgs = pfHost.querySelectorAll('img'); for (let k 
 function bookDims() {
   const port = innerWidth <= 760, head = port ? 330 : 380;
   let h = Math.max(300, Math.min(innerHeight - head, 680)), w = h * 641 / 910;
-  const maxW = port ? innerWidth - 40 : (Math.min(innerWidth - 48, 1240)) / 2;
+  const maxW = (Math.min(innerWidth - (port ? 24 : 48), 1240)) / 2;   // always a two-page spread, phones included
   if (w > maxW) { w = maxW; h = w * 910 / 641; }
   return {w: Math.round(w), h: Math.round(h), port};
 }
@@ -2125,9 +2125,9 @@ function renderBook() {
   loadNear();
 }
 function initBook() {
-  const D = bookDims(); pfWrap.style.width = (D.port ? D.w : D.w * 2) + 'px';
+  const D = bookDims(); pfWrap.style.width = (D.w * 2) + 'px';
   loadNear();
-  pf = new St.PageFlip(pfHost, {width: D.w, height: D.h, size: 'fixed', showCover: true, usePortrait: true, drawShadow: true, maxShadowOpacity: .5,
+  pf = new St.PageFlip(pfHost, {width: D.w, height: D.h, size: 'fixed', showCover: true, usePortrait: false, drawShadow: true, maxShadowOpacity: .5,
     flippingTime: RM ? 300 : 850, mobileScrollSupport: true, showPageCorners: true, autoSize: true, startZIndex: 2});
   pf.loadFromHTML(pfHost.querySelectorAll('.pg'));
   pf.on('flip', () => renderBook());
@@ -2186,7 +2186,7 @@ function fallbackBook(err) {
 }
 try { if (!window.St || !St.PageFlip) throw new Error('St missing'); initBook(); if (!pfHost.querySelector('.stf__item')) throw new Error('no pages'); } catch (e) { fallbackBook(e); }
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!pf) return; const cur = pf.getCurrentPageIndex(), D = bookDims(), was = pfWrap.style.width;
-  const want = (D.port ? D.w : D.w * 2) + 'px'; if (want === was) return; pf.destroy && pf.destroy();
+  const want = (D.w * 2) + 'px'; if (want === was) return; pf.destroy && pf.destroy();
   pfHost.innerHTML = ''; for (let i = 0; i < N; i++) { const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft'; d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" src="${Math.abs(i - cur) < 8 ? src(i) : ''}" data-src="${src(i)}">`; pfHost.appendChild(d); }
   initBook(); pf.turnToPage(cur); renderBook(); }, 300); });
 
