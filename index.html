@@ -1447,7 +1447,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
   <div class="wrap">
     <div class="eyebrow rv">37 Symbols</div>
     <h2 class="sec rv">注音符號總表<small>The complete Zhuyin chart</small></h2>
-    <p class="lead rv" style="margin-top:.75rem">21 個聲母、3 個介音、13 個韻母。點一下符號翻面，看羅馬拼音。<span class="te">21 initials, 3 medials and 13 finals. Tap a symbol to flip it for its pinyin.</span></p>
+    <p class="lead rv" style="margin-top:.75rem">21 個聲母、3 個介音、13 個韻母。點一下符號就會唸出來，翻面看羅馬拼音。<span class="te">21 initials, 3 medials and 13 finals. Tap a symbol to hear it and flip it for its pinyin.</span></p>
     <div class="zc-filter" id="zcFilter" role="group" aria-label="篩選">
       <button aria-pressed="true" data-g="all">全部<span class="ti">All 37</span></button>
       <button aria-pressed="false" data-g="i" style="--c:var(--pink)">聲母<span class="ti">Initials 21</span></button>
@@ -3076,6 +3076,11 @@ C.merch.forEach((p, i) => {
   const grid = $('#zcGrid'); if (!grid || !window.BPMF_CONTENT) return;
   const C = window.BPMF_CONTENT;
   const PY = {ㄅ:'b',ㄆ:'p',ㄇ:'m',ㄈ:'f',ㄉ:'d',ㄊ:'t',ㄋ:'n',ㄌ:'l',ㄍ:'g',ㄎ:'k',ㄏ:'h',ㄐ:'j',ㄑ:'q',ㄒ:'x',ㄓ:'zh',ㄔ:'ch',ㄕ:'sh',ㄖ:'r',ㄗ:'z',ㄘ:'c',ㄙ:'s',ㄧ:'i / yi',ㄨ:'u / wu',ㄩ:'ü / yu',ㄚ:'a',ㄛ:'o',ㄜ:'e',ㄝ:'ê',ㄞ:'ai',ㄟ:'ei',ㄠ:'ao',ㄡ:'ou',ㄢ:'an',ㄣ:'en',ㄤ:'ang',ㄥ:'eng',ㄦ:'er'};
+  // read the symbol aloud the way it is recited in Taiwan (ㄅ bo, ㄆ po, ㄇ mo…), through a character with that sound
+  const SAY = {ㄅ:'玻',ㄆ:'坡',ㄇ:'摸',ㄈ:'佛',ㄉ:'得',ㄊ:'特',ㄋ:'訥',ㄌ:'勒',ㄍ:'哥',ㄎ:'科',ㄏ:'喝',ㄐ:'基',ㄑ:'欺',ㄒ:'希',ㄓ:'知',ㄔ:'吃',ㄕ:'詩',ㄖ:'日',ㄗ:'資',ㄘ:'疵',ㄙ:'思',
+    ㄧ:'衣',ㄨ:'屋',ㄩ:'迂',ㄚ:'啊',ㄛ:'喔',ㄜ:'鵝',ㄝ:'欸',ㄞ:'哀',ㄟ:'誒',ㄠ:'凹',ㄡ:'歐',ㄢ:'安',ㄣ:'恩',ㄤ:'骯',ㄥ:'鞥',ㄦ:'兒'};
+  const sayZy = k => { try { if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(SAY[k] || k); u.lang = 'zh-TW'; u.rate = .8;
+    const v = speechSynthesis.getVoices().find(v => /zh[-_]TW/i.test(v.lang)); if (v) u.voice = v; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} };
   const order = Object.keys(PY), grp = k => order.indexOf(k) < 21 ? 'i' : order.indexOf(k) < 24 ? 'm' : 'f';
   const COLV = {i: 'var(--pink)', m: 'var(--gold)', f: 'var(--teal)'};
   // first vocabulary word (any chapter) that carries this symbol
@@ -3088,6 +3093,7 @@ C.merch.forEach((p, i) => {
     b.addEventListener('click', ev => {
       grid.querySelectorAll('.zk.on').forEach(x => x !== b && x.classList.remove('on'));
       b.classList.toggle('on');
+      sayZy(k);
     });
     grid.appendChild(b);
   });
