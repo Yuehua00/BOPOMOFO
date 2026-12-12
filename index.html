@@ -2098,7 +2098,7 @@ if (!RM && 'IntersectionObserver' in window) {
 /* ---------- BOOK: 150 pages, real paper curl (StPageFlip) + a scroll-driven chapter tour ---------- */
 const N = 156, LEAVES = N / 2;   // 封面＋封面內頁＋153 頁內文（前頁・食・景・物・後頁）＋封底
 const src = p => `assets/book/${String(p).padStart(2,'0')}.jpg`;
-const pfHost = $('#pf'), pfWrap = $('#pfWrap'), single = $('#single');
+let pfHost = $('#pf'); const pfWrap = $('#pfWrap'), single = $('#single');
 let sp = 0, flipped = 0, pf = null;
 const isSingle = () => !!(pf && pf.getOrientation && pf.getOrientation() === 'portrait');
 for (let i = 0; i < N; i++) {
@@ -2185,10 +2185,15 @@ function fallbackBook(err) {
   show();
 }
 try { if (!window.St || !St.PageFlip) throw new Error('St missing'); initBook(); if (!pfHost.querySelector('.stf__item')) throw new Error('no pages'); } catch (e) { fallbackBook(e); }
-let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!pf) return; const cur = pf.getCurrentPageIndex(), D = bookDims(), was = pfWrap.style.width;
-  const want = (D.w * 2) + 'px'; if (want === was) return; pf.destroy && pf.destroy();
-  pfHost.innerHTML = ''; for (let i = 0; i < N; i++) { const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft'; d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" src="${Math.abs(i - cur) < 8 ? src(i) : ''}" data-src="${src(i)}">`; pfHost.appendChild(d); }
-  initBook(); pf.turnToPage(cur); renderBook(); }, 300); });
+// rebuild only when the WIDTH really changes: phones fire resize whenever the address bar slides, and rebuilding then would blank the book
+let rsT, lastW = innerWidth; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => {
+  if (!pf || Math.abs(innerWidth - lastW) < 40) return; lastW = innerWidth;
+  const cur = pf.getCurrentPageIndex();
+  try { pf.destroy && pf.destroy(); } catch (e) {}
+  const host = document.createElement('div'); host.id = 'pf'; const old = document.getElementById('pf'); old ? old.replaceWith(host) : pfWrap.prepend(host); pfHost = host;
+  for (let i = 0; i < N; i++) { const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft'; d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" data-src="${src(i)}">`; pfHost.appendChild(d); }
+  try { initBook(); pf.turnToPage(cur); renderBook(); } catch (e) { fallbackBook(e); }
+}, 300); });
 
 /* zoom */
 const zoom = $('#zoom'), zoomPg = $('#zoomPg');
