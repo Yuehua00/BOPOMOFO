@@ -1029,12 +1029,15 @@ main{overflow-x:clip}
 .wb-acct .wb-me img{width:26px;height:26px;border-radius:50%}
 .wb-acct .wb-out{border:0;background:none;color:#929399;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .wb-acct .wb-sync{color:#929399;font-size:.78rem}
-.wb-prog{display:flex;flex-wrap:wrap;gap:4px;margin-top:.9rem}
-.wb-prog button{width:30px;height:30px;border:1.5px solid #CCECEA;border-radius:7px;background:#fff;font:400 .95rem "Noto Sans TC",sans-serif;color:#b9b9bd;cursor:pointer;padding:0;position:relative}
-.wb-prog button.done{border-color:#009E96;color:#009E96;background:#eef8f7}
-.wb-prog button.done::after{content:"";position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--pink)}
-.wb-prog button[aria-current="true"]{outline:2px solid var(--ink);outline-offset:1px;color:var(--ink)}
-.wb-prog .wb-cnt{align-self:center;margin-left:.4rem;font-size:.8rem;color:#929399}
+.wb-prog{display:flex;align-items:center;gap:0;margin-top:1rem;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
+.wb-prog::-webkit-scrollbar{display:none}
+.wb-prog .wb-cnt{order:-1;flex:none;margin-right:.8rem;padding-right:.8rem;border-right:1px solid rgba(57,53,54,.15);font:700 .78rem Lato,"Noto Sans TC",sans-serif;color:var(--ink);white-space:nowrap}
+.wb-prog button{flex:none;width:26px;height:34px;border:0;background:none;padding:0 0 6px;font:400 1rem "Noto Sans TC",sans-serif;color:#c4c4c8;cursor:pointer;position:relative;transition:color .2s}
+.wb-prog button:hover{color:var(--ink)}
+.wb-prog button.done{color:var(--ink)}
+.wb-prog button.done::after{content:"";position:absolute;left:50%;bottom:3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--pink)}
+.wb-prog button[aria-current="true"]{color:var(--teal,#009E96);font-weight:700}
+.wb-prog button[aria-current="true"]::before{content:"";position:absolute;left:5px;right:5px;bottom:0;height:2px;border-radius:2px;background:var(--teal,#009E96)}
 .wb-note{margin:.6rem 0 0;font-size:.85rem;font-weight:700;color:var(--pink);min-height:1.4em;line-height:1.4}
 .wb-note b{font-family:var(--en);font-size:1.1rem}
 
