@@ -2050,7 +2050,7 @@ addEventListener('keydown', e => {
 /* ---------- FOOD PILE ---------- */
 const pileEl = $('#pileEl');
 // every illustrated word from 食・景・物 goes on the heap (food first, so it sits at the back)
-const pileItems = [...C.categories, {items: C.extras || []}].flatMap((c, ci) => c.items.map((it, i) => ({it, ci, i}))).filter(o => o.it.illustration);
+const pileItems = C.categories.flatMap((c, ci) => c.items.map((it, i) => ({it, ci, i}))).filter(o => o.it.illustration);   // one main illustration per word: no side props
 // heap layout generated row by row: back rows first, front rows drawn last (on top)
 let SPOTS = [];
 function buildSpots() {   // phone: 4 per row; tablet/desktop: 6 per row
