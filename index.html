@@ -347,13 +347,12 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .chip::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(45deg,rgba(57,53,54,.06) 0 4px,transparent 4px 8px),#fff;box-shadow:inset 0 0 0 1.5px rgba(57,53,54,.12);opacity:0;transition:opacity .2s}
 .chip.peel::before{opacity:1}
 .chip.peel{z-index:20;perspective:520px}
-.field .chip.peel .in{animation:stkPeel 1.05s cubic-bezier(.3,.7,.2,1) both;transform-origin:22% 18%}
-.field .chip.peel .in::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(315deg,rgba(255,255,255,.95) 0%,rgba(238,234,226,.9) 22%,rgba(0,0,0,.18) 30%,transparent 46%);animation:stkCurl 1.05s cubic-bezier(.3,.7,.2,1) both}
+.field .chip.peel .in{animation:stkPeel .6s cubic-bezier(.3,.7,.2,1) both;transform-origin:22% 18%}
+.field .chip.peel .in::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(315deg,rgba(255,255,255,.95) 0%,rgba(238,234,226,.9) 22%,rgba(0,0,0,.18) 30%,transparent 46%);animation:stkCurl .6s cubic-bezier(.3,.7,.2,1) both}
 @keyframes stkPeel{0%{transform:none;box-shadow:none}
-  38%{transform:rotate3d(1,-1,0,58deg) translate(-6%,-8%) scale(1.04);box-shadow:-10px 18px 26px -10px rgba(57,53,54,.55)}
-  55%{transform:rotate3d(1,-1,0,52deg) translate(-6%,-9%) scale(1.04);box-shadow:-10px 18px 26px -10px rgba(57,53,54,.5)}
+  42%{transform:rotate3d(1,-1,0,58deg) translate(-6%,-8%) scale(1.04);box-shadow:-10px 18px 26px -10px rgba(57,53,54,.55)}
   100%{transform:none;box-shadow:none}}
-@keyframes stkCurl{0%{opacity:0;background-position:0 0}30%{opacity:1}60%{opacity:1}100%{opacity:0}}
+@keyframes stkCurl{0%{opacity:0}35%{opacity:1}55%{opacity:1}100%{opacity:0}}
 .chip.enter .in{animation:chipIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*20ms)}
 @keyframes chipIn{from{transform:scale(0) rotate(-60deg)}}
 @keyframes bob{to{translate:0 -6px}}
@@ -1934,8 +1933,8 @@ function renderField(enter) {
     b.onclick = () => {   // peel the sticker off the sheet, then open its card
       if (RM || b.classList.contains('peel')) { openDrawer(catIdx, i); return; }
       b.classList.add('peel'); navigator.vibrate && navigator.vibrate(12);
-      setTimeout(() => openDrawer(catIdx, i), 430);
-      setTimeout(() => b.classList.remove('peel'), 1100);
+      setTimeout(() => openDrawer(catIdx, i), 240);
+      setTimeout(() => b.classList.remove('peel'), 620);
     };
     field.appendChild(b);
   });
@@ -1957,7 +1956,7 @@ if (false) {
   }
 }
 let lastMobile = innerWidth <= 820;
-addEventListener('resize', () => { const m = innerWidth <= 820; if (m !== lastMobile) { lastMobile = m; renderField(); } sizeBook(); sizeLab(); });
+addEventListener('resize', () => { const m = innerWidth <= 820; if (m !== lastMobile) { lastMobile = m; renderField(); } sizeLab(); });
 renderCat();
 
 /* drawer */
@@ -2105,7 +2104,7 @@ for (let i = 0; i < N; i++) {
 function loadNear() { const pgImgs = pfHost.querySelectorAll('img'); for (let k = sp - 4; k <= sp + 6; k++) { const im = pgImgs[k]; if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } } }
 function bookDims() {
   const port = innerWidth <= 760, head = port ? 330 : 380;
-  let h = Math.min(innerHeight - head, 680), w = h * 641 / 910;
+  let h = Math.max(300, Math.min(innerHeight - head, 680)), w = h * 641 / 910;
   const maxW = port ? innerWidth - 40 : (Math.min(innerWidth - 48, 1240)) / 2;
   if (w > maxW) { w = maxW; h = w * 910 / 641; }
   return {w: Math.round(w), h: Math.round(h), port};
@@ -2152,7 +2151,7 @@ $('#book').addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') 
 // scroll storytelling: while the reader is pinned, scrolling walks through the chapters (cover → about → 食 → 景 → 物)
 let tourHold = 0;
 (() => {
-  const sec = $('#book'); if (RM) return;
+  const sec = $('#book'); if (RM || innerHeight < 640) return;   // short windows (e.g. a side panel): no pinning, just the book
   const STEPS = [0].concat(C.bookChapters.filter(c => c.page > 0 && c.page < N - 1).map(c => c.page));
   sec.classList.add('tour'); sec.style.setProperty('--tour', (STEPS.length * 55) + 'vh');
   const bar = el('div', 'tour-bar'); sec.querySelector('.wrap').appendChild(bar);
