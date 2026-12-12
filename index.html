@@ -673,6 +673,8 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-45px;height:46px
 
 /* ---------- save / share / post + pattern wall ---------- */
 .pv-acts{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:.4rem;margin-top:1.25rem}
+.pv-acts:has(#pFav:not([hidden])){grid-template-columns:repeat(3,1fr)}
+.pv-acts:has(#pFav:not([hidden])) .btn{grid-column:1/-1;order:9}
 .pv-acts>*{width:100%;justify-content:center;text-align:center;white-space:nowrap;padding-inline:.5rem}
 .btn.soon{opacity:.45;cursor:not-allowed}
 .pv-msg{margin:.5rem 0 0;font-size:.8rem;color:var(--muted);min-height:1.2em}
@@ -690,7 +692,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-45px;height:46px
 .wcard .del{border:0;background:none;color:var(--muted);font-size:.75rem;cursor:pointer;padding:.2rem .4rem}
 .wcard .del:hover{color:var(--pink)}
 .wall-empty{flex:1;display:grid;place-items:center;text-align:center;min-height:220px;background:var(--dot);color:var(--muted);font-size:.9rem;padding:1.5rem}
-@media (max-width:420px){.pv-acts{grid-template-columns:1fr 1fr}.pv-acts .btn{grid-column:span 2}}
+@media (max-width:420px){.pv-acts:not(:has(#pFav:not([hidden]))){grid-template-columns:1fr 1fr}.pv-acts .btn{grid-column:1/-1}}
 
 /* ---------- pattern motion: thumbnails + video window ---------- */
 #motion{padding-block:4rem 3rem}
@@ -1621,7 +1623,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
           <button class="sbtn" id="pSave" type="button">儲存圖片<span class="te">Save</span></button>
           <button class="sbtn" id="pShare" type="button">分享<span class="te">Share</span></button>
           <button class="btn" id="pPost" type="button"><span>發布到作品牆 →<span class="te">Post to the wall</span></span></button>
-          <button class="sbtn" id="pFav" type="button" hidden>♡ 收藏到我的帳號<span class="te">Save to my account</span></button>
+          <button class="sbtn" id="pFav" type="button" hidden>♡ 收藏<span class="te">Save to account</span></button>
         </div>
         <button class="btn pv-print" id="pPrint" type="button"><span>列印我的注音印花 →<span class="te">Print my Zhuyin pattern</span></span></button>
         <p class="pv-msg" id="pMsg" aria-live="polite"></p>
@@ -2317,7 +2319,7 @@ $('#gap').oninput = e => { L.gap = +e.target.value; drawAll(); };
       else note('登入過期了，請再登入一次 · Please sign in again'); }
     catch (e) { note('收藏失敗，請稍後再試 · Couldn’t save, try again later'); }
     btn.disabled = false; };
-  AUTH.onChange(a => { btn.hidden = false; btn.innerHTML = a.token ? '♡ 收藏到我的帳號<span class="te">Save to my account</span>' : '♡ 登入後收藏<span class="te">Sign in to save</span>';
+  AUTH.onChange(a => { btn.hidden = false; btn.innerHTML = a.token ? '♡ 收藏<span class="te">Save to account</span>' : '♡ 登入收藏<span class="te">Sign in to save</span>';
     if (!a.token) { list = []; loadedFor = null; paint(); return; }
     const sub = a.profile && a.profile.sub; if (loadedFor === sub) return; loadedFor = sub;
     a.call({type: 'favList'}).then(j => { if (j.ok) { list = j.list; paint(); } else loadedFor = null; }).catch(() => { loadedFor = null; }); });
