@@ -1196,6 +1196,29 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 #obBar a{background:var(--pink);color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;padding:.55rem .9rem;text-align:center;line-height:1.2}
 #obBar .ob-tip{grid-column:1/-1;font-size:.75rem;opacity:.85}
 #obBar .ob-x{border:0;background:none;color:#fff;font-size:1.3rem;line-height:1;padding:.2rem .3rem;cursor:pointer}
+/* ---------- BOOK showcase (StPageFlip, MIT) ---------- */
+.stf__parent { position: relative; display: block; box-sizing: border-box; transform: translateZ(0); -ms-touch-action: pan-y; touch-action: pan-y; } .sft__wrapper { position: relative; width: 100%; box-sizing: border-box; } .stf__parent canvas { position: absolute; width: 100%; height: 100%; left: 0; top: 0; } .stf__block { position: absolute; width: 100%; height: 100%; box-sizing: border-box; perspective: 2000px; } .stf__item { display: none; position: absolute; transform-style: preserve-3d; } .stf__outerShadow { position: absolute; left: 0; top: 0; } .stf__innerShadow { position: absolute; left: 0; top: 0; } .stf__hardShadow { position: absolute; left: 0; top: 0; } .stf__hardInnerShadow { position: absolute; left: 0; top: 0; }
+#book.tour{height:calc(100vh + var(--tour,240vh))}
+#book.tour>.wrap{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-start;padding-block:4.6rem 1rem}
+#book.tour .hint{display:none}
+#book.tour .book-head{align-items:flex-end}
+#book.tour .eyebrow{margin-bottom:.3rem}
+@media (min-width:761px){#book.tour .sec{font-size:clamp(1.8rem,3.2vw,2.5rem)}}
+#book.tour .reader{margin-top:1.2rem}
+.pf-stage{position:relative;width:100%;display:flex;justify-content:center;perspective:2400px}
+.pf-tilt{transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.pf-wrap{position:relative;margin:0 auto}
+.pf-wrap::after{content:"";position:absolute;top:3%;bottom:-2%;left:2%;right:2%;z-index:-1;background:rgba(57,53,54,.34);filter:blur(26px);transform:translate(14px,18px);pointer-events:none;transition:left .6s var(--ease),right .6s var(--ease)}
+.pf-wrap.at-front::after{left:51%}.pf-wrap.at-back::after{right:51%}
+#pf .pg{background:#fff;overflow:hidden}
+#pf .pg img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pf-sheen{position:absolute;inset:0;pointer-events:none;z-index:5;mix-blend-mode:soft-light;opacity:0;transition:opacity .4s;background:radial-gradient(520px 380px at var(--mx,60%) var(--my,30%),rgba(255,255,255,.75),transparent 62%)}
+.pf-stage:hover .pf-sheen{opacity:1}
+.pf-cue{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%);z-index:6;font-size:.78rem;font-weight:700;color:#fff;background:rgba(57,53,54,.82);padding:.5rem .9rem;border-radius:999px;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.pf-cue .te{margin-left:.4em;font-weight:400}.pf-cue i{display:inline-block;margin-left:.4em;font-style:normal;animation:pfBob 1.4s ease-in-out infinite alternate}
+@keyframes pfBob{to{transform:translateY(5px)}}
+.pf-cue.off{opacity:0}
+.tour-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--pink);width:0;transition:width .2s}
 </style>
 
 <!-- ============ INTRO: a two-second opening — ㄅㄆㄇㄈ drop in, become the wordmark, the curtain lifts ============ -->
@@ -1209,9 +1232,9 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
     <button class="langbtn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><b data-l="en">EN</b></button>
     <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <ul class="nav" id="nav">
-      <li><a href="#about"><i>ㄅ</i><span>關於<span class="te">About</span></span></a></li>
-      <li><a href="#explore"><i>ㄆ</i><span>文化探索<span class="te">Explore</span></span></a></li>
-      <li><a href="#book"><i>ㄇ</i><span>特色讀本<span class="te">Reader</span></span></a></li>
+      <li><a href="#book"><i>ㄅ</i><span>特色讀本<span class="te">Reader</span></span></a></li>
+      <li><a href="#about"><i>ㄆ</i><span>關於<span class="te">About</span></span></a></li>
+      <li><a href="#explore"><i>ㄇ</i><span>文化探索<span class="te">Explore</span></span></a></li>
       <li><a href="#lab"><i>ㄈ</i><span>印花實驗室<span class="te">Pattern Lab</span></span></a></li>
       <li><a href="#merch"><i>ㄉ</i><span>周邊商品<span class="te">Shop</span></span></a></li>
     </ul>
@@ -1234,7 +1257,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <p class="zh">BOPOMOFO 將臺灣獨特的注音符號轉譯為現代視覺語言。</p>
       <p class="en">Explore Taiwanese culture through Bopomofo: 37 symbols, 4 tones, 60 words of food, places and everyday objects.</p>
       <div class="hero-cta">
-        <a class="btn" href="#explore"><span>探索更多臺灣的文化故事<span class="te">Discover more stories of Taiwan</span></span> <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#book"><span>翻開特色讀本<span class="te">Open the culture reader</span></span> <span aria-hidden="true">→</span></a>
         <a class="btn ghost" href="#lab"><span>玩印花<span class="te">Play with patterns</span></span> <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -1245,9 +1268,35 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 
 <!-- ============ ABOUT ============ -->
 <div class="grid-bg" aria-hidden="true"></div>
+<section id="book">
+  <div class="wrap">
+    <div class="book-head">
+      <div>
+        <div class="eyebrow rv"><b>ㄅ</b>Interactive Book</div>
+        <h2 class="sec rv">特色讀本<small>Culture reader, read it right here</small></h2>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+    <div class="reader">
+      <div class="pf-stage" id="bookStage">
+        <div class="pf-tilt" id="pfTilt"><div class="pf-wrap" id="pfWrap"><div id="pf"></div><div class="pf-sheen" aria-hidden="true"></div></div></div>
+        <div class="pf-cue" id="pfCue" aria-hidden="true">往下捲動，翻開讀本<span class="te">Scroll to open the book</span><i>↓</i></div>
+      </div>
+      <div class="single" id="single" hidden><img id="singleImg" alt=""></div>
+      <div class="reader-ctl">
+        <button class="ibtn" id="prevPg" aria-label="上一頁">←</button>
+        <span class="pgno" id="pgno">1 / 70</span>
+        <button class="ibtn" id="nextPg" aria-label="下一頁">→</button>
+        <input type="range" id="pgRange" min="0" max="35" value="0" aria-label="跳到頁面">
+        <button class="sbtn" id="zoomBtn">放大閱讀<span class="ti">Zoom</span></button>
+      </div>
+      <p class="hint">拖住書角就能翻頁，或點書頁左右兩邊；捲動時會帶你逛一遍章節。<span class="te">Drag a page corner to turn it, or tap either side. Scrolling gives you a quick chapter tour.</span></p>
+    </div>
+  </div>
+</section>
 <section id="about">
   <div class="wrap">
-    <div class="eyebrow rv"><b>ㄅ</b>About BOPOMOFO</div>
+    <div class="eyebrow rv"><b>ㄆ</b>About BOPOMOFO</div>
     <h2 class="sec rv">從語音符號<br>到文化圖騰<small>From phonetic symbols to cultural motifs</small></h2>
 
     <div class="story">
@@ -1339,6 +1388,37 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 </section>
 
 <!-- ============ ZHUYIN CHART ============ -->
+<section id="explore">
+  <div class="wrap">
+    <div class="ex-head">
+      <div>
+        <div class="eyebrow rv"><b>ㄇ</b>Explore Taiwan</div>
+        <h2 class="sec rv">食・景・物<small>Food · Scenery · Objects</small></h2>
+      </div>
+      <div class="cat-tabs" role="tablist" aria-label="分類" id="catTabs"></div>
+    </div>
+    <div class="ex-body">
+      <div class="cat-intro" id="catIntro"></div>
+      <div>
+        <div class="field" id="field" role="list"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="pile">
+  <div class="wrap">
+    <div class="pile-head">
+      <div>
+        <div class="eyebrow rv">Pick one</div>
+        <h2 class="sec rv">挑一樣臺灣味<small>A pile of Taiwanese eats, sights &amp; things</small></h2>
+        <p class="lead rv" style="margin-top:.75rem">夜市小吃、廟口神明、天燈和燈籠，全都堆在這裡。挑一樣，看看它的注音和故事。<span class="te">Street food, temple gods, sky lanterns and more, all in one pile. Pick one to see its Zhuyin and story.</span></p>
+      </div>
+      <button class="sbtn" id="pileShuffle">重新變換位置<span class="te">Shuffle</span></button>
+    </div>
+    <div class="pile" id="pileEl" role="list" aria-label="臺灣食景物插畫"></div>
+    <p class="pile-tip" id="pileTip" aria-live="polite">點一下，看看它的注音和故事<span class="ti">Tap one to see its Zhuyin &amp; story</span></p>
+  </div>
+</section>
 <section id="chart">
   <div class="wrap">
     <div class="eyebrow rv">37 Symbols</div>
@@ -1407,68 +1487,10 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 </section>
 
 <!-- ============ EXPLORE ============ -->
-<section id="explore">
-  <div class="wrap">
-    <div class="ex-head">
-      <div>
-        <div class="eyebrow rv"><b>ㄆ</b>Explore Taiwan</div>
-        <h2 class="sec rv">食・景・物<small>Food · Scenery · Objects</small></h2>
-      </div>
-      <div class="cat-tabs" role="tablist" aria-label="分類" id="catTabs"></div>
-    </div>
-    <div class="ex-body">
-      <div class="cat-intro" id="catIntro"></div>
-      <div>
-        <div class="field" id="field" role="list"></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============ FOOD PILE ============ -->
-<section id="pile">
-  <div class="wrap">
-    <div class="pile-head">
-      <div>
-        <div class="eyebrow rv">Pick one</div>
-        <h2 class="sec rv">挑一樣臺灣味<small>A pile of Taiwanese eats, sights &amp; things</small></h2>
-        <p class="lead rv" style="margin-top:.75rem">夜市小吃、廟口神明、天燈和燈籠，全都堆在這裡。挑一樣，看看它的注音和故事。<span class="te">Street food, temple gods, sky lanterns and more, all in one pile. Pick one to see its Zhuyin and story.</span></p>
-      </div>
-      <button class="sbtn" id="pileShuffle">重新變換位置<span class="te">Shuffle</span></button>
-    </div>
-    <div class="pile" id="pileEl" role="list" aria-label="臺灣食景物插畫"></div>
-    <p class="pile-tip" id="pileTip" aria-live="polite">點一下，看看它的注音和故事<span class="ti">Tap one to see its Zhuyin &amp; story</span></p>
-  </div>
-</section>
 
 <!-- ============ BOOK ============ -->
-<section id="book">
-  <div class="wrap">
-    <div class="book-head">
-      <div>
-        <div class="eyebrow rv"><b>ㄇ</b>Interactive Book</div>
-        <h2 class="sec rv">特色讀本<small>Culture reader, read it right here</small></h2>
-      </div>
-      <div class="chapters" id="chapters"></div>
-    </div>
-    <div class="reader">
-      <div class="view-tog" role="group" aria-label="檢視方式 View"><button type="button" data-v="single" aria-pressed="true">單頁<span class="ti">Single</span></button><button type="button" data-v="spread" aria-pressed="false">雙頁<span class="ti">Spread</span></button></div>
-      <div class="book-stage" id="bookStage">
-        <div class="book closed-front" id="bookEl"></div>
-        <div class="book-shadow"></div>
-      </div>
-      <div class="single" id="single"><img id="singleImg" alt=""></div>
-      <div class="reader-ctl">
-        <button class="ibtn" id="prevPg" aria-label="上一頁">←</button>
-        <span class="pgno" id="pgno">1 / 70</span>
-        <button class="ibtn" id="nextPg" aria-label="下一頁">→</button>
-        <input type="range" id="pgRange" min="0" max="35" value="0" aria-label="跳到頁面">
-        <button class="sbtn" id="zoomBtn">放大閱讀<span class="ti">Zoom</span></button>
-      </div>
-      <p class="hint">點書頁右半翻下一頁、左半翻上一頁；鍵盤 ← →；手機可左右滑。<span class="te">Tap the right half for the next page, the left half to go back; arrow keys or swipe also work.</span></p>
-    </div>
-  </div>
-</section>
 
 <!-- ============ LAB ============ -->
 <section id="lab" class="dots">
@@ -1703,6 +1725,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <button class="music" id="musicBtn" type="button" aria-pressed="false" aria-label="背景音樂"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="lb" id="musicLb">配樂 關 Music off<small>Lo-fi</small></span></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/page-flip.js"></script>
 <script src="content.js"></script>
 <script>
 (() => {
@@ -2051,131 +2074,92 @@ if (!RM && 'IntersectionObserver' in window) {
   pio.observe(pileEl);
 }
 
-/* ---------- BOOK: 70 pages = 35 leaves ---------- */
+/* ---------- BOOK: 150 pages, real paper curl (StPageFlip) + a scroll-driven chapter tour ---------- */
 const N = 150, LEAVES = N / 2;   // 封面＋封面內頁＋147 頁內文（前頁・食・景・物・後頁）＋封底
-const bookEl = $('#bookEl'), single = $('#single'), singleImg = $('#singleImg');
 const src = p => `assets/book/${String(p).padStart(2,'0')}.jpg`;
-let flipped = 0, sp = 0; // flipped leaves (desktop), single page index (mobile)
-const leaves = [];
-for (let i = 0; i < LEAVES; i++) {
-  const lf = el('div','leaf');
-  lf.innerHTML = `<div class="face front"><img alt="讀本第 ${2*i+1} 頁" data-src="${src(2*i)}"></div><div class="face back"><img alt="讀本第 ${2*i+2} 頁" data-src="${src(2*i+1)}"></div>`;
-  lf.addEventListener('click', () => { lf.classList.contains('flipped') ? flip(-1) : flip(1); });
-  bookEl.appendChild(lf); leaves.push(lf);
+const pfHost = $('#pf'), pfWrap = $('#pfWrap'), single = $('#single');
+let sp = 0, flipped = 0, pf = null;
+const isSingle = () => !!(pf && pf.getOrientation && pf.getOrientation() === 'portrait');
+for (let i = 0; i < N; i++) {
+  const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft';
+  d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" data-src="${src(i)}">`; pfHost.appendChild(d);
 }
-function sizeBook() {
-  const w = Math.min(innerWidth - 48, 1180), h = Math.min(innerHeight * .72, 640, w / 2 * 910 / 641);
-  bookEl.style.setProperty('--bh', h + 'px');
+function loadNear() { const pgImgs = pfHost.querySelectorAll('img'); for (let k = sp - 4; k <= sp + 6; k++) { const im = pgImgs[k]; if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } } }
+function bookDims() {
+  const port = innerWidth <= 760, head = port ? 330 : 380;
+  let h = Math.min(innerHeight - head, 680), w = h * 641 / 910;
+  const maxW = port ? innerWidth - 40 : (Math.min(innerWidth - 48, 1240)) / 2;
+  if (w > maxW) { w = maxW; h = w * 910 / 641; }
+  return {w: Math.round(w), h: Math.round(h), port};
 }
-let spreadMode = false; try { spreadMode = localStorage.getItem('bpmf-spread') === '1'; } catch (e) {}
-const isSingle = () => innerWidth <= 760 && !spreadMode;   // phones read one page at a time unless the reader picks the two-page spread
-function loadNear() {
-  leaves.forEach((lf, i) => { if (Math.abs(i - flipped) <= 2) lf.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); });
-  [sp - 1, sp + 1].forEach(p => { if (p >= 0 && p < N) { const im = new Image(); im.src = src(p); } });
-}
-function renderBook(moving) {
-  leaves.forEach((lf, i) => {
-    lf.classList.toggle('flipped', i < flipped);
-    lf.style.zIndex = i === moving ? 200 : (i < flipped ? i + 1 : LEAVES - i);
-  });
-  if (moving != null) setTimeout(() => renderBook(), RM ? 0 : 900);
-  bookEl.classList.toggle('closed-front', flipped === 0);
-  bookEl.classList.toggle('closed-back', flipped === LEAVES);
-  singleImg.src = src(sp); singleImg.alt = `讀本第 ${sp + 1} 頁`;
-  const pg = isSingle() ? (sp === 0 ? `1 / ${N}` : sp === N - 1 ? '封底' : `${sp + 1} / ${N}`)
-    : (flipped === 0 ? `1 / ${N}` : flipped === LEAVES ? '封底' : `${flipped * 2}–${flipped * 2 + 1} / ${N}`);
-  $('#pgno').textContent = pg;
-  const range = $('#pgRange');
-  range.max = isSingle() ? N - 1 : LEAVES; range.value = isSingle() ? sp : flipped;
-  const cur = isSingle() ? sp : flipped * 2;
+function renderBook() {
+  sp = pf ? pf.getCurrentPageIndex() : 0; flipped = Math.ceil(sp / 2);
+  const one = isSingle();
+  $('#pgno').textContent = sp === 0 ? `1 / ${N}` : sp >= N - 1 ? '封底' : one ? `${sp + 1} / ${N}` : `${sp + 1 - (sp % 2 ? 0 : 1)}–${sp + 2 - (sp % 2 ? 0 : 1)} / ${N}`;
+  const range = $('#pgRange'); range.max = N - 1; range.value = sp;
   const chs = [...$('#chapters').children]; let on = 0;
-  C.bookChapters.forEach((c, i) => { if (cur >= c.page) on = i; });
+  C.bookChapters.forEach((c, i) => { if (sp >= c.page) on = i; });
   chs.forEach((b, i) => b.classList.toggle('on', i === on));
+  pfWrap.classList.toggle('at-front', !one && sp === 0); pfWrap.classList.toggle('at-back', !one && sp >= N - 1);
   loadNear();
 }
-function flip(dir) {
-  if (isSingle()) { const n = Math.max(0, Math.min(N - 1, sp + dir)); if (n === sp) return; slide(dir, n); return; }
-  const n = Math.max(0, Math.min(LEAVES, flipped + dir)); if (n === flipped) return;
-  const moving = dir > 0 ? flipped : flipped - 1;
-  flipped = n; sp = Math.max(0, flipped * 2 - 1); renderBook(moving);
+function initBook() {
+  const D = bookDims(); pfWrap.style.width = (D.port ? D.w : D.w * 2) + 'px';
+  loadNear();
+  pf = new St.PageFlip(pfHost, {width: D.w, height: D.h, size: 'fixed', showCover: true, usePortrait: true, drawShadow: true, maxShadowOpacity: .5,
+    flippingTime: RM ? 300 : 850, mobileScrollSupport: true, showPageCorners: true, autoSize: true, startZIndex: 2});
+  pf.loadFromHTML(pfHost.querySelectorAll('.pg'));
+  pf.on('flip', () => renderBook());
+  pf.on('changeOrientation', () => renderBook());
+  renderBook();
 }
-let curling = false;
-function slide(dir, n) {
-  if (RM || curling) { sp = n; flipped = Math.ceil(sp / 2); renderBook(); return; }
-  // page curl: the corner lifts at the bottom-right and the page peels over toward the top-left.
-  // drawn on a canvas twice the page width (the peeled flap swings past the left edge).
-  const from = sp, W = single.clientWidth, H = single.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-  const cv = el('canvas', 'curl'); cv.width = W * 2 * dpr; cv.height = H * dpr; single.appendChild(cv);
-  const x = cv.getContext('2d'); x.scale(dpr, dpr); x.translate(W, 0);
-  const img = new Image(); img.src = src(dir > 0 ? from : n);
-  if (dir > 0) { sp = n; flipped = Math.ceil(sp / 2); renderBook(); }        // next page already underneath
-  const u = (() => { const a = 1, b = 1.25, l = Math.hypot(a, b); return [a / l, b / l]; })();   // peel direction (towards the corner)
-  const D = W * u[0] + H * u[1];                                            // fold travel to clear the whole page
-  const rect = [[0, 0], [W, 0], [W, H], [0, H]];
-  const side = (p, d) => (p[0] - W) * u[0] + (p[1] - H) * u[1] + d;        // >0 = lifted part
-  function clip(poly, d, keepLifted) {
-    const out = [];
-    for (let i = 0; i < poly.length; i++) {
-      const A = poly[i], B = poly[(i + 1) % poly.length], sa = side(A, d), sb = side(B, d), inA = keepLifted ? sa > 0 : sa <= 0, inB = keepLifted ? sb > 0 : sb <= 0;
-      if (inA) out.push(A);
-      if (inA !== inB) { const t = sa / (sa - sb); out.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); }
-    }
-    return out;
-  }
-  const reflect = (p, d) => { const k = 2 * side(p, d); return [p[0] - k * u[0], p[1] - k * u[1]]; };
-  const path = poly => { x.beginPath(); poly.forEach((p, i) => i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1])); x.closePath(); };
-  function frame(d) {
-    x.clearRect(-W, 0, W * 2, H);
-    const keep = clip(rect, d, false), lifted = clip(rect, d, true);
-    if (keep.length > 2) { x.save(); path(keep); x.clip(); x.drawImage(img, 0, 0, W, H); x.restore(); }
-    if (lifted.length > 2) {
-      // shadow the flap casts on the page underneath
-      const f0 = [W - d * u[0], H - d * u[1]];
-      x.save(); path(lifted); x.clip(); const g = x.createLinearGradient(f0[0], f0[1], f0[0] + u[0] * 60, f0[1] + u[1] * 60);
-      g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); x.restore();
-      // the flap: back of the paper, darker along the fold, brighter at the lifted corner
-      const flap = lifted.map(p => reflect(p, d)), tip = reflect([W, H], d);
-      x.save(); x.shadowColor = 'rgba(0,0,0,.25)'; x.shadowBlur = 18; x.shadowOffsetX = -4; x.shadowOffsetY = 4;
-      const fg = x.createLinearGradient(f0[0], f0[1], tip[0], tip[1]); fg.addColorStop(0, '#d9d4cb'); fg.addColorStop(.35, '#f4f1ea'); fg.addColorStop(1, '#ffffff');
-      path(flap); x.fillStyle = fg; x.fill(); x.restore();
-      x.save(); path(flap); x.clip(); x.globalAlpha = .08; x.translate(f0[0], f0[1]); x.drawImage(img, -f0[0], -f0[1], W, H); x.restore();   // a ghost of the print showing through
-      x.strokeStyle = 'rgba(0,0,0,.08)'; x.lineWidth = 1; path(flap); x.stroke();
-    }
-  }
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, dur = 900;
-  curling = true;
-  const go = () => { const t0 = performance.now();
-    const tick = now => { const t = Math.min(1, (now - t0) / dur), e = ease(t); frame(dir > 0 ? e * D * 1.02 : (1 - e) * D * 1.02);
-      if (t < 1) requestAnimationFrame(tick); else { if (dir < 0) { sp = n; flipped = Math.ceil(sp / 2); renderBook(); } cv.remove(); curling = false; } };
-    requestAnimationFrame(tick); };
-  img.complete && img.naturalWidth ? go() : (img.onload = go, img.onerror = () => { cv.remove(); curling = false; sp = n; renderBook(); });
+function flip(dir) { if (!pf) return; dir > 0 ? pf.flipNext() : pf.flipPrev(); }
+function goPage(p, quiet) {
+  if (!pf) return; tourHold = Date.now() + 1800;
+  p = Math.max(0, Math.min(N - 1, p)); const cur = pf.getCurrentPageIndex();
+  if (p === cur) return;
+  if (Math.abs(p - cur) <= 2 && !quiet) { p > cur ? pf.flipNext() : pf.flipPrev(); } else pf.flip(p);
 }
-function goPage(p) { sp = p; flipped = Math.ceil(p / 2); if (p % 2 === 1) flipped = (p + 1) / 2; renderBook(); }
 C.bookChapters.forEach(c => { const b = el('button','',`${c.label}<span class="ti">${c.en || ''}</span>`); b.onclick = () => goPage(c.page); $('#chapters').appendChild(b); });
 $('#prevPg').onclick = () => flip(-1); $('#nextPg').onclick = () => flip(1);
-$('#pgRange').oninput = e => { const v = +e.target.value; if (isSingle()) { sp = v; flipped = Math.ceil(v / 2); } else { flipped = v; sp = Math.max(0, v * 2 - 1); } renderBook(); };
+$('#pgRange').onchange = e => { if (pf) { tourHold = Date.now() + 1800; pf.turnToPage(+e.target.value); renderBook(); } };
 $('#book').addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') flip(1); if (e.key === 'ArrowLeft') flip(-1); });
-let sx = null;
-single.addEventListener('pointerdown', e => sx = e.clientX);
-single.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) flip(dx < 0 ? 1 : -1); else flip(e.offsetX > single.clientWidth / 2 ? 1 : -1); });
-sizeBook(); renderBook();
-
-/* phone view switch: single page ⇄ two-page spread, keeping the place */
-(() => {
-  const tog = document.querySelector('.view-tog'); if (!tog) return;
-  const reader = tog.closest('.reader');
-  const paint = () => { reader.classList.toggle('spread', spreadMode); tog.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.v === 'spread') === spreadMode)); };
-  tog.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const want = b.dataset.v === 'spread'; if (want === spreadMode) return;
-    if (want) flipped = Math.ceil(sp / 2); else sp = flipped === 0 ? 0 : Math.min(N - 1, flipped * 2 - 1);
-    spreadMode = want; try { localStorage.setItem('bpmf-spread', want ? '1' : '0'); } catch (e) {}
-    paint(); sizeBook(); renderBook(); });
-  paint();
+// paper-card feel: the book leans toward the pointer and a soft light follows it
+(() => { const stage = $('#bookStage'), tilt = $('#pfTilt'), sheen = stage.querySelector('.pf-sheen'); if (RM) return;
+  stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    tilt.style.transform = `rotateY(${(x * 6).toFixed(2)}deg) rotateX(${(-y * 4).toFixed(2)}deg)`;
+    const b = sheen.getBoundingClientRect(); sheen.style.setProperty('--mx', (e.clientX - b.left) + 'px'); sheen.style.setProperty('--my', (e.clientY - b.top) + 'px'); });
+  stage.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
 })();
+// scroll storytelling: while the reader is pinned, scrolling walks through the chapters (cover → about → 食 → 景 → 物)
+let tourHold = 0;
+(() => {
+  const sec = $('#book'); if (RM) return;
+  const STEPS = [0].concat(C.bookChapters.filter(c => c.page > 0 && c.page < N - 1).map(c => c.page));
+  sec.classList.add('tour'); sec.style.setProperty('--tour', (STEPS.length * 55) + 'vh');
+  const bar = el('div', 'tour-bar'); sec.querySelector('.wrap').appendChild(bar);
+  let last = -1, tick = false;
+  const step = () => { tick = false; if (!pf) return;
+    const r = sec.getBoundingClientRect(), run = sec.offsetHeight - innerHeight, t = Math.min(1, Math.max(0, -r.top / Math.max(1, run)));
+    bar.style.width = (t * 100) + '%'; $('#pfCue').classList.toggle('off', t > .04);
+    const i = Math.min(STEPS.length - 1, Math.floor(t * STEPS.length));
+    if (i === last) return;
+    if (Date.now() < tourHold) { last = i; return; }   // a jump / drag just happened: don't fight it
+    last = i; if (pf.getState() === 'read') { const p = STEPS[i], cur = pf.getCurrentPageIndex(); if (p !== cur) pf.flip(p); }
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(step); } }, {passive: true});
+  addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#bookStage')) tourHold = Date.now() + 2500; });
+})();
+initBook();
+let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!pf) return; const cur = pf.getCurrentPageIndex(), D = bookDims(), was = pfWrap.style.width;
+  const want = (D.port ? D.w : D.w * 2) + 'px'; if (want === was) return; pf.destroy && pf.destroy();
+  pfHost.innerHTML = ''; for (let i = 0; i < N; i++) { const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft'; d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" src="${Math.abs(i - cur) < 8 ? src(i) : ''}" data-src="${src(i)}">`; pfHost.appendChild(d); }
+  initBook(); pf.turnToPage(cur); renderBook(); }, 300); });
 
 /* zoom */
 const zoom = $('#zoom'), zoomPg = $('#zoomPg');
 function openZoom(pages) {
-  if (!pages) pages = isSingle() ? [sp] : (flipped === 0 ? [0] : flipped === LEAVES ? [N - 1] : [flipped * 2 - 1, flipped * 2]);
+  if (!pages) { sp = pf ? pf.getCurrentPageIndex() : 0; pages = isSingle() || sp === 0 || sp >= N - 1 ? [sp] : (sp % 2 ? [sp, sp + 1] : [sp - 1, sp]); }
   zoomPg.className = 'pg' + (pages.length === 1 ? ' one' : '');
   zoomPg.innerHTML = pages.map(p => `<img src="${src(p)}" alt="讀本第 ${p + 1} 頁">`).join('');
   $('#zoomLbl').textContent = 'p. ' + pages.map(p => p + 1).join('–');
