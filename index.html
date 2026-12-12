@@ -1958,7 +1958,7 @@ function renderCat() {
   [...tabs.children].forEach((b,i) => b.setAttribute('aria-selected', i === catIdx));
   const feat = c.items.filter(x => x.featured).length;
   intro.style.setProperty('--c', COL[c.color]);
-  intro.innerHTML = `<div class="badge"><img src="assets/badge/${c.key}.png" alt="${c.glyph}"></div><div><p class="line">${c.line}</p><p class="line-en">${c.lineEn}</p>${c.intro ? `<h4 class="cat-t">${c.introTitle}<span class="te">${c.introTitleEn}</span></h4><p class="cat-p">${c.intro}</p><p class="cat-p en">${c.introEn}</p>` : ''}</div>`;
+  intro.innerHTML = `<div class="badge"><img src="assets/badge/${c.key}.png" alt="${c.glyph}"></div><div><p class="line">${c.line}</p><p class="line-en">${c.lineEn}</p></div>`;
   renderField(true);
 }
 function renderField(enter) {
