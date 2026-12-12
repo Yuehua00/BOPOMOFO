@@ -3076,7 +3076,7 @@ C.merch.forEach((p, i) => {
 (() => {
   const veil = document.getElementById('veil'); if (!veil) return;
   const RMq = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const MARK = {home: ['ㄅ', 'Top'], about: ['ㄅ', 'About'], explore: ['ㄆ', 'Explore'], write: ['ㄒ', 'Practice'], say: ['ㄓ', 'Translator'], chart: ['ㄓ', 'Zhuyin chart'], book: ['ㄇ', 'Reader'], lab: ['ㄈ', 'Pattern Lab'], merch: ['ㄉ', 'Shop'], pile: ['ㄊ', 'Pick one'], wall: ['ㄋ', 'Pattern wall'], motion: ['ㄌ', 'In motion']};
+  const MARK = {home: ['ㄅ', 'Top'], about: ['ㄅ', 'About'], explore: ['ㄇ', 'Explore'], write: ['ㄒ', 'Practice'], say: ['ㄓ', 'Translator'], chart: ['ㄓ', 'Zhuyin chart'], book: ['ㄆ', 'Reader'], lab: ['ㄈ', 'Pattern Lab'], merch: ['ㄉ', 'Shop'], pile: ['ㄊ', 'Pick one'], wall: ['ㄋ', 'Pattern wall'], motion: ['ㄌ', 'In motion']};
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a || RMq) return;
     if (a.id === 'toTop') { e.preventDefault(); scrollTo({top: 0, behavior: 'smooth'}); history.replaceState(null, '', '#home'); return; }   // back to top just glides up, no veil
