@@ -1382,7 +1382,6 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
     <div class="reader">
       <div class="pf-stage" id="bookStage">
         <div class="pf-tilt" id="pfTilt"><div class="pf-wrap" id="pfWrap"><div id="pf"></div><div class="pf-sheen" aria-hidden="true"></div></div></div>
-        <div class="pf-cue" id="pfCue" aria-hidden="true">往下捲動，翻開讀本<span class="te">Scroll to open the book</span><i>↓</i></div>
       </div>
       <div class="single" id="single" hidden><img id="singleImg" alt=""></div>
       <div class="reader-ctl">
@@ -1392,7 +1391,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <input type="range" id="pgRange" min="0" max="35" value="0" aria-label="跳到頁面">
         <button class="sbtn" id="zoomBtn">放大閱讀<span class="ti">Zoom</span></button>
       </div>
-      <p class="hint">拖住書角就能翻頁，或點書頁左右兩邊；捲動時會帶你逛一遍章節。<span class="te">Drag a page corner to turn it, or tap either side. Scrolling gives you a quick chapter tour.</span></p>
+      <p class="hint">拖住書角就能翻頁，或點書頁左右兩邊、用下方箭頭翻頁。<span class="te">Drag a page corner to turn it, tap either side, or use the arrows below.</span></p>
     </div>
   </div>
 </section>
@@ -2155,7 +2154,7 @@ $('#book').addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') 
 // scroll storytelling: while the reader is pinned, scrolling walks through the chapters (cover → about → 食 → 景 → 物)
 let tourHold = 0;
 (() => {
-  const sec = $('#book'); if (RM || innerHeight < 640) return;   // short windows (e.g. a side panel): no pinning, just the book
+  const sec = $('#book'); if (true) return;   // turned off: the page scrolls past the book normally (kept for reference)
   const STEPS = [0].concat(C.bookChapters.filter(c => c.page > 0 && c.page < N - 1).map(c => c.page));
   sec.classList.add('tour'); sec.style.setProperty('--tour', (STEPS.length * 55) + 'vh');
   const bar = el('div', 'tour-bar'); sec.querySelector('.wrap').appendChild(bar);
