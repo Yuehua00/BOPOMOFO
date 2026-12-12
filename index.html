@@ -2060,7 +2060,7 @@ function buildSpots() {   // phone: 4 per row; tablet/desktop: 6 per row
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < C4; c++) {
     const k = r * C4 + c, wob = ((k * 37) % 7) - 3;
     const inRow = Math.min(C4, pileItems.length - r * C4), off = (C4 - inRow) * cw / 2;   // centre a short last row
-    SPOTS.push([off + c * cw + (r % 2 ? cw * .18 : -cw * .05) + wob * .5, r * (82 / ROWS) + ((k * 53) % 5) - 2, cw * (1.02 + (k % 3) * .1), ((k * 29) % 15) - 7]);
+    SPOTS.push([off + c * cw + (r % 2 ? cw * .18 : -cw * .05) + wob * .5, r * (82 / ROWS) + ((k * 53) % 5) - 2, cw * (1.04 + (k % 3) * .04), ((k * 29) % 15) - 7]);
   }
 }
 buildSpots();
@@ -2075,14 +2075,18 @@ function placePile() {
 }
 pileItems.forEach(({it, ci, i}, k) => {
   const d = el('button', 'dish'); d.setAttribute('role','listitem'); d.style.setProperty('--i', k);
-  const t = Object.keys(TALL).find(key => it.illustration.includes(key)); if (t) d.dataset.s = TALL[t];   // tall pieces: keep them from towering over the plates
   d.setAttribute('aria-label', `${it.z} ${it.word}，打開介紹`);
-  d.innerHTML = `<img src="${it.illustration}" alt="" loading="lazy"><span class="lbl"><b>${it.z}</b>${it.word}${it.en ? `<small>${it.en}</small>` : ''}</span>`;
+  d.innerHTML = `<img src="${it.illustration}" alt=""><span class="lbl"><b>${it.z}</b>${it.word}${it.en ? `<small>${it.en}</small>` : ''}</span>`;
   d.onclick = () => { if (RM) { openDrawer(ci, i); return; } lastDish = d; d.classList.add('lift'); setTimeout(() => { d.classList.remove('lift'); openDrawer(ci, i); }, 280); };
   d.addEventListener('pointerenter', () => { pileEl.classList.add('has-hover'); $('#pileTip').textContent = `${it.zhuyin}　${it.word}　${it.en || ''}`; });
   d.addEventListener('pointerleave', () => { pileEl.classList.remove('has-hover'); $('#pileTip').innerHTML = '點一下，看看它的注音和故事<span class="ti">Tap one to see its Zhuyin &amp; story</span>'; });
+  // balance: every piece gets about the same visual area, so tall things (a lighthouse, a flag) don't tower and wide plates don't shrink
+  const im = d.querySelector('img');
+  const fit = () => { if (!im.naturalWidth) return; const a = im.naturalWidth / im.naturalHeight; d.dataset.s = Math.max(.3, Math.min(1.05, Math.sqrt(a / 1.3), a * 1.05)).toFixed(3); rePlace(); };   // same visual area, and no piece taller than about one slot
+  im.complete ? fit() : im.addEventListener('load', fit, {once: true});
   pileEl.appendChild(d);
 });
+let rpT; function rePlace() { clearTimeout(rpT); rpT = setTimeout(() => placePile(), 60); }
 placePile();
 let pileCols = innerWidth > 600; addEventListener('resize', () => { const m = innerWidth > 600; if (m !== pileCols) { pileCols = m; buildSpots(); placePile(); } });
 $('#pileShuffle').onclick = () => { order.sort(() => Math.random() - .5); placePile(); };
@@ -2130,8 +2134,8 @@ function initBook() {
   pf.on('changeOrientation', () => renderBook());
   renderBook();
 }
-function flip(dir) { if (!pf) return; dir > 0 ? pf.flipNext() : pf.flipPrev(); }
-function goPage(p, quiet) {
+let flip = function (dir) { if (!pf) return; dir > 0 ? pf.flipNext() : pf.flipPrev(); };
+let goPage = function (p, quiet) {
   if (!pf) return; tourHold = Date.now() + 1800;
   p = Math.max(0, Math.min(N - 1, p)); const cur = pf.getCurrentPageIndex();
   if (p === cur) return;
@@ -2167,7 +2171,20 @@ let tourHold = 0;
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(step); } }, {passive: true});
   addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('#bookStage')) tourHold = Date.now() + 2500; });
 })();
-initBook();
+// safety net: if the page-flip library can't start (an old phone browser, a blocked file), show the pages as a simple flip-through instead
+function fallbackBook(err) {
+  try { console.warn('[book] page-flip unavailable, using simple reader', err); } catch (e) {}
+  pf = null; $('#bookStage').style.display = 'none'; single.hidden = false; single.style.display = 'block'; single.style.margin = '0 auto';
+  const img = $('#singleImg'); let p = 0;
+  const show = () => { img.src = src(p); img.alt = `讀本第 ${p + 1} 頁`; $('#pgno').textContent = p >= N - 1 ? '封底' : `${p + 1} / ${N}`; const r = $('#pgRange'); r.max = N - 1; r.value = p;
+    const chs = [...$('#chapters').children]; let on = 0; C.bookChapters.forEach((c, i) => { if (p >= c.page) on = i; }); chs.forEach((b, i) => b.classList.toggle('on', i === on)); sp = p; };
+  flip = dir => { p = Math.max(0, Math.min(N - 1, p + dir)); show(); };
+  goPage = q => { p = Math.max(0, Math.min(N - 1, q)); show(); };
+  single.onclick = e => flip(e.offsetX > single.clientWidth / 2 ? 1 : -1);
+  $('#pgRange').onchange = e => goPage(+e.target.value);
+  show();
+}
+try { if (!window.St || !St.PageFlip) throw new Error('St missing'); initBook(); if (!pfHost.querySelector('.stf__item')) throw new Error('no pages'); } catch (e) { fallbackBook(e); }
 let rsT; addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { if (!pf) return; const cur = pf.getCurrentPageIndex(), D = bookDims(), was = pfWrap.style.width;
   const want = (D.port ? D.w : D.w * 2) + 'px'; if (want === was) return; pf.destroy && pf.destroy();
   pfHost.innerHTML = ''; for (let i = 0; i < N; i++) { const d = el('div', 'pg'); d.dataset.density = (i === 0 || i === N - 1) ? 'hard' : 'soft'; d.innerHTML = `<img alt="讀本第 ${i + 1} 頁" src="${Math.abs(i - cur) < 8 ? src(i) : ''}" data-src="${src(i)}">`; pfHost.appendChild(d); }
