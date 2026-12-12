@@ -343,6 +343,17 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .field{-webkit-user-select:none;user-select:none}
 .field.hlon .chip:not(.hl) .in{opacity:.28}
 .chip .in{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s,opacity .3s}
+/* tap = peel the sticker off: it lifts from the lower-right edge (hinged near the top-left), shows its curled underside, then settles back */
+.chip::before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-linear-gradient(45deg,rgba(57,53,54,.06) 0 4px,transparent 4px 8px),#fff;box-shadow:inset 0 0 0 1.5px rgba(57,53,54,.12);opacity:0;transition:opacity .2s}
+.chip.peel::before{opacity:1}
+.chip.peel{z-index:20;perspective:520px}
+.field .chip.peel .in{animation:stkPeel 1.05s cubic-bezier(.3,.7,.2,1) both;transform-origin:22% 18%}
+.field .chip.peel .in::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;background:linear-gradient(315deg,rgba(255,255,255,.95) 0%,rgba(238,234,226,.9) 22%,rgba(0,0,0,.18) 30%,transparent 46%);animation:stkCurl 1.05s cubic-bezier(.3,.7,.2,1) both}
+@keyframes stkPeel{0%{transform:none;box-shadow:none}
+  38%{transform:rotate3d(1,-1,0,58deg) translate(-6%,-8%) scale(1.04);box-shadow:-10px 18px 26px -10px rgba(57,53,54,.55)}
+  55%{transform:rotate3d(1,-1,0,52deg) translate(-6%,-9%) scale(1.04);box-shadow:-10px 18px 26px -10px rgba(57,53,54,.5)}
+  100%{transform:none;box-shadow:none}}
+@keyframes stkCurl{0%{opacity:0;background-position:0 0}30%{opacity:1}60%{opacity:1}100%{opacity:0}}
 .chip.enter .in{animation:chipIn .5s var(--spring) backwards;animation-delay:calc(var(--i)*20ms)}
 @keyframes chipIn{from{transform:scale(0) rotate(-60deg)}}
 @keyframes bob{to{translate:0 -6px}}
@@ -1920,7 +1931,12 @@ function renderField(enter) {
     b.setAttribute('role','listitem');
     b.setAttribute('aria-label', `${it.z}，${it.word}`);
     b.innerHTML = `<span class="in"><span class="z">${it.z}</span><span class="wd">${it.word}${it.en ? `<small>${it.en}</small>` : ''}</span></span>`;
-    b.onclick = () => openDrawer(catIdx, i);
+    b.onclick = () => {   // peel the sticker off the sheet, then open its card
+      if (RM || b.classList.contains('peel')) { openDrawer(catIdx, i); return; }
+      b.classList.add('peel'); navigator.vibrate && navigator.vibrate(12);
+      setTimeout(() => openDrawer(catIdx, i), 430);
+      setTimeout(() => b.classList.remove('peel'), 1100);
+    };
     field.appendChild(b);
   });
 }
