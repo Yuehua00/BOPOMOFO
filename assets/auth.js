@@ -86,7 +86,7 @@
       <button class="ba-x" type="button" aria-label="關閉 Close">×</button>
       <div class="ba-zy" aria-hidden="true"><i style="background:#E40077">ㄅ</i><i style="background:#009E96">ㄆ</i><i style="background:#BF9D5B">ㄇ</i><i style="background:#929399">ㄈ</i></div>
       <h3>歡迎來到 BOPOMOFO<small>Welcome to BOPOMOFO</small></h3>
-      <p>用 Google 登入，你在這裡留下的足跡都會幫你記下來，換手機也找得到。<span>Sign in with Google and we’ll keep everything you make here, on any device.</span></p>
+      <p>用 Google 登入，你在這裡留下的足跡都會幫你記下來，任何裝置都能盡情體驗。<span>Sign in with Google and every trace you leave here is kept for you — enjoy it on any device.</span></p>
       <ul class="ba-list">
         <li>注音練習簿<small>Practice pages</small></li><li>我的印花收藏<small>Saved patterns</small></li>
         <li>作品牆上的作品<small>Wall posts</small></li><li>打卡照與回饋<small>Photos & feedback</small></li>
