@@ -3504,7 +3504,15 @@ C.merch.forEach((p, i) => {
     document.querySelectorAll('.sy-say.on').forEach(b => b.classList.remove('on'));
     btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
-  sayBtn.onclick = () => speak(sayBtn, inp.value.trim(), 'zh-TW', /zh[-_]TW/i);
+  // Taiwan voices read 謝謝 / 爸爸 / 朋友… with two full tones; the dictionary's neutral tone (輕聲) comes out right only from a
+  // standard-Mandarin voice, so a sentence with such a word is read by that voice (in simplified characters, which it reads best)
+  sayBtn.onclick = () => {
+    const t = inp.value.trim(), chars = [...t];
+    const light = chars.some((c, i) => i > 0 && MOE_LIGHT.has(chars[i - 1] + c));
+    const vs = TTS ? speechSynthesis.getVoices() : [], cn = vs.some(v => /zh[-_](CN|Hans)|cmn/i.test(v.lang));
+    if (light && cn && lib) speak(sayBtn, lib.toSimp(t), 'zh-CN', /zh[-_](CN|Hans)|cmn/i);
+    else speak(sayBtn, t, 'zh-TW', /zh[-_]TW/i);
+  };
   sayEn.onclick = () => speak(sayEn, enEl.classList.contains('wait') ? '' : enEl.textContent.trim(), 'en-US', /en[-_]US/i);
   if (TTS) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => {}); }
   else document.querySelector('.sy-says').innerHTML = '<p class="sy-py">App 內建的瀏覽器（例如 IG、LINE、Claude）沒有朗讀功能，用手機的 Safari 或 Chrome 開啟就能聽。<span class="ti">In-app browsers (Instagram, LINE, Claude…) can’t read aloud. Open this page in Safari or Chrome to listen.</span></p><a class="btn" href="https://yuehua00.github.io/BOPOMOFO/#say" target="_blank" rel="noopener" style="margin-top:.6rem">用瀏覽器開啟<span class="ti">Open in browser</span></a>';
