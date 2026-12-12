@@ -1027,6 +1027,12 @@ main>section.pre-rule::before{--rule:0}
 /* keep wide pieces (the tarot fan) from widening the phone viewport — clip on the section only, so the page's sticky story stage keeps working */
 main{overflow-x:clip}
 
+.favs{margin-top:1.2rem}
+.fav-row{display:flex;gap:.6rem;overflow-x:auto;padding:.4rem 0 .2rem;scrollbar-width:thin}
+.fav{position:relative;flex:none}
+.fav-o{display:block;width:84px;height:84px;padding:0;border:1.5px solid rgba(57,53,54,.12);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer}
+.fav-o img{width:100%;height:100%;object-fit:cover;display:block}
+.fav-x{position:absolute;right:-6px;top:-6px;width:22px;height:22px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:.8rem;line-height:1;cursor:pointer}
 .book-lead{margin-top:.9rem;max-width:40em}
 .book-lead b{color:var(--pink);font-weight:700}
 .wb-acct{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem;font-size:.85rem;color:var(--ink)}
@@ -1615,10 +1621,12 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
           <button class="sbtn" id="pSave" type="button">儲存圖片<span class="te">Save</span></button>
           <button class="sbtn" id="pShare" type="button">分享<span class="te">Share</span></button>
           <button class="btn" id="pPost" type="button"><span>發布到作品牆 →<span class="te">Post to the wall</span></span></button>
+          <button class="sbtn" id="pFav" type="button" hidden>♡ 收藏到我的帳號<span class="te">Save to my account</span></button>
         </div>
         <button class="btn pv-print" id="pPrint" type="button"><span>列印我的注音印花 →<span class="te">Print my Zhuyin pattern</span></span></button>
         <p class="pv-msg" id="pMsg" aria-live="polite"></p>
         <p class="pv-note">商品為模擬示意，實際印刷效果以成品為準。<span class="te">Mock-ups for illustration; actual prints may vary.</span></p>
+        <div class="favs" id="favs" hidden><span class="lbl">我的印花收藏<span class="ti">My saved patterns · tap to open</span></span><div class="fav-row" id="favRow"></div></div>
       </div>
     </div>
   </div>
@@ -2285,6 +2293,35 @@ $('#pkSwap').onclick = () => { const g = L.g; L.g = L.i[0]; L.i = [g]; L.color =
 PRODUCTS.forEach(p => { const b = el('button','sbtn',`${p.n}<span class="ti">${p.e}</span>`); b.dataset.k = p.k; b.onclick = () => { L.product = p.k; syncUI(); drawPreview(); }; $('#pvTabs').appendChild(b); });
 $('#scale').oninput = e => { L.scale = +e.target.value; drawPreview(); };
 $('#gap').oninput = e => { L.gap = +e.target.value; drawAll(); };
+/* ---- saved patterns: signed in with Google, a pattern can be kept in the account and opened again on any device ---- */
+(() => {
+  const AUTH = window.BPMF_AUTH; if (!AUTH || !AUTH.on) return;
+  const btn = $('#pFav'), box = $('#favs'), row = $('#favRow'), note = t => { const m = $('#pMsg'); if (m) { m.className = 'pv-msg ok'; m.innerHTML = t; } };
+  let list = [], loadedFor = null;
+  const thumb = () => { const c = document.createElement('canvas'), k = 240 / Math.max(pv.width, pv.height); c.width = Math.round(pv.width * k); c.height = Math.round(pv.height * k);
+    c.getContext('2d').drawImage(pv, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .8); };
+  const state = () => JSON.stringify({mode: L.mode, motif: L.motif, sym: L.sym, color: L.color, g: L.g, i: L.i, scale: L.scale, gap: L.gap, product: L.product, tokens: L.tokens});
+  const open = f => { try { const d = JSON.parse(f.data); Object.assign(L, d, {sel: -1}); $('#scale').value = L.scale; if (L.gap) $('#gap').value = L.gap;
+      syncUI(); renderTokens(); drawAll(); note('已打開收藏的印花 · Opened your saved pattern'); document.getElementById('lab').scrollIntoView({behavior: 'smooth'}); } catch (e) {} };
+  const paint = () => { box.hidden = !AUTH.token || !list.length;
+    row.innerHTML = list.map((f, k) => `<div class="fav"><button type="button" class="fav-o" data-k="${k}" aria-label="打開收藏 ${k + 1}"><img src="${f.thumb}" alt=""></button><button type="button" class="fav-x" data-k="${k}" aria-label="刪除收藏">×</button></div>`).join(''); };
+  row.onclick = e => { const o = e.target.closest('.fav-o'), x = e.target.closest('.fav-x');
+    if (o) open(list[+o.dataset.k]);
+    if (x) { const f = list[+x.dataset.k]; list = list.filter(z => z !== f); paint(); AUTH.call({type: 'favDel', fid: f.fid}).catch(() => {}); } };
+  btn.onclick = async () => {
+    if (!AUTH.token) return AUTH.open();
+    btn.disabled = true; note('收藏中… · Saving…');
+    const f = {data: state(), thumb: thumb(), t: Date.now()};
+    try { const j = await AUTH.call({type: 'favSave', data: f.data, thumb: f.thumb, name: ($('#nmIn') && $('#nmIn').value) || ''});
+      if (j.ok) { f.fid = j.fid; list.unshift(f); paint(); note('已收藏到你的帳號 ♡ · Saved to your account'); window.stampIt && stampIt(); }
+      else note('登入過期了，請再登入一次 · Please sign in again'); }
+    catch (e) { note('收藏失敗，請稍後再試 · Couldn’t save, try again later'); }
+    btn.disabled = false; };
+  AUTH.onChange(a => { btn.hidden = false; btn.innerHTML = a.token ? '♡ 收藏到我的帳號<span class="te">Save to my account</span>' : '♡ 登入後收藏<span class="te">Sign in to save</span>';
+    if (!a.token) { list = []; loadedFor = null; paint(); return; }
+    const sub = a.profile && a.profile.sub; if (loadedFor === sub) return; loadedFor = sub;
+    a.call({type: 'favList'}).then(j => { if (j.ok) { list = j.list; paint(); } else loadedFor = null; }).catch(() => { loadedFor = null; }); });
+})();
 function setMode(m) { L.mode = m; L.sel = -1; if (m === 'motif' && (L.sym === 'rot4' || L.sym === 'mirror' || OCT())) L.sym = 'repeat'; if (m === 'custom' && L.sym === 'diag') L.sym = 'rot4'; syncUI(); renderTokens(); drawAll(); }
 $('#mCustom').onclick = () => setMode('custom'); $('#mMotif').onclick = () => setMode('motif');
 function syncUI() {

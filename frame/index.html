@@ -345,6 +345,8 @@ a.btn:hover{color:#fff}
   .foot-in{max-width:1240px}
 }@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.float{display:none}}
 /* ---- language switch: Chinese-first (default) or English-first ---- */
+.acct-slot{position:fixed;z-index:45;top:calc(12px + env(safe-area-inset-top,0px));right:calc(max(12px,env(safe-area-inset-right,0px)) + 96px)}
+.acct-slot:empty{display:none}
 .langbtn{position:fixed;z-index:45;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));font:600 .78rem/1 var(--en);letter-spacing:.04em;color:var(--ink);background:#fff;border:1.5px solid var(--ink);padding:.62rem .8rem;cursor:pointer;display:flex;gap:.5rem;align-items:center}
 .langbtn:hover{background:var(--ink);color:#fff}
 .langbtn b{font-weight:600;opacity:.4}.langbtn b.on{opacity:1}
@@ -1018,7 +1020,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   function track(ev,meta){
     try{if(typeof window.gtag==='function')window.gtag('event',ev,meta?{detail:String(meta).slice(0,90)}:{});}catch(e){}
     if(!TRACK_URL)return;
-    try{fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'event',id:VID,event:ev,meta:meta||'',ua:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'})});}catch(e){}
+    try{fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'event',id:VID,idToken:(window.BPMF_AUTH&&BPMF_AUTH.token)||undefined,event:ev,meta:meta||'',ua:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'})});}catch(e){}
   }
   // click tracking: every link (where it goes) and every button (which one) is counted in Google Analytics
   document.addEventListener('click',function(e){
@@ -1037,7 +1039,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   }
   function uploadImage(){
     if(!TRACK_URL||uploaded||!pendingData)return;uploaded=true;
-    fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'image',id:VID,style:pendingData.style,image:pendingData.data})})
+    fetch(TRACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'image',id:VID,idToken:(window.BPMF_AUTH&&BPMF_AUTH.token)||undefined,style:pendingData.style,image:pendingData.data})})
       .then(function(){$('upMsg').textContent='已上傳，謝謝！ Uploaded, thank you!';track('image_uploaded',pendingData.style);})
       .catch(function(){uploaded=false;$('upMsg').textContent='上傳失敗，請稍後再試 Upload failed, please try again.';});
   }
@@ -1058,7 +1060,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
       var fd={};fd.q1=(form.q1.value||'').trim();['q2','q3','q4'].forEach(function(n){fd[n]=form.querySelector('input[name="'+n+'"]:checked').value;});fd.q5=(form.q5.value||'').trim();
       var t=new Date(),pad=function(n){return (n<10?'0':'')+n;};
       var d={code:'BPMF-'+VID.replace(/[^a-z0-9]/gi,'').slice(-6).toUpperCase(),time:t.getFullYear()+'/'+pad(t.getMonth()+1)+'/'+pad(t.getDate())+' '+pad(t.getHours())+':'+pad(t.getMinutes())};
-      if(TRACK_URL){try{fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'feedback',id:VID,code:d.code,answers:fd})});}catch(err){}}
+      if(TRACK_URL){try{fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify({token:TRACK_TOKEN,type:'feedback',id:VID,idToken:(window.BPMF_AUTH&&BPMF_AUTH.token)||undefined,code:d.code,answers:fd})});}catch(err){}}
       track('feedback_done');
       showDone(d);try{confetti();}catch(err){}$('fbDone').scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});});
     try{localStorage.removeItem(KEY);}catch(err){}
@@ -1214,6 +1216,8 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 })();
 </script>
 
+<span id="acctSlot" class="acct-slot"></span>
+<script src="../assets/auth.js"></script>
 <button class="langbtn" id="langBtn" type="button" aria-label="Switch language 切換語言"><b id="lgZh" class="on">中</b><b id="lgEn">EN</b></button>
 <script>
 (function(){
