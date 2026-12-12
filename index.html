@@ -3339,7 +3339,7 @@ C.merch.forEach((p, i) => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   };
   /* ----- keeping your work: on this device always, and in your Google account once you sign in ----- */
-  const GOOGLE_CLIENT_ID = '922169322006-uhej5t6vovt969stim9el2c04vuccr61.apps.googleusercontent.com', WB_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbyxFMcy2VOhVyUJMKKTDwDI35KOkgv8HaMZOwGUlYwAyfMobPR1rPKwUmHGwYi83jyP/exec' : '';
+  const GOOGLE_CLIENT_ID = '' /* 922169322006-uhej5t6vovt969stim9el2c04vuccr61.apps.googleusercontent.com — turn on after the backend is redeployed */, WB_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbyxFMcy2VOhVyUJMKKTDwDI35KOkgv8HaMZOwGUlYwAyfMobPR1rPKwUmHGwYi83jyP/exec' : '';
   const LS = 'bpmf-wb', ls = {get() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} }};
   let rec = ls.get(), idToken = null;
   const pack = () => JSON.stringify(strokes.map(st => ({t: st.t, p: st.p.flatMap(q => [Math.round(q[0] * 1000), Math.round(q[1] * 1000)])})));
