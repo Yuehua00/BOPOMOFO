@@ -1232,8 +1232,8 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
     <button class="langbtn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><b data-l="en">EN</b></button>
     <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <ul class="nav" id="nav">
-      <li><a href="#book"><i>ㄅ</i><span>特色讀本<span class="te">Reader</span></span></a></li>
-      <li><a href="#about"><i>ㄆ</i><span>關於<span class="te">About</span></span></a></li>
+      <li><a href="#about"><i>ㄅ</i><span>關於<span class="te">About</span></span></a></li>
+      <li><a href="#book"><i>ㄆ</i><span>特色讀本<span class="te">Reader</span></span></a></li>
       <li><a href="#explore"><i>ㄇ</i><span>文化探索<span class="te">Explore</span></span></a></li>
       <li><a href="#lab"><i>ㄈ</i><span>印花實驗室<span class="te">Pattern Lab</span></span></a></li>
       <li><a href="#merch"><i>ㄉ</i><span>周邊商品<span class="te">Shop</span></span></a></li>
@@ -1268,35 +1268,9 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 
 <!-- ============ ABOUT ============ -->
 <div class="grid-bg" aria-hidden="true"></div>
-<section id="book">
-  <div class="wrap">
-    <div class="book-head">
-      <div>
-        <div class="eyebrow rv"><b>ㄅ</b>Interactive Book</div>
-        <h2 class="sec rv">特色讀本<small>Culture reader, read it right here</small></h2>
-      </div>
-      <div class="chapters" id="chapters"></div>
-    </div>
-    <div class="reader">
-      <div class="pf-stage" id="bookStage">
-        <div class="pf-tilt" id="pfTilt"><div class="pf-wrap" id="pfWrap"><div id="pf"></div><div class="pf-sheen" aria-hidden="true"></div></div></div>
-        <div class="pf-cue" id="pfCue" aria-hidden="true">往下捲動，翻開讀本<span class="te">Scroll to open the book</span><i>↓</i></div>
-      </div>
-      <div class="single" id="single" hidden><img id="singleImg" alt=""></div>
-      <div class="reader-ctl">
-        <button class="ibtn" id="prevPg" aria-label="上一頁">←</button>
-        <span class="pgno" id="pgno">1 / 70</span>
-        <button class="ibtn" id="nextPg" aria-label="下一頁">→</button>
-        <input type="range" id="pgRange" min="0" max="35" value="0" aria-label="跳到頁面">
-        <button class="sbtn" id="zoomBtn">放大閱讀<span class="ti">Zoom</span></button>
-      </div>
-      <p class="hint">拖住書角就能翻頁，或點書頁左右兩邊；捲動時會帶你逛一遍章節。<span class="te">Drag a page corner to turn it, or tap either side. Scrolling gives you a quick chapter tour.</span></p>
-    </div>
-  </div>
-</section>
 <section id="about">
   <div class="wrap">
-    <div class="eyebrow rv"><b>ㄆ</b>About BOPOMOFO</div>
+    <div class="eyebrow rv"><b>ㄅ</b>About BOPOMOFO</div>
     <h2 class="sec rv">從語音符號<br>到文化圖騰<small>From phonetic symbols to cultural motifs</small></h2>
 
     <div class="story">
@@ -1383,6 +1357,32 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <p class="m-cta rv"><span>點選任一圖形<span class="ti">Tap a motif</span></span><span class="mc-t">找出用到這些注音的食・景・物詞彙 <b aria-hidden="true">→</b><span class="te">to find words that use these symbols</span></span></p>
       <div class="motif-strip" id="motifStrip"></div>
       <div class="mt-res" id="motifRes" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+<section id="book">
+  <div class="wrap">
+    <div class="book-head">
+      <div>
+        <div class="eyebrow rv"><b>ㄆ</b>Interactive Book</div>
+        <h2 class="sec rv">特色讀本<small>Culture reader, read it right here</small></h2>
+      </div>
+      <div class="chapters" id="chapters"></div>
+    </div>
+    <div class="reader">
+      <div class="pf-stage" id="bookStage">
+        <div class="pf-tilt" id="pfTilt"><div class="pf-wrap" id="pfWrap"><div id="pf"></div><div class="pf-sheen" aria-hidden="true"></div></div></div>
+        <div class="pf-cue" id="pfCue" aria-hidden="true">往下捲動，翻開讀本<span class="te">Scroll to open the book</span><i>↓</i></div>
+      </div>
+      <div class="single" id="single" hidden><img id="singleImg" alt=""></div>
+      <div class="reader-ctl">
+        <button class="ibtn" id="prevPg" aria-label="上一頁">←</button>
+        <span class="pgno" id="pgno">1 / 70</span>
+        <button class="ibtn" id="nextPg" aria-label="下一頁">→</button>
+        <input type="range" id="pgRange" min="0" max="35" value="0" aria-label="跳到頁面">
+        <button class="sbtn" id="zoomBtn">放大閱讀<span class="ti">Zoom</span></button>
+      </div>
+      <p class="hint">拖住書角就能翻頁，或點書頁左右兩邊；捲動時會帶你逛一遍章節。<span class="te">Drag a page corner to turn it, or tap either side. Scrolling gives you a quick chapter tour.</span></p>
     </div>
   </div>
 </section>
