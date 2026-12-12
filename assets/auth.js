@@ -1,6 +1,6 @@
 /* =========================================================
    BOPOMOFO · Google sign-in for the whole site (main page + 注音打卡框)
-   - A welcome card on arrival invites visitors to sign in; "Just browse" skips it for a day.
+   - A welcome card opens right away on arrival; "Just browse" skips it for this visit.
    - Returning visitors are signed in again quietly (Google One Tap, auto select).
    - Other scripts use window.BPMF_AUTH: .token (Google ID token), .profile, .me (stable id),
      .onChange(cb), .call(body) → backend JSON, .open() shows the card, .signOut().
@@ -66,7 +66,7 @@
   const jwt = t => { try { const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } };
 
   function signedIn(resp) {
-    A.token = resp.credential; A.profile = jwt(A.token); ls.set('bpmf-g', '1'); ls.set('bpmf-skip', null);
+    A.token = resp.credential; A.profile = jwt(A.token); ls.set('bpmf-g', '1');
     closeCard();
     A.call({type: 'hello'}).then(j => { if (j && j.ok) { A.me = j.me; A._emit(); } }).catch(() => A._emit());
     A._emit();
@@ -95,7 +95,7 @@
       <button class="ba-skip" type="button">先逛逛 · Just browse</button>
     </div>`;
     document.body.appendChild(ov); requestAnimationFrame(() => ov && ov.classList.add('on'));
-    const skip = () => { ls.set('bpmf-skip', String(Date.now())); closeCard(); };
+    const skip = () => { try { sessionStorage.setItem('bpmf-skip', '1'); } catch (e) {} closeCard(); };
     ov.querySelector('.ba-skip').onclick = skip; ov.querySelector('.ba-x').onclick = skip;
     ov.addEventListener('click', e => { if (e.target === ov) skip(); });
     document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { skip(); document.removeEventListener('keydown', k); } });
@@ -127,13 +127,13 @@
   }
 
   /* ---------- start ---------- */
+  // the welcome card opens right away on every visit until the visitor signs in; "Just browse" hides it for this visit only.
+  // A returning visitor is also signed in quietly in the background, which closes the card by itself.
   const start = () => {
     paintChip();
-    const known = ls.get('bpmf-g'), skipped = +ls.get('bpmf-skip') || 0;
-    loadGis().then(() => {
-      if (known) { try { google.accounts.id.prompt(); } catch (e) {} }          // returning visitor: sign in again quietly
-      else if (Date.now() - skipped > 864e5) setTimeout(openCard, 1200);        // first visit (or skipped over a day ago): welcome card
-    }).catch(() => {});
+    let skipped = false; try { skipped = !!sessionStorage.getItem('bpmf-skip'); } catch (e) {}
+    if (!skipped) openCard();
+    loadGis().then(() => { if (ls.get('bpmf-g')) { try { google.accounts.id.prompt(); } catch (e) {} } }).catch(() => {});
   };
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
