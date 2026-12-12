@@ -818,7 +818,8 @@ main>section.pre-rule::before{--rule:0}
 .legal span{display:block;font-family:var(--en);font-size:.68rem;opacity:.8;margin-top:.15rem}
 
 /* drawer title: 黑體 characters with vertical Zhuyin on the right */
-.dr-hero h3.bpmf{display:flex;flex-wrap:wrap;gap:.2rem .12em;align-items:center;font-weight:900}
+.dr-hero>div:last-child{min-width:0;flex:1}
+.dr-hero h3.bpmf{display:flex;flex-wrap:nowrap;white-space:nowrap;gap:.2rem .12em;align-items:center;font-weight:900}
 .bz{display:inline-flex;align-items:center;gap:.08em}
 .bz-c{font-size:1em;line-height:1.1}
 .bz-y{position:relative;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;font-size:.4em;margin-right:.7em;font-weight:500;line-height:1.02;color:var(--c);min-width:1em}
@@ -2040,6 +2041,13 @@ function bpmfTitle(it) {
   return `<h3 id="drTitle" class="bpmf" aria-label="${it.word}（${it.zhuyin}）">${chars.map((c, i) => { const m = syl[i].match(/^(˙?)([^ˊˇˋ˙]*)([ˊˇˋ]?)$/) || ['', '', syl[i], '']; return `<span class="bz" aria-hidden="true"><span class="bz-c">${c}</span><span class="bz-y">${m[1] ? `<i class="lt">˙</i>` : ''}<span class="bz-s">${m[2]}</span>${m[3] ? `<i class="tn">${m[3]}</i>` : ''}</span></span>`; }).join('')}</h3>`;
 }
 window.openDrawer = (ci, ii) => openDrawer(ci, ii);
+// keep the whole word (with its Zhuyin) on one line: shrink the title until it fits the drawer's width
+function fitTitle() {
+  const h = document.getElementById('drTitle'); if (!h) return;
+  h.style.fontSize = ''; let fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
+  while (h.scrollWidth > h.clientWidth + 1 && fs > 14 && n++ < 30) { fs -= 1; h.style.fontSize = fs + 'px'; }
+}
+addEventListener('resize', () => { if (drawer.classList.contains('open')) fitTitle(); });
 function openDrawer(ci, ii) {
   dr = {ci, ii}; const it = CATS[ci].items[ii], c = it.cat ? C.categories.find(k => k.key === it.cat) : CATS[ci];
   drawer.style.setProperty('--c', COL[c.color]);
@@ -2057,6 +2065,7 @@ function openDrawer(ci, ii) {
     <div class="dr-actions">${it.featured ? `<button class="btn" data-go="${it.page}"><span>翻到讀本這頁 →<span class="te">Open in reader</span></span></button>` : `<button class="btn" data-go="${((C.bookChapters || []).find(h => h.label === c.glyph) || {page: 0}).page}"><span>翻到讀本「${c.glyph || '食景物'}」篇 →<span class="te">Open the ${c.en || ''} chapter in the reader</span></span></button>`}<button class="btn ghost" data-lab="${it.z}"><span>拿「${it.z}」去玩印花<span class="te">Make a pattern with ${it.z}</span></span></button></div>`;
   $('#drPrev').disabled = ii === 0; $('#drNext').disabled = ii === CATS[ci].items.length - 1;
   drBody.scrollTop = 0;
+  fitTitle(); requestAnimationFrame(fitTitle);
   if (!drawer.classList.contains('open')) { lastFocus = document.activeElement; drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false'); setTimeout(() => $('#drClose').focus(), 60); }
 }
 function closeDrawer() { if (lastDish && !RM) { const ld = lastDish; ld.classList.remove('land'); void ld.offsetWidth; ld.classList.add('land'); setTimeout(() => ld.classList.remove('land'), 700); lastDish = null; } drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); lastFocus && lastFocus.focus && lastFocus.focus({preventScroll:true}); }
