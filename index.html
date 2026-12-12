@@ -3408,6 +3408,10 @@ C.merch.forEach((p, i) => {
   }
   // Taiwan's standard keeps far fewer neutral tones than the mainland dictionary pinyin-pro follows
   const NEUTRAL = new Set([...'的了嗎呢吧們著啊呀麼得地哪啦喔囉嘛子']);
+  // words whose second syllable the Ministry of Education dictionary (國語辭典) reads in the neutral tone (輕聲), e.g. 謝謝 ㄒㄧㄝˋ ˙ㄒㄧㄝ
+  const MOE_LIGHT = new Set(('謝謝 爸爸 媽媽 哥哥 弟弟 姊姊 姐姐 妹妹 爺爺 奶奶 叔叔 伯伯 舅舅 姑姑 婆婆 公公 太太 寶寶 娃娃 星星 猩猩 '
+    + '先生 東西 衣服 朋友 時候 什麼 怎麼 這麼 那麼 多麼 豆腐 葡萄 蘿蔔 玻璃 琵琶 枇杷 狐狸 窗戶 眼睛 耳朵 '
+    + '石頭 木頭 骨頭 饅頭 枕頭 舌頭 指頭 拳頭 喜歡 認識 漂亮 便宜 舒服 清楚 麻煩 熱鬧 地方 關係 意思 告訴 休息 消息 客氣').split(' '));
   let lib = null, loading = null;
   function load() { if (lib) return Promise.resolve(lib); if (loading) return loading;
     loading = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/vendor/zhuyin.js'; sc.onload = () => { lib = window.BPMF_PINYIN; res(lib); }; sc.onerror = rej; document.head.appendChild(sc); });
@@ -3444,7 +3448,9 @@ C.merch.forEach((p, i) => {
       const c = chars[i];
       if (!isHan(c)) { let run = c; while (i + 1 < chars.length && !isHan(chars[i + 1])) run += chars[++i]; k++; html += `<span class="px">${esc(run)}</span>`; if (run.trim()) pys.push(run.trim()); continue; }
       let n = num[k], mk = mark[k]; k++;
-      if (/0$/.test(n) && !NEUTRAL.has(c)) { const d = P.pinyin(P.toSimp(c), {toneType: 'num'}); if (/[1-4]$/.test(d)) { n = d; mk = P.pinyin(P.toSimp(c)); } }
+      const prev = i > 0 ? chars[i - 1] : '';
+      if (MOE_LIGHT.has(prev + c) && n) { n = n.replace(/[0-5]$/, '') + '0'; mk = P.pinyin(P.toSimp(c), {toneType: 'none'}); }
+      else if (/0$/.test(n) && !NEUTRAL.has(c) && prev !== c) { const d = P.pinyin(P.toSimp(c), {toneType: 'num'}); if (/[1-4]$/.test(d)) { n = d; mk = P.pinyin(P.toSimp(c)); } }
       const zy = py2zy(n);
       if (!zy) { html += `<span class="px">${esc(c)}</span>`; continue; }
       pys.push(mk);
