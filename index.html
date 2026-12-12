@@ -1798,7 +1798,9 @@ if (FINE && !RM) {
 if (window.gsap && window.ScrollTrigger && !RM) {
   gsap.registerPlugin(ScrollTrigger);
   gsap.fromTo('#island .island-art', { y: 0, opacity: 1 }, { y: -120, opacity: .25, ease: 'none', scrollTrigger: { trigger: '#home', start: '10% top', end: 'bottom top', scrub: .6 } });
-  gsap.to('.hero-copy', { y: -80, opacity: .2, ease: 'none', scrollTrigger: { trigger: '#home', start: '20% top', end: 'bottom top', scrub: .6 } });
+  // explicit start values: back at the top the title is always fully opaque (a plain .to() could capture a half-faded intro state)
+  gsap.fromTo('.hero-copy', { y: 0, opacity: 1 }, { y: -80, opacity: .2, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#home', start: '20% top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+  addEventListener('load', () => ScrollTrigger.refresh());
 }
 
 /* ---------- ABOUT: sticky stage ---------- */
