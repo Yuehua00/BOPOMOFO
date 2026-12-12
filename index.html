@@ -2741,6 +2741,31 @@ C.merch.forEach((p, i) => {
     });
   }
   const step = () => (wallEl.querySelector('.wcard')?.offsetWidth || 260) + 14;
+  // a light JPEG of the pattern: posts in a fraction of the time of the full PNG
+  async function smallPattern(max) {
+    const bmp = await createImageBitmap(await patternBlob()), k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const url = c.toDataURL('image/jpeg', .85), blob = await new Promise(r => c.toBlob(r, 'image/jpeg', .85));
+    return {url, blob};
+  }
+  function showPosted(url) {
+    works.unshift({a: 'pending' + Date.now(), t: Date.now(), src: url, own: true}); render();
+    msg('已發布到作品牆！ · Posted to the wall!', 'ok'); navigator.vibrate && navigator.vibrate([18, 40, 18]);
+    wallEl.scrollTo({left: 0}); setTimeout(() => $('#wall').scrollIntoView({behavior: 'smooth'}), 150);
+  }
+  // the wall drifts slowly by itself; it pauses while someone points at it, touches it, or it is off screen
+  (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let hold = false, seen = false, last = 0, acc = 0;
+    ['pointerenter', 'touchstart', 'focusin'].forEach(e => wallEl.addEventListener(e, () => hold = true, {passive: true}));
+    ['pointerleave', 'touchend', 'focusout'].forEach(e => wallEl.addEventListener(e, () => setTimeout(() => hold = false, 1500), {passive: true}));
+    new IntersectionObserver(es => es.forEach(x => seen = x.isIntersecting)).observe(wallEl);
+    const tick = now => { const dt = Math.min(50, now - (last || now)); last = now;
+      if (seen && !hold && !document.hidden && wallEl.scrollWidth > wallEl.clientWidth + 4) {
+        wallEl.style.scrollSnapType = 'none';
+        acc += dt * .03; if (acc >= 1) { const n = Math.floor(acc); acc -= n; if (wallEl.scrollLeft + wallEl.clientWidth >= wallEl.scrollWidth - 2) wallEl.scrollLeft = 0; else wallEl.scrollLeft += n; }
+      } else wallEl.style.scrollSnapType = '';
+      requestAnimationFrame(tick); };
+    requestAnimationFrame(tick); })();
   $('#wPrev').onclick = () => wallEl.scrollBy({left: -step(), behavior: 'smooth'});
   $('#wNext').onclick = () => wallEl.scrollBy({left: step(), behavior: 'smooth'});
   let removeMine = async function (id) {
@@ -2752,10 +2777,11 @@ C.merch.forEach((p, i) => {
     if (!db || !assets || !myId) { msg('發布需要登入並擁有互動權限 · Posting needs a signed-in account with access', 'err'); return; }
     const btn = $('#pPost'); btn.disabled = true; msg('發布中… · Posting…');
     try {
-      const up = await assets.upload(await patternBlob(), {type: 'image/png'});
+      const sm = await smallPattern(800);
+      showPosted(sm.url);   // the card appears right away; the upload finishes in the background
+      const up = await assets.upload(sm.blob, {type: 'image/jpeg'});
       const next = [{a: up.id, t: Date.now()}, ...mine].slice(0, MAX_MINE);
       await db.doc('gallery/' + myId).set({works: next});
-      msg('已發布到作品牆！ · Posted to the wall!', 'ok'); navigator.vibrate && navigator.vibrate([18, 40, 18]); setTimeout(() => $('#wall').scrollIntoView({behavior: 'smooth'}), 600);
     } catch (e) { msg(e && e.code === 'quota_exceeded' ? '作品牆空間已滿 · The wall is full' : '發布失敗 · Couldn’t post — you may only have view access', 'err'); }
     btn.disabled = false;
   };
@@ -2779,13 +2805,9 @@ C.merch.forEach((p, i) => {
     $('#pPost').onclick = async () => {
       const btn = $('#pPost'); btn.disabled = true; msg('發布中… · Posting…');
       try {
-        const bmp = await createImageBitmap(await patternBlob()), k = Math.min(1, 1000 / Math.max(bmp.width, bmp.height));
-        const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-        c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
-        await send({type: 'wall', image: c.toDataURL('image/jpeg', .86)});
-        works.unshift({a: 'pending' + Date.now(), t: Date.now(), src: c.toDataURL('image/jpeg', .6), own: true}); render();
-        msg('已發布到作品牆！ · Posted to the wall!', 'ok'); navigator.vibrate && navigator.vibrate([18, 40, 18]);
-        setTimeout(() => $('#wall').scrollIntoView({behavior: 'smooth'}), 600); setTimeout(load, 4000);
+        const sm = await smallPattern(800);
+        showPosted(sm.url);   // shown at once; the upload to the sheet carries on in the background
+        send({type: 'wall', image: sm.url}).then(() => setTimeout(load, 2500)).catch(() => msg('發布失敗，請稍後再試 · Couldn’t post, please try again', 'err'));
       } catch (e) { msg('發布失敗，請稍後再試 · Couldn’t post, please try again', 'err'); }
       btn.disabled = false;
     };
