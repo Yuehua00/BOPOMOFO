@@ -53,7 +53,7 @@ body{background:radial-gradient(1200px 700px at 50% 30%,#fff,var(--paper) 70%)}
     <div class="tip">捲動翻頁 · 拖書角翻頁 Scroll or drag a corner</div>
     <div class="tilt" id="tilt"><div class="bookwrap"><div id="flip"></div><div class="sheen" id="sheen"></div></div></div>
     <div class="hud">
-      <button data-p="0">封面</button><button data-p="7">關於</button><button data-p="17">食</button><button data-p="59">景</button><button data-p="99">物</button><button data-p="149">封底</button>
+      <button data-p="0">封面</button><button data-p="7">關於</button><button data-p="17">食</button><button data-p="61">景</button><button data-p="105">物</button><button data-p="155">封底</button>
       <span class="pn" id="pn">1 / 150</span>
     </div>
   </div>
@@ -62,7 +62,7 @@ body{background:radial-gradient(1200px 700px at 50% 30%,#fff,var(--paper) 70%)}
 <script src="../assets/vendor/page-flip.js"></script>
 <script>
 (function(){
-  var N=150, PER=window.matchMedia('(max-width:760px)').matches?70:120; // px of scroll per page turn
+  var N=156, PER=window.matchMedia('(max-width:760px)').matches?70:120; // px of scroll per page turn
   var src=function(p){return '../assets/book/'+String(p).padStart(2,'0')+'.jpg';};
   var host=document.getElementById('flip'),story=document.getElementById('story'),stage=document.getElementById('stage');
   for(var i=0;i<N;i++){var d=document.createElement('div');d.className='pg';d.dataset.density=(i===0||i===N-1)?'hard':'soft';var im=document.createElement('img');im.alt='讀本第 '+(i+1)+' 頁';im.dataset.src=src(i);d.appendChild(im);host.appendChild(d);}
