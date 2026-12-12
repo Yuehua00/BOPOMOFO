@@ -48,12 +48,12 @@
   .ba-skip{margin-top:.8rem;border:0;background:none;color:#929399;font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .ba-x{position:absolute;right:.7rem;top:.7rem;width:32px;height:32px;border:0;border-radius:50%;background:#F2F2F3;color:#393536;font-size:1.1rem;cursor:pointer}
   .ba-chip{display:inline-flex;align-items:center;gap:.35rem;height:32px;padding:0 .7rem;border:1.5px solid rgba(57,53,54,.18);border-radius:99px;background:#fff;color:#393536;font:700 .78rem Lato,"Noto Sans TC",sans-serif;cursor:pointer;white-space:nowrap}
-  .ba-chip img{width:24px;height:24px;border-radius:50%;margin-left:-.45rem}
-  .ba-chip.in{padding:0 .55rem 0 .45rem}
+  .ba-chip.in{width:34px;height:34px;padding:0;border-radius:50%;overflow:hidden;justify-content:center;background:#E40077;color:#fff;font-size:.95rem}
+  .ba-chip.in img{width:100%;height:100%;object-fit:cover;border-radius:50%;margin:0;display:block}
   .ba-menu{position:fixed;z-index:2147482000;min-width:200px;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.16);padding:.8rem;font:400 .85rem Lato,"Noto Sans TC",sans-serif;color:#393536}
   .ba-menu b{display:block}.ba-menu small{color:#929399}
   .ba-menu button{margin-top:.7rem;width:100%;border:0;border-radius:10px;background:#F2F2F3;padding:.55rem;font:inherit;cursor:pointer}
-  @media (max-width:600px){.ba-chip .ba-t{display:none}.ba-chip{padding:0 .5rem}.ba-chip img{margin-left:0}}`;
+  @media (max-width:600px){.ba-chip .ba-t{display:none}.ba-chip:not(.in){padding:0 .5rem}}`;
   document.head.appendChild(css);
 
   /* ---------- Google Identity Services ---------- */
@@ -110,7 +110,7 @@
     const slot = document.getElementById('acctSlot'); if (!slot) return;
     const p = A.token && A.profile;
     slot.innerHTML = p
-      ? `<button class="ba-chip in" type="button" aria-label="我的帳號 My account">${p.picture ? `<img src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">` : ''}<span class="ba-t">${esc(p.given_name || p.name || '')}</span></button>`
+      ? `<button class="ba-chip in" type="button" aria-label="我的帳號 My account" title="${esc(p.name || '')}">${p.picture ? `<img src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">` : esc((p.given_name || p.name || '?').slice(0, 1))}</button>`
       : `<button class="ba-chip" type="button">登入<span class="ba-t">&nbsp;Sign in</span></button>`;
     slot.firstChild.onclick = e => {
       e.stopPropagation();
