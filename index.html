@@ -317,6 +317,10 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .cat-intro .badge span{font-family:var(--en);font-weight:600;font-size:1.35rem;letter-spacing:.08em;color:var(--c)}
 @keyframes badgeIn{from{transform:scale(.4) rotate(-40deg);opacity:0}}
 .cat-intro .line{font-size:1.4rem;font-weight:900;line-height:1.4;margin:1.25rem 0 .3rem;color:var(--c)}
+.cat-intro .cat-t{margin:1rem 0 .3rem;font-size:1rem;font-weight:900;color:var(--ink)}
+.cat-intro .cat-t .te{font:700 .78rem var(--en);color:var(--muted);margin-top:.1rem}
+.cat-intro .cat-p{margin:.3rem 0 0;font-size:.92rem;line-height:1.8;max-width:42em}
+.cat-intro .cat-p.en{font-family:var(--en);font-size:.8rem;line-height:1.6;color:var(--muted)}
 .cat-intro .line-en{font-family:var(--en);font-size:.85rem;color:var(--muted);margin:0}
 .legend{display:flex;gap:1rem;font-size:.78rem;color:var(--muted);white-space:nowrap}
 .ex-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;padding-bottom:.75rem;margin-bottom:1rem;border-bottom:1px dashed var(--line)}
@@ -1029,6 +1033,8 @@ main{overflow-x:clip}
 .wb-acct[hidden]{display:none}
 .wb-acct .wb-me{display:flex;align-items:center;gap:.45rem;font-weight:700}
 .wb-acct .wb-me img{width:26px;height:26px;border-radius:50%}
+.wb-acct .wb-in{border:1.5px solid rgba(57,53,54,.2);border-radius:99px;background:#fff;padding:.35rem .9rem;font:700 .8rem Lato,"Noto Sans TC",sans-serif;color:var(--ink);cursor:pointer}
+.wb-acct .wb-in[hidden]{display:none}
 .wb-acct .wb-out{border:0;background:none;color:#929399;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 .wb-acct .wb-sync{color:#929399;font-size:.78rem}
 .wb-prog{display:flex;align-items:center;gap:0;margin-top:1rem;overflow-x:auto;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 92%,transparent);mask:linear-gradient(90deg,#000 92%,transparent)}
@@ -1185,6 +1191,9 @@ html.intro-on{overflow:hidden}
 @media (max-width:760px){.view-tog{display:flex}.reader.spread .book-stage{display:flex}.reader.spread .single{display:none}}
 
 /* ---------- language switch: 中 / EN. English mode is English only ---------- */
+.acct-slot{order:3;display:inline-flex;margin-right:.6rem;flex:none}
+.acct-slot:empty{display:none}
+@media (max-width:900px){.acct-slot{order:2;margin-left:auto;margin-right:.4rem}.acct-slot:not(:empty)+.langbtn{margin-left:0}}
 .langbtn{order:3;display:inline-flex;align-items:center;gap:0;border:1.5px solid var(--ink);background:rgba(255,255,255,.7);padding:0;height:32px;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;flex:none}
 .langbtn b{display:grid;place-items:center;min-width:34px;height:100%;padding:0 .4rem;font-size:.78rem;font-weight:700;color:var(--muted);transition:background .2s,color .2s}
 .langbtn b[data-l="en"]{font-family:var(--en)}
@@ -1256,6 +1265,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <header class="hdr" id="hdr">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="BOPOMOFO 首頁"><img src="assets/brand/logo-h.png" alt="BOPOMOFO Taiwanese Pattern Design"></a>
+    <span id="acctSlot" class="acct-slot"></span>
     <button class="langbtn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><b data-l="en">EN</b></button>
     <button class="menu-btn" id="menuBtn" aria-label="開啟選單" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
     <ul class="nav" id="nav">
@@ -1760,6 +1770,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/page-flip.js"></script>
+<script src="assets/auth.js"></script>
 <script src="content.js"></script>
 <script>
 (() => {
@@ -1939,7 +1950,7 @@ function renderCat() {
   [...tabs.children].forEach((b,i) => b.setAttribute('aria-selected', i === catIdx));
   const feat = c.items.filter(x => x.featured).length;
   intro.style.setProperty('--c', COL[c.color]);
-  intro.innerHTML = `<div class="badge"><img src="assets/badge/${c.key}.png" alt="${c.glyph}"></div><div><p class="line">${c.line}</p><p class="line-en">${c.lineEn}</p></div>`;
+  intro.innerHTML = `<div class="badge"><img src="assets/badge/${c.key}.png" alt="${c.glyph}"></div><div><p class="line">${c.line}</p><p class="line-en">${c.lineEn}</p>${c.intro ? `<h4 class="cat-t">${c.introTitle}<span class="te">${c.introTitleEn}</span></h4><p class="cat-p">${c.intro}</p><p class="cat-p en">${c.introEn}</p>` : ''}</div>`;
   renderField(true);
 }
 function renderField(enter) {
@@ -2826,10 +2837,13 @@ C.merch.forEach((p, i) => {
     let vid = ''; try { vid = localStorage.getItem('bpmf_vid') || ''; if (!vid) { vid = 'v' + Math.random().toString(36).slice(2, 12); localStorage.setItem('bpmf_vid', vid); } } catch (e) { vid = 'v' + Math.random().toString(36).slice(2, 12); }
     const load = async () => {
       try { const j = await (await fetch(WALL_URL + '?wall=1&_=' + Date.now())).json();
-        works = (Array.isArray(j) ? j : []).map(w => ({a: w.id, t: +w.t || 0, src: w.src, own: w.v === vid})); } catch (e) {}
+        works = (Array.isArray(j) ? j : []).map(w => ({a: w.id, t: +w.t || 0, src: w.src, v: w.v, own: w.v === vid || (!!AUTH.me && w.v === AUTH.me)})); } catch (e) {}
       render();
     };
-    const send = body => fetch(WALL_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({token: WALL_TOKEN, id: vid}, body))});
+    // signed in with Google: the backend files the post under the account, so it stays "yours" on any device
+    const AUTH = window.BPMF_AUTH || {};
+    const send = body => fetch(WALL_URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({token: WALL_TOKEN, id: vid, idToken: AUTH.token || undefined}, body))});
+    AUTH.onChange && AUTH.onChange(() => { if (!works.length) return; works.forEach(w => { w.own = w.v === vid || (!!AUTH.me && w.v === AUTH.me); }); render(); });
     removeMine = async id => { try { await send({type: 'wallDel', file: id}); works = works.filter(w => w.a !== id); render(); setTimeout(load, 2500); } catch (e) { msg('刪除失敗，請稍後再試 · Couldn’t delete, try again later', 'err'); } };
     $('#pPost').onclick = async () => {
       const btn = $('#pPost'); btn.disabled = true; msg('發布中… · Posting…');
@@ -3348,9 +3362,9 @@ C.merch.forEach((p, i) => {
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   };
   /* ----- keeping your work: on this device always, and in your Google account once you sign in ----- */
-  const GOOGLE_CLIENT_ID = '922169322006-uhej5t6vovt969stim9el2c04vuccr61.apps.googleusercontent.com', WB_URL = /(^|\.)github\.io$/.test(location.hostname) ? 'https://script.google.com/macros/s/AKfycbyxFMcy2VOhVyUJMKKTDwDI35KOkgv8HaMZOwGUlYwAyfMobPR1rPKwUmHGwYi83jyP/exec' : '';
+  const AUTH = window.BPMF_AUTH || {on: false, onChange() {}};
   const LS = 'bpmf-wb', ls = {get() { try { return JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) { return {}; } }, set(v) { try { localStorage.setItem(LS, JSON.stringify(v)); } catch (e) {} }};
-  let rec = ls.get(), idToken = null;
+  let rec = ls.get();
   const pack = () => JSON.stringify(strokes.map(st => ({t: st.t, p: st.p.flatMap(q => [Math.round(q[0] * 1000), Math.round(q[1] * 1000)])})));
   const unpack = str => { try { return JSON.parse(str).map(st => { const p = []; for (let i = 0; i < st.p.length; i += 2) p.push([st.p[i] / 1000, st.p[i + 1] / 1000]); return {t: st.t, p}; }); } catch (e) { return []; } };
   function restore() { const r = rec[SY[si]]; if (!r) return; strokes = unpack(r.strokes || '[]');
@@ -3361,31 +3375,30 @@ C.merch.forEach((p, i) => {
       prog.onclick = e => { const b = e.target.closest('button'); b && setSym(+b.dataset.i); }; }
     let n = 0; prog.querySelectorAll('button').forEach((b, i) => { const d = !!rec[SY[i]]; d && n++; b.classList.toggle('done', d); b.setAttribute('aria-current', i === si); });
     prog.querySelector('.wb-cnt').innerHTML = `已寫 ${n} / ${SY.length}`; }
-  const call = body => fetch(WB_URL, {method: 'POST', headers: {'Content-Type': 'text/plain'}, body: JSON.stringify(Object.assign({token: 'bpmf-0c3148e87881a000', idToken}, body))}).then(r => r.json());
   const sync = document.getElementById('wbSync'), say = (zh, en) => { if (sync) sync.innerHTML = `${zh}<span class="ti">${en}</span>`; };
   function record(pts, level) { const sym = SY[si], strokesStr = pack(); rec[sym] = {pts, level, strokes: strokesStr, t: Date.now()}; ls.set(rec); paintProg();
-    if (!idToken || !WB_URL) return; say('儲存中…', 'Saving…');
-    call({type: 'wbSave', sym, pts, level, strokes: strokesStr}).then(j => j.ok ? say('已存到你的 Google 帳號 ✓', 'Saved to your Google account') : authLost()).catch(() => say('沒存到雲端，已先存在這台裝置', 'Saved on this device only')); }
-  function authLost() { idToken = null; showMe(null); say('登入過期了，請再登入一次', 'Please sign in again'); }
+    if (!AUTH.token) return; say('儲存中…', 'Saving…');
+    AUTH.call({type: 'wbSave', sym, pts, level, strokes: strokesStr}).then(j => j.ok ? say('已存到你的 Google 帳號 ✓', 'Saved to your Google account') : say('登入過期了，已先存在這台裝置', 'Session expired · saved on this device')).catch(() => say('沒存到雲端，已先存在這台裝置', 'Saved on this device only')); }
+  // the account bar under the title: a sign-in link when signed out (the header chip and welcome card do the rest)
   const acct = document.getElementById('wbAcct'), me = document.getElementById('wbMe'), out = document.getElementById('wbOut'), gbtn = document.getElementById('gsiBtn');
-  function showMe(p) { me.hidden = out.hidden = !p; gbtn.hidden = !!p; if (p) me.innerHTML = `${p.picture ? `<img src="${p.picture}" alt="" referrerpolicy="no-referrer">` : ''}${(p.given_name || p.name || '').replace(/[<>&]/g, '')}`; }
-  const jwt = t => { try { const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(escape(atob(b)))); } catch (e) { return null; } };
-  function signedIn(resp) { idToken = resp.credential; const p = jwt(idToken); showMe(p); try { localStorage.setItem('bpmf-g', '1'); } catch (e) {} say('讀取你的作業…', 'Loading your work…');
+  if (out) out.remove();
+  if (gbtn) { gbtn.outerHTML = '<button type="button" class="wb-in" id="wbIn">用 Google 登入<span class="ti">Sign in with Google</span></button>'; }
+  const wbIn = document.getElementById('wbIn'); if (wbIn) wbIn.onclick = () => AUTH.open();
+  let loadedFor = null;
+  AUTH.onChange(a => {
+    if (!acct) return; acct.hidden = !a.on;
+    if (wbIn) wbIn.hidden = !!a.token;
+    if (!a.token) { me.hidden = true; loadedFor = null; say('登入後，寫完的作業會存在你的 Google 帳號，換手機也看得到', 'Sign in with Google to keep your practice across devices'); return; }
+    const p = a.profile || {}; me.hidden = false; me.innerHTML = `${p.picture ? `<img src="${p.picture}" alt="" referrerpolicy="no-referrer">` : ''}${(p.given_name || p.name || '').replace(/[<>&]/g, '')}`;
+    if (loadedFor === p.sub) return; loadedFor = p.sub; say('讀取你的作業…', 'Loading your work…');
     // push what was written on this device first, then pull everything back
-    call({type: 'wbLoad'}).then(j => { if (!j.ok) return authLost(); const cloud = {}; j.list.forEach(r => cloud[r.sym] = {pts: r.pts, level: r.level, strokes: r.strokes, t: r.t});
+    a.call({type: 'wbLoad'}).then(j => { if (!j.ok) { loadedFor = null; return; } const cloud = {}; j.list.forEach(r => cloud[r.sym] = {pts: r.pts, level: r.level, strokes: r.strokes, t: r.t});
       const ups = Object.keys(rec).filter(k => !cloud[k] || (rec[k].t || 0) > cloud[k].t);
-      ups.forEach(k => call({type: 'wbSave', sym: k, pts: rec[k].pts, level: rec[k].level, strokes: rec[k].strokes}).catch(() => {}));
+      ups.forEach(k => a.call({type: 'wbSave', sym: k, pts: rec[k].pts, level: rec[k].level, strokes: rec[k].strokes}).catch(() => {}));
       Object.keys(cloud).forEach(k => { if (!ups.includes(k)) rec[k] = cloud[k]; }); ls.set(rec);
       if (!strokes.length) setSym(si); else paintProg();
       say(`已登入，${Object.keys(rec).length} 個符號的作業都在帳號裡`, `Signed in · ${Object.keys(rec).length} symbols saved`); })
-      .catch(() => say('暫時連不上，作業先存在這台裝置', 'Offline · saving on this device')); }
-  out.onclick = () => { idToken = null; showMe(null); try { localStorage.removeItem('bpmf-g'); google.accounts.id.disableAutoSelect(); } catch (e) {} say('已登出，作業仍留在這台裝置', 'Signed out · work stays on this device'); };
-  if (GOOGLE_CLIENT_ID && WB_URL && acct) { acct.hidden = false;
-    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
-    s.onload = () => { google.accounts.id.initialize({client_id: GOOGLE_CLIENT_ID, callback: signedIn, auto_select: true, cancel_on_tap_outside: true});
-      google.accounts.id.renderButton(gbtn, {theme: 'outline', size: 'medium', shape: 'pill', text: 'signin_with', locale: document.documentElement.classList.contains('en') ? 'en' : 'zh-TW'});
-      try { localStorage.getItem('bpmf-g') && google.accounts.id.prompt(); } catch (e) {} };
-    document.head.appendChild(s); }
+      .catch(() => { loadedFor = null; say('暫時連不上，作業先存在這台裝置', 'Offline · saving on this device'); }); });
   setSym(0, true); restore();
   const go = () => document.fonts && document.fonts.ready ? document.fonts.ready.then(() => { G = null; size(); }) : size();
   size(); go(); addEventListener('resize', size);
