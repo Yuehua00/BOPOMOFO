@@ -130,7 +130,7 @@
   // the welcome card opens right away on every visit until the visitor signs in; "Just browse" hides it for this visit only.
   // A returning visitor is also signed in quietly in the background, which closes the card by itself.
   const start = () => {
-    paintChip();
+    paintChip(); ls.set('bpmf-skip', null);   // an older version remembered "Just browse" for a whole day
     let skipped = false; try { skipped = !!sessionStorage.getItem('bpmf-skip'); } catch (e) {}
     if (!skipped) openCard();
     loadGis().then(() => { if (ls.get('bpmf-g')) { try { google.accounts.id.prompt(); } catch (e) {} } }).catch(() => {});
