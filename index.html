@@ -3680,10 +3680,8 @@ addEventListener('dragstart', e => { if (e.target.closest && e.target.closest('i
     if (e.key === 'PrintScreen') { on(); try { navigator.clipboard && navigator.clipboard.writeText(''); } catch (err) {} off(1500); return; }
     if (e.key === 'Meta' || e.key === 'Shift') off(1200);
   }, true);
-  // the window loses focus (snipping tools, screen recorders, switching apps) — but not when focus just moved into an embedded frame
-  addEventListener('blur', () => setTimeout(() => { if (!(document.activeElement && document.activeElement.tagName === 'IFRAME')) on(); }, 0));
-  addEventListener('focus', () => off());
-  document.addEventListener('visibilitychange', () => document.hidden ? on() : off());
+  // only screenshot shortcuts trigger it; losing focus (clicking another window or the chat beside the page) never does
+  addEventListener('focus', () => off(300));
   addEventListener('pointerdown', () => el.classList.contains('on') && document.hasFocus() && off(0), true);
 })();
 </script>
