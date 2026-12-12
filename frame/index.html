@@ -1301,4 +1301,30 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
   if(framed){document.readyState==='loading'?addEventListener('DOMContentLoaded',banner):banner();}   // e.g. the claude.ai preview
 })();
 </script>
+<!-- screenshot shield: blurs the page when a screenshot shortcut is pressed or the window loses focus (a deterrent, not a lock) -->
+<style>
+#bpShield{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(28px);backdrop-filter:blur(28px);opacity:0;pointer-events:none;transition:opacity .08s;font-family:Lato,"Noto Sans TC",sans-serif;color:#393536;text-align:center}
+#bpShield.on{opacity:1;pointer-events:auto}
+#bpShield b{font-size:1.4rem;letter-spacing:.2em;color:#E40077}
+#bpShield span{font-size:.85rem;color:#929399}
+</style>
+<script>
+(() => {
+  const el = document.createElement('div'); el.id = 'bpShield'; el.setAttribute('aria-hidden', 'true');
+  el.innerHTML = '<b>BOPOMOFO</b><span>畫面已保護，請勿截圖 · Please don’t take screenshots</span>';
+  const add = () => document.body.appendChild(el); document.body ? add() : addEventListener('DOMContentLoaded', add);
+  let t; const on = () => { clearTimeout(t); el.classList.add('on'); }, off = (ms = 250) => { clearTimeout(t); t = setTimeout(() => el.classList.remove('on'), ms); };
+  // Win+Shift+S, Cmd+Shift+3/4/5: the modifiers reach the page just before the system grabs the screen
+  addEventListener('keydown', e => { if ((e.metaKey && e.shiftKey) || e.key === 'PrintScreen') on(); }, true);
+  addEventListener('keyup', e => {
+    if (e.key === 'PrintScreen') { on(); try { navigator.clipboard && navigator.clipboard.writeText(''); } catch (err) {} off(1500); return; }
+    if (e.key === 'Meta' || e.key === 'Shift') off(1200);
+  }, true);
+  // the window loses focus (snipping tools, screen recorders, switching apps) — but not when focus just moved into an embedded frame
+  addEventListener('blur', () => setTimeout(() => { if (!(document.activeElement && document.activeElement.tagName === 'IFRAME')) on(); }, 0));
+  addEventListener('focus', () => off());
+  document.addEventListener('visibilitychange', () => document.hidden ? on() : off());
+  addEventListener('pointerdown', () => el.classList.contains('on') && document.hasFocus() && off(0), true);
+})();
+</script>
 </body></html>
