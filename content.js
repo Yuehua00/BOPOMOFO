@@ -50,7 +50,7 @@ window.BPMF_CONTENT = {
   categories: [
     {
       key: "food", glyph: "食", en: "Food", color: "pink",
-      line: "食，記錄味蕾的鄉愁。", lineEn: "Flavors of home.",
+      line: "食，記錄味蕾的鄉愁。", lineEn: "Flavors of home.", desc: "從街頭小吃到餐桌上的日常，透過臺灣特色飲食，探索味覺背後的地方文化與生活記憶。", descEn: "Discover the local culture and memories behind Taiwan’s street food and everyday cuisine.",
       introTitle: "味覺閱讀臺灣", introTitleEn: "Reading Taiwan Through Taste",
       intro: "食物是最容易讓人記住一個地方的語言。從街角小吃到市場裡的日常料理，每一道食物都承載著臺灣獨特的人情味與生活記憶。透過注音符號轉譯臺灣代表性的飲食文化，將熟悉的味道化為可被觀看的視覺圖騰，讓人們在品嚐美食之前，先看見屬於臺灣的文化故事。",
       introEn: "Food is the easiest language for people to remember a place by. From street-corner snacks to everyday dishes found in local markets, every single bite carries Taiwan’s unique warmth and shared memories. By translating Taiwan’s iconic culinary culture through Zhuyin, familiar flavors are transformed into visible visual motifs, so people can see the cultural stories belonging to Taiwan even before they taste the food.",
@@ -89,7 +89,7 @@ window.BPMF_CONTENT = {
     },
     {
       key: "scene", glyph: "景", en: "Scenery", color: "teal",
-      line: "景，收藏土地的故事。", lineEn: "Stories of the land.",
+      line: "景，收藏土地的故事。", lineEn: "Stories of the land.", desc: "從自然風景、歷史建築到地方聚落，透過不同的臺灣地景，認識土地的歷史與人文特色。", descEn: "Explore Taiwan’s history and culture through its landscapes, architecture and local communities.",
       introTitle: "收藏土地的風景記憶", introTitleEn: "Collecting the Landscape Memories of the Land",
       intro: "風景不只是地理樣貌，更是一座島嶼的集體記憶。從山海地景到城市街區，每一處景色都記錄著臺灣的歷史脈絡與生活節奏。將注音符號與在地景觀意象結合，透過視覺轉譯重新描繪土地樣貌，讓人們以不同的角度感受臺灣風景所蘊含的文化溫度。",
       introEn: "A landscape is more than geography; it is the collective memory of an island. From mountains and seas to city neighborhoods, every view records Taiwan’s history and rhythm of life. By combining Zhuyin with local landscape imagery, the land is redrawn through visual translation, letting people feel the cultural warmth of Taiwanese scenery from a new perspective.",
@@ -134,7 +134,7 @@ window.BPMF_CONTENT = {
     },
     {
       key: "object", glyph: "物", en: "Objects", color: "gold",
-      line: "物，承載生活的記憶。", lineEn: "Memories of daily life.",
+      line: "物，承載生活的記憶。", lineEn: "Memories of daily life.", desc: "從傳統工藝到日常器物，探索看似平凡的物件，如何承載臺灣人的生活習慣、文化認同與世代記憶。", descEn: "Discover how traditional crafts and everyday objects carry Taiwan’s cultural identity and shared memories.",
       introTitle: "日常看見文化之影", introTitleEn: "Seeing the Shadow of Culture Through Daily Life",
       intro: "真正代表一個地方的，往往是那些陪伴人們生活的日常物件。它們可能是一件器物、一種工具，或是一段共同擁有的生活經驗。從臺灣具有代表性的生活物件出發，將其文化特徵融入注音圖騰設計之中，讓平凡的日常成為連結記憶與文化的重要媒介。",
       introEn: "What truly represents a place are often the everyday objects that accompany people through life — a vessel, a tool, or a shared experience. Starting from Taiwan’s iconic everyday objects, their cultural features are woven into Zhuyin motifs, turning ordinary daily life into a medium that connects memory and culture.",
