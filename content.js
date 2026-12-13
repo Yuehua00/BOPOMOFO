@@ -71,14 +71,14 @@ window.BPMF_CONTENT = {
         { z: "ㄙ", word: "鹽酥雞", featured: true, page: 39, en: "Popcorn Chicken", illustration: "assets/illus/yansuji.webp", zhuyin: "ㄧㄢˊ ㄙㄨ ㄐㄧ", zh: "臺灣夜市的人氣小吃，雞肉切成小塊醃入味，裹上地瓜粉油炸，起鍋後撒上胡椒鹽，外酥內嫩。", enDesc: "A favorite Taiwanese night-market snack: bite-sized chicken is marinated, coated in sweet potato starch, deep-fried, and dusted with pepper salt. Crispy outside, tender inside." },
         { z: "ㄛ", word: "破布子", featured: true, page: 41, en: "Pickled Cordia Seeds", illustration: "assets/illus/pobuzi.webp", zhuyin: "ㄆㄛˋ ㄅㄨˋ ㄗˇ", zh: "破布子是臺灣常見的傳統醃漬食材，以破布子果實煮過後醃製而成，鹹香微甘，常用來蒸魚、炒菜或入菜調味。", enDesc: "Pickled cordia berries are a traditional Taiwanese preserved ingredient made from cooked and salted cordia fruits. Savory and slightly sweet, they are often used with steamed fish and stir-fried dishes." },
         { z: "ㄜ", word: "蚵仔煎", featured: true, page: 43, illustration: "assets/illus/ohazen.webp", en: "Oyster Omelet", zhuyin: "ㄜˊ ㄗㄞˇ ㄐㄧㄢ", no: "03",
-          zh: "以新鮮蚵仔、雞蛋、蔬菜與粉漿煎成，再淋上鹹甜醬汁的臺灣經典小吃。（中文說明待確認）",
+          zh: "一種臺灣常見的小吃，用新鮮蚵仔、雞蛋、青菜和粉漿煎製而成，再淋上鹹甜醬汁。",
           enDesc: "A popular Taiwanese snack made with fresh oysters, eggs, vegetables, and a starchy batter, then topped with a savory sauce." },
         { z: "ㄏ", word: "火雞肉飯", featured: true, page: 45, en: "Turkey Rice", illustration: "assets/illus/huoji.webp", zhuyin: "ㄏㄨㄛˇ ㄐㄧ ㄖㄡˋ ㄈㄢˋ", zh: "臺灣嘉義地區著名的小吃。將煮熟的手撕火雞肉絲鋪在白飯上，淋上香濃的火雞油與醬汁，常搭配紅蔥酥或黃蘿蔔，口感鮮嫩、香氣濃郁。", enDesc: "A famous regional dish from Chiayi, Taiwan. Shredded tender turkey is served over steamed rice, drizzled with savory turkey fat and soy-based sauce, and often topped with crispy fried shallots or pickled radish." },
         { z: "ㄕ", word: "燒餅夾蛋", featured: true, page: 47, en: "Sesame Flatbread with Egg", illustration: "assets/illus/shaobing.webp", zhuyin: "ㄕㄠ ㄅㄧㄥˇ ㄐㄧㄚˊ ㄉㄢˋ", zh: "一種臺灣傳統中式早餐，將層次分明、表面沾滿芝麻的酥脆烤燒餅，夾入剛煎好的蔥花蛋或荷包蛋。", enDesc: "A traditional Chinese-style breakfast in Taiwan: a flaky, sesame-crusted baked flatbread stuffed with a freshly fried green onion omelet or fried egg." },
         { z: "ㄤ", word: "芒果冰", featured: true, page: 49, illustration: "assets/illus/mango-cup.webp", variants: [{ name: "聖代杯", en: "Sundae glass", img: "assets/illus/mango-cup.webp", c: "#F2B21B" }, { name: "玻璃碗", en: "Glass bowl", img: "assets/illus/mango-bowl.webp", c: "#E8C400" }], en: "Mango Shaved Ice", zhuyin: "ㄇㄤˊ ㄍㄨㄛˇ ㄅㄧㄥ", no: "04",
           zh: "一種臺灣常見的冰品，在刨冰上鋪滿新鮮芒果，常搭配煉乳、芒果醬或冰淇淋一起享用。",
           enDesc: "A popular Taiwanese dessert featuring shaved ice topped with fresh mango, often served with condensed milk, mango sauce, or ice cream." },
-        { z: "ㄦ", word: "貓耳朵", featured: true, page: 51, en: "Cat Ear Crisps", zhuyin: "ㄇㄠ ㄦˇ ㄉㄨㄛˇ", zh: "貓耳朵是一種以麵糰捏製成小片狀的麵食，因外形像貓耳朵而得名，口感 Q 彈有嚼勁，可搭配湯品或拌醬食用。", enDesc: "Cat-ear noodles are small pieces of dough shaped to resemble cat ears, known for their chewy texture and often served in soup or with sauce." },
+        { z: "ㄦ", word: "貓耳朵", featured: true, page: 51, en: "Cat Ear Noodles", zhuyin: "ㄇㄠ ㄦˇ ㄉㄨㄛˇ", zh: "貓耳朵是一種以麵糰捏製成小片狀的麵食，因外形像貓耳朵而得名，口感 Q 彈有嚼勁，可搭配湯品或拌醬食用。", enDesc: "Cat-ear noodles are small pieces of dough shaped to resemble cat ears, known for their chewy texture and often served in soup or with sauce." },
         { z: "ㄋ", word: "牛肉麵", featured: true, page: 53, en: "Beef Noodle Soup", illustration: "assets/illus/beefnoodle.webp", zhuyin: "ㄋㄧㄡˊ ㄖㄡˋ ㄇㄧㄢˋ", zh: "一種將精心燉煮的嫩牛肉塊與麵條放入濃郁高湯中的臺灣國民美食，通常分為紅燒與清燉兩種風味。", enDesc: "A quintessential Taiwanese comfort food of tender stewed beef and noodles in a rich, flavorful broth, typically served in spicy braised or clear styles." },
         { z: "ㄎ", word: "烤香腸", illustration: "assets/illus/sausage.webp", featured: true, page: 55, en: "Grilled Taiwanese Sausage", zhuyin: "ㄎㄠˇ ㄒㄧㄤ ㄔㄤˊ", no: "05",
           zh: "臺灣夜市與路邊攤很常見的經典小吃，香腸帶有微甜風味，烤過後外皮焦香，常搭配生蒜一起吃。",
@@ -179,10 +179,10 @@ window.BPMF_CONTENT = {
 
   /* 周邊商品：images 先留空 = 顯示佔位框。之後填入 ["assets/merch/xxx-a.jpg","assets/merch/xxx-b.jpg"] */
   merch: [
-    { key: "book", name: "特色讀本", en: "Culture Reader", note: "A5・食景物 20 篇・中英日三語", noteEn: "A5 · 20 stories of food, scenery & objects · Chinese / English / Japanese", images: ["assets/merch/book-cover.webp", "assets/merch/book-tatung.webp", "assets/merch/book-penghu.webp", "assets/merch/book-bando.webp"] },
-    { key: "charm", name: "注音吊飾", en: "Zhuyin Charm", note: "規格待補", noteEn: "Specs TBC", images: [] },
-    { key: "diy", name: "自組飾品", en: "Mix & Match Accessories", note: "規格待補", noteEn: "Specs TBC", images: ["assets/merch/diy-1.webp"] },
+    { key: "book", name: "特色讀本", en: "Culture Reader", note: "A5・食景物各 20 篇，共 60 篇・中英日三語", noteEn: "A5 · 60 entries, 20 each on food, scenery & objects · Chinese / English / Japanese", images: ["assets/merch/book-cover.webp", "assets/merch/book-tatung.webp", "assets/merch/book-penghu.webp", "assets/merch/book-bando.webp"] },
+    { key: "charm", name: "注音吊飾", en: "Zhuyin Charm", note: "規格即將公布", noteEn: "Details coming soon", images: [] },
+    { key: "diy", name: "自組飾品", en: "Mix & Match Accessories", note: "規格即將公布", noteEn: "Details coming soon", images: ["assets/merch/diy-1.webp"] },
     { key: "nfc", name: "NFC 明信片", en: "NFC Postcard", note: "感應後連到對應詞彙頁", noteEn: "Tap to open the matching word page", images: ["assets/merch/nfc-1.webp"] },
-    { key: "keycap", name: "紓壓鍵盤吊飾", en: "Keycap Fidget Charm", note: "注音鍵帽・按壓紓壓・規格待補", noteEn: "Zhuyin keycap · press to unwind · specs TBC", images: [] }
+    { key: "keycap", name: "紓壓鍵盤吊飾", en: "Keycap Fidget Charm", note: "注音鍵帽・按壓紓壓・規格即將公布", noteEn: "Zhuyin keycap · press to unwind · details coming soon", images: [] }
   ]
 };
