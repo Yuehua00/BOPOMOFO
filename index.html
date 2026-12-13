@@ -111,6 +111,8 @@ p,li,blockquote,figcaption,dd{text-align:justify;hyphens:none;letter-spacing:.05
 .hero-copy h1{font-family:var(--en);font-weight:600;font-size:clamp(1.4rem,calc(min(100vw,var(--col))*2.6/100),2.1rem);line-height:1.2;margin:1.4rem 0 1rem;letter-spacing:-.01em}
 .hero-copy p{max-width:28em;margin:0;color:var(--muted);text-wrap:pretty}
 .hero-copy p.zh{color:var(--ink);font-size:1.05rem;letter-spacing:.05em}
+.hero-copy .subline{margin:-.4rem 0 1.1rem;max-width:28em;color:var(--ink);font-size:1rem;font-weight:700}
+.hero-copy .subline i{display:block;margin-top:.1rem;font:italic 400 .86rem/1.4 var(--en);color:var(--muted);letter-spacing:.02em}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem;max-width:560px}   /* the two hero buttons share one width */
 .hero-cta .btn{justify-content:center;text-align:center}
 @media (max-width:600px){.hero-cta{grid-template-columns:1fr}}   /* phones: stacked, each the full width */
@@ -1367,6 +1369,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <img class="tone t-fo" src="assets/brand/tone-fo.png" alt="">
       </div>
       <h1>Visual Translation<br>of Taiwanese Zhuyin</h1>
+      <p class="subline"><span class="zhw">注音符號的文化風景再設計</span><i>Redesigning the Cultural Landscape of Zhuyin</i></p>
       <p class="zh">BOPOMOFO 將臺灣日常使用的注音符號，轉譯為現代視覺語言。從 37 個符號中選出 20 個，化為 9 組圖騰，帶你認識 60 個臺灣詞彙。</p>
       <p class="en">BOPOMOFO turns Zhuyin, the phonetic symbols used every day in Taiwan, into a modern visual language. Twenty of its 37 symbols become nine motifs, leading you to 60 words of Taiwanese food, scenery and objects.</p>
       <div class="hero-cta">
@@ -1871,7 +1874,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/page-flip.js"></script>
 <script src="assets/auth.js?v=4"></script>
-<script src="content.js?v=20261213b"></script>
+<script src="content.js?v=20261213c"></script>
 <script>
 (() => {
 const C = window.BPMF_CONTENT;
