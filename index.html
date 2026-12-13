@@ -63,7 +63,7 @@ h2.sec small{display:block;font-family:var(--en);font-weight:300;font-size:.38em
 .tag{display:inline-block;font-family:var(--en);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.15rem .55rem;border-radius:99px;background:var(--ground);color:var(--muted)}
 
 /* ---------- 內文一律左右對齊（低優先序，置中/靠右的既有樣式仍優先） ---------- */
-p,li,blockquote,figcaption,dd{text-align:justify;hyphens:none}
+p,li,blockquote,figcaption,dd{text-align:justify;hyphens:none;letter-spacing:.05em}
 /* 置中／按鈕／標籤類不參與對齊，沿用容器的對齊方式 */
 .ph *,.cap,.st-gcap,.ed-cap,.eyebrow,.tag,button p,.mr-chip,.pal-hint{text-align:inherit}
 
@@ -110,7 +110,7 @@ p,li,blockquote,figcaption,dd{text-align:justify;hyphens:none}
 @keyframes tFo{0%,16%,100%{transform:none}4%{transform:scale(.45)}9%{transform:scale(1.22)}13%{transform:scale(.94)}}         /* 入：短促收住 */
 .hero-copy h1{font-family:var(--en);font-weight:600;font-size:clamp(1.4rem,calc(min(100vw,var(--col))*2.6/100),2.1rem);line-height:1.2;margin:1.4rem 0 1rem;letter-spacing:-.01em}
 .hero-copy p{max-width:28em;margin:0;color:var(--muted);text-wrap:pretty}
-.hero-copy p.zh{color:var(--ink);font-size:1.05rem;letter-spacing:.06em}
+.hero-copy p.zh{color:var(--ink);font-size:1.05rem;letter-spacing:.05em}
 .hero-cta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:2rem;max-width:560px}   /* the two hero buttons share one width */
 .hero-cta .btn{justify-content:center;text-align:center}
 @media (max-width:600px){.hero-cta{grid-template-columns:1fr}}   /* phones: stacked, each the full width */
@@ -192,7 +192,7 @@ body.grid-on .grid-bg{opacity:1}
 .stage[data-step="combo"] .st-combo .cd button{pointer-events:auto}
 .st-combo .cd button.on{background:var(--pink)}
 .stage[data-step="2"] .st-glyph{opacity:0;transform:rotate(-200deg) scale(.4)}
-.st-gcap{margin:0;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.06em;opacity:0;transform:translateY(8px)}
+.st-gcap{margin:0;display:flex;flex-direction:column;align-items:center;gap:.15rem;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.05em;opacity:0;transform:translateY(8px)}
 .st-gcap small{font-family:var(--en);font-weight:400;font-size:.68rem;letter-spacing:.04em}
 html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .stage[data-step="1"] .st-gcap{opacity:1;transform:none;transition:opacity .6s var(--ease) .6s,transform .6s var(--ease) .6s}
@@ -233,7 +233,7 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
   .step-in{top:calc(64px + 1cm + 38vh + .5rem);padding-bottom:4.5rem}   /* phones: keep the last lines clear of the floating buttons */
 }
 .hero-copy .tagline{display:block;font-weight:900;color:var(--ink);margin-bottom:.35rem}
-.step .flow{margin-top:.9rem;font-size:.85rem;font-weight:700;color:var(--pink);letter-spacing:.04em}
+.step .flow{margin-top:.9rem;font-size:.85rem;font-weight:700;color:var(--pink);letter-spacing:.05em}
 .step .flow .eno{display:block;font-weight:400;color:var(--muted);letter-spacing:0}
 .strategy{margin-top:5rem}
 .strat-h{font-size:clamp(1.5rem,calc(min(100vw,var(--col))*3/100),2.2rem);margin:.5rem 0 1.2rem;line-height:1.3}
@@ -267,7 +267,7 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .concept h4{margin:.6rem 0 .5rem;font-size:1.15rem}
 .concept ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
 .concept p{margin:0;color:var(--muted);font-size:.92rem}
-.thesis{margin-top:2rem;max-width:34em;font-weight:700;font-size:clamp(1rem,calc(min(100vw,var(--col))*2/100),1.25rem);line-height:1.8;letter-spacing:.02em;line-break:strict;text-wrap:pretty}
+.thesis{margin-top:2rem;max-width:34em;font-weight:700;font-size:clamp(1rem,calc(min(100vw,var(--col))*2/100),1.25rem);line-height:1.8;letter-spacing:.05em;line-break:strict;text-wrap:pretty}
 .thesis .nw{white-space:nowrap}
 .thesis mark{background:none;color:inherit;box-shadow:inset 0 -.45em 0 color-mix(in srgb,var(--c) 35%,transparent)}
 @media (max-width:820px){.concept{grid-template-columns:1fr 1fr}.concept>div:nth-child(3){padding-left:0;border-left:0}.concept>div{border-top:1px dashed var(--line)}}
@@ -554,7 +554,7 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .ed canvas{position:absolute;inset:0;width:100%;height:100%}
 .ed .quad{position:absolute;left:0;top:0;width:50%;height:50%;border:2px dashed var(--pink);pointer-events:none;transition:opacity .3s}
 .ed .quad.oct{background:linear-gradient(to top right,transparent calc(50% - 1px),var(--pink) calc(50% - 1px),var(--pink) calc(50% + 1px),transparent calc(50% + 1px))}
-.sym-g{flex-basis:100%;font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-top:.35rem}
+.sym-g{flex-basis:100%;font-size:.82rem;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-top:.35rem}
 .sym-g:first-child{margin-top:0}
 .ed .quad span{display:none!important;position:absolute;right:6px;bottom:4px;font-size:.7rem;color:var(--pink);font-weight:700;background:rgba(255,255,255,.85);padding:0 .3rem}
 .tok{position:absolute;translate:-50% -50%;border:0;background:transparent;color:transparent;font-weight:900;font-size:calc(var(--s)*18cqw);line-height:1;padding:.08em .12em;cursor:grab;touch-action:none;border-radius:6px;transform:rotate(var(--r))}
@@ -585,7 +585,7 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .motif-pick button i{display:block;width:100%;height:100%;background:var(--ink);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 .motif-pick button[aria-pressed="true"]{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 7%,#fff)}
 .motif-pick button[aria-pressed="true"] i{background:var(--pink)}
-.lbl{font-size:.95rem;font-weight:700;letter-spacing:.06em;color:var(--muted);margin:1.1rem 0 .4rem;display:block}
+.lbl{font-size:.95rem;font-weight:700;letter-spacing:.05em;color:var(--muted);margin:1.1rem 0 .4rem;display:block}
 .swatches{display:flex;flex-wrap:wrap;gap:.45rem}
 .pickers{display:flex;align-items:stretch;gap:.5rem}
 .pk{flex:1;display:flex;align-items:center;gap:.65rem;padding:.5rem .65rem .5rem .5rem;background:var(--dot);cursor:pointer;position:relative;min-width:0}
@@ -997,6 +997,9 @@ main>section.pre-rule::before{--rule:0}
 /* ---------- back to top: sits above the heart, appears once you've scrolled away ---------- */
 .totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 56px);z-index:60;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 8px 22px -10px rgba(57,53,54,.45);-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(10px) scale(.9);pointer-events:none;transition:opacity .35s var(--ease),transform .45s cubic-bezier(.3,1.5,.5,1)}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
+/* 手機：捲到「關於」的故事段時收起浮動按鈕，避免壓到內文 */
+.likes,.music{transition:opacity .35s var(--ease),transform .35s var(--ease)}
+@media (max-width:980px){body.story-view .likes,body.story-view .music,body.story-view .totop.on,body.story-view .lk-gift{opacity:0;pointer-events:none;transform:translateY(10px)}}
 .totop svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 .totop:hover svg{transform:translateY(-3px)}
 .totop:active{transform:scale(.92)}
@@ -1246,6 +1249,8 @@ html:not(.en) .langbtn b[data-l="zh"],html.en .langbtn b[data-l="en"]{background
 zh-t{display:inline}   /* wrapper for Chinese text beside an English line: not a span, so span styles (block, small, grey) never reach it */
 html.en .zhw,html.en .zh-o{display:none!important}
 html:not(.en) .eno{display:none!important}
+/* 中文模式：內文的英文翻譯不顯示，只保留標題下的英文小標 */
+html:not(.en) p.en,html:not(.en) p .te,html:not(.en) li>.te,html:not(.en) figcaption .te{display:none!important}
 html.en .closing p>span,html.en .team em.role>i,html.en .school p>span,html.en .sp-t>span,html.en .legal p>span,html.en figcaption>span,html.en .sp-b i{font-size:1em;opacity:1;margin:0}
 html.en .meta .en{font-size:1.15em;font-weight:700;color:var(--ink);opacity:1}
 html.en .te,html.en .ti{display:inline;font-size:1em;opacity:1;margin:0;color:inherit;letter-spacing:inherit;line-height:inherit}
@@ -1941,6 +1946,15 @@ if (window.gsap && window.ScrollTrigger && !RM) {
   // explicit start values: back at the top the title is always fully opaque (a plain .to() could capture a half-faded intro state)
   gsap.fromTo('.hero-copy', { y: 0, opacity: 1 }, { y: -80, opacity: .2, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '#home', start: '20% top', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
   addEventListener('load', () => ScrollTrigger.refresh());
+}
+/* hide the floating buttons while the About story fills the screen on phones */
+{
+  const about = document.getElementById('about');
+  if (about && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => {
+      document.body.classList.toggle('story-view', es[0].isIntersecting);
+    }, { rootMargin: '-45% 0px -25% 0px' }).observe(about);
+  }
 }
 
 /* ---------- ABOUT: sticky stage ---------- */
