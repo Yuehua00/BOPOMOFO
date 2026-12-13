@@ -226,6 +226,13 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
   .step{min-height:120vh}
   .step-in{top:calc(64px + 1cm + 38vh + .5rem)}
 }
+.goal3{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.goal3 li{border-top:3px solid var(--c);padding-top:.8rem}
+.goal3 b{display:block;font-size:1.15rem;color:var(--c)}
+.goal3 b .te{font:700 .72rem var(--en);letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.goal3 p{margin:.4rem 0 0;font-size:.92rem;line-height:1.7}
+.goal3 p .te{font-size:.78rem;color:var(--muted);line-height:1.5}
+@media (max-width:640px){.goal3{grid-template-columns:1fr}}
 .concept{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:5rem;border-top:1px dashed var(--line)}
 .concept>div{padding:1.5rem 1.25rem 1rem 0;min-width:0}
 .concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}
@@ -1374,6 +1381,8 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
           <h3>臺灣人習以為常，<em>旅客卻看不懂</em><span class="eno">Familiar to locals, <em>a mystery to visitors</em></span></h3>
           <p>注音符號於 1918 年公布，如今以臺灣為主要使用地。臺灣的孩子從注音開始學認字，它是跨世代的共同記憶。但離開課本之後，注音常被視為兒童化、非正式的符號；對外國旅客來說，它就在街頭，卻無從理解。BOPOMOFO 想讓注音能被指認、能互動、能帶走。</p>
           <p class="en">Introduced in 1918, Zhuyin is today used mainly in Taiwan, where children learn to read with it. Outside the classroom it is often seen as childish, and visitors pass it on the street without knowing what it says. BOPOMOFO makes Zhuyin something to recognise, interact with and take home.</p>
+          <p>對臺灣人來說，注音太熟悉，熟悉到很少被當成文化來看；對外國旅客來說，注音太陌生，看見了也不知道是什麼。BOPOMOFO 從這個落差出發，把臺灣人的日常記憶，變成旅客認識臺灣的入口。</p>
+          <p class="en">To locals, Zhuyin is so familiar that it is rarely seen as culture. To visitors, it is so unfamiliar that they cannot tell what it is. BOPOMOFO starts from this gap, turning an everyday memory into a way into Taiwan.</p>
         </article>
         <article class="step" data-step="2">
           <span class="k">02 | Logo</span>
@@ -1396,8 +1405,10 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <article class="step" data-step="4">
           <span class="k">05 | Visual Translation</span>
           <h3>從符號，到圖騰，<em>再到臺灣</em><span class="eno">From symbol to motif <em>to Taiwan</em></span></h3>
-          <p>我們將外型相似的注音融合成單位圖形，再展開成連續印花。例如 ㄤ 與 ㄦ 組成一組圖騰，ㄤ 帶出芒果冰、王船與香火袋，ㄦ 帶出貓耳朵、無耳茶壺山與千里眼順風耳。認得一個符號，就多認識三個臺灣故事。</p>
-          <p class="en">We fuse look-alike symbols into motifs, then repeat them into patterns. ㄤ and ㄦ form one motif: ㄤ leads to mango shaved ice, the Royal Boat and the temple amulet pouch; ㄦ leads to cat ear noodles, Teapot Mountain and the guardians Qianliyan and Shunfenger. Learn one symbol, discover three stories of Taiwan.</p>
+          <p>不懂中文的人讀不出注音，卻看得懂形狀。所以我們不從發音教起，而是先讓注音成為圖案：先被吸引，再認出符號，最後理解它的聲音與故事。</p>
+          <p class="en">You may not be able to read Zhuyin, but you can see its shapes. So we begin with pattern, not pronunciation: first it catches the eye, then you recognise the symbol, then you learn its sound and story.</p>
+          <p>圖騰的形來自注音，意義來自詞彙。以 ㄤ 和 ㄦ 為例，兩個符號先融合成一組圖形，再分別連到芒果冰與貓耳朵。圖案讓人記住符號，詞彙讓符號有了臺灣的味道。</p>
+          <p class="en">The form comes from Zhuyin; the meaning comes from words. ㄤ and ㄦ fuse into one motif, then lead to mango shaved ice and cat ear noodles. The pattern helps you remember the symbol, and the word connects it to Taiwan.</p>
         </article>
       </div>
     </div>
@@ -1407,6 +1418,11 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <div style="--c:var(--pink)"><h4>預期成果<span class="te">Goal</span></h4><p>建立一套能指認、能互動、能帶走的注音文化體驗。<span class="te">A Zhuyin culture experience people can recognise, interact with and take home.</span></p></div>
     </div>
     <p class="thesis rv">將臺灣日常的注音符號，轉譯為外國旅客<span class="nw"><mark style="--c:var(--pink)">能指認</mark>、</span><span class="nw"><mark style="--c:var(--teal)">能互動</mark>、</span><span class="nw"><mark style="--c:var(--gold)">能帶走</mark>的</span>視覺體驗。<span class="te" style="font-size:.7em;margin-top:.4rem">Turning Taiwan’s everyday Zhuyin into a visual experience visitors can recognise, interact with and take home.</span></p>
+    <ul class="goal3 rv">
+      <li style="--c:var(--pink)"><b>指認<span class="te">Recognise</span></b><p>從九組圖騰與讀本認識注音。<span class="te">Meet Zhuyin through nine motifs and the culture reader.</span></p></li>
+      <li style="--c:var(--teal)"><b>互動<span class="te">Interact</span></b><p>在練習簿寫、在翻譯機查、在實驗室排出自己的印花。<span class="te">Write it, translate with it and design your own pattern.</span></p></li>
+      <li style="--c:var(--gold)"><b>帶走<span class="te">Take home</span></b><p>把作品存下來，或把周邊帶回家。<span class="te">Save your pattern or pick up something from the shop.</span></p></li>
+    </ul>
 
     <div class="colors">
       <div class="rv">
@@ -1425,7 +1441,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
     <div class="motif-row">
       <div class="eyebrow rv">Nine motifs</div>
       <h3 class="rv" style="font-size:clamp(1.5rem,calc(min(100vw,var(--col))*3/100),2.2rem);margin:.5rem 0 .5rem">九組單位圖形<span class="te" style="font-size:.5em;margin-top:.2rem">Nine unit motifs</span></h3>
-      <p class="lead rv">每組圖形由 2～3 個外型相似的注音融合而成，九組共用到 20 個注音。每個注音在食、景、物各對應一個詞，合計 60 個。<span class="te">Each motif fuses two or three look-alike symbols, using 20 in all. Every symbol has one word each in Food, Scenery and Objects, making 60.</span></p>
+      <p class="lead rv">每組圖形由 2～3 個外型相似的注音融合而成，九組共用到 20 個注音。每個注音在食、景、物各對應一個詞，合計 60 個。我們比對 37 個注音的筆畫與輪廓，選出 20 個外型相近、適合融合的符號；其餘 17 個沒有缺席，可以在注音總表、練習簿與印花實驗室裡認識和使用。<span class="te">Each motif fuses two or three look-alike symbols, using 20 in all. Every symbol has one word each in Food, Scenery and Objects, making 60. We compared the strokes and outlines of all 37 symbols and chose the 20 most alike; the other 17 can be found in the Zhuyin chart, the exercise book and the pattern lab.</span></p>
       <p class="m-cta rv"><span>點選任一圖形<span class="ti">Tap a motif</span></span><span class="mc-t">找出用到這些注音的食・景・物詞彙 <b aria-hidden="true">→</b><span class="te">to find words that use these symbols</span></span></p>
       <div class="motif-strip" id="motifStrip"></div>
       <div class="mt-res" id="motifRes" aria-live="polite"></div>
@@ -1466,7 +1482,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <div>
         <div class="eyebrow rv"><b>ㄇ</b>Explore Taiwan</div>
         <h2 class="sec rv">食・景・物<small>Food · Scenery · Objects</small></h2>
-        <p class="lead rv" style="margin-top:.75rem">60 個臺灣日常詞彙，分成食、景、物三類。點開任一個，看它的注音、拼音、讀本介紹與插畫。<span class="te">Sixty everyday Taiwanese words in three groups. Open any one to see its Zhuyin, pinyin, the story from the book and an illustration.</span></p>
+        <p class="lead rv" style="margin-top:.75rem">旅客認識一個地方，往往從吃到的、看到的、用到的開始。因此我們以食、景、物為三個章節，讓每個注音各帶出一道味道、一處風景或民俗，以及一件日常物件。<span class="te">We get to know a place through what we eat, see and use. Each symbol therefore leads to one taste, one scene or tradition, and one everyday object.</span></p>
       </div>
       <div class="cat-tabs" role="tablist" aria-label="分類" id="catTabs"></div>
     </div>
