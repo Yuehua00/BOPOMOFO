@@ -156,9 +156,10 @@ body.grid-on .grid-bg{opacity:1}
 .wm2 .t-po{animation:tPo 6s var(--ease) .35s infinite}
 .wm2 .t-mo{animation:tMo 6s cubic-bezier(.7,0,.2,1) .7s infinite}
 .wm2 .t-fo{animation:tFo 6s ease-out 1.05s infinite}
-.tone-key{list-style:none;margin:1.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:.5rem;font-size:.85rem;font-weight:700;color:var(--muted)}
+.tone-key{list-style:none;margin:1.6rem auto 0;padding:0;display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:2rem;row-gap:.55rem;font-size:.95rem;font-weight:700;color:var(--ink)}
 .tone-key li{display:flex;align-items:center;gap:.35rem;white-space:nowrap}
-@media (max-width:600px){html.en .tone-key{grid-template-columns:repeat(2,auto);justify-content:center;column-gap:1.6rem}}   /* EN labels are longer: 2 × 2 on phones */
+.step .nw{white-space:nowrap}
+.step b.tm{font-weight:900;color:var(--pink);margin-left:.15em;font-size:1.15em}
 .tone-key li::before{content:"";width:.7rem;height:.7rem;border-radius:50%;background:var(--c)}
 .st-motifs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(90%,380px)}
 .st-motifs div{aspect-ratio:1;background:var(--c);display:grid;place-items:center}
@@ -1421,8 +1422,8 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <article class="step" data-step="3">
           <span class="k">03 | Logotype</span>
           <h3>四個 O，<em>藏著四個聲調符號</em><span class="eno">Four O’s, <em>four tone marks</em></span></h3>
-          <p>BO、PO、MO、FO 的 O 裡，依序是二聲 ˊ、三聲 ˇ、四聲 ˋ 與輕聲 ˙。國語的一聲通常不標符號，所以沒有出現。四個 O 的灰、青、紅、金，也是整套設計的主色。</p>
-          <p class="en">The O’s in BO·PO·MO·FO hold the marks for the second ˊ, third ˇ, fourth ˋ and neutral ˙ tones. The first tone is usually left unmarked. Their grey, teal, red and gold are the core colours of the whole design.</p>
+          <p>BO、PO、MO、FO 的 O 裡，依序是<span class="nw">二聲<b class="tm">ˊ</b></span>、<span class="nw">三聲<b class="tm">ˇ</b></span>、<span class="nw">四聲<b class="tm">ˋ</b></span>與<span class="nw">輕聲<b class="tm">˙</b></span>。國語的一聲通常不標符號，所以沒有出現。四個 O 的灰、青、紅、金，也是整套設計的主色。</p>
+          <p class="en">The O’s in BO·PO·MO·FO hold the marks for the <span class="nw">second ˊ</span>, <span class="nw">third ˇ</span>, <span class="nw">fourth ˋ</span> and <span class="nw">neutral ˙</span> tones. The first tone is usually left unmarked. Their grey, teal, red and gold are the core colours of the whole design.</p>
         </article>
         <article class="step" data-step="combo">
           <span class="k">04 | Logotype Combination</span>
