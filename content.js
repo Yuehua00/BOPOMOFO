@@ -8,7 +8,7 @@
    ・illustration: 之後放正式插畫路徑，例如 "assets/illus/douhua.png"
    ・zhuyin 讀音為初稿，請團隊校對。
    ========================================================= */
-// cache refresh 2026-12-14\nwindow.BPMF_CONTENT = {
+window.BPMF_CONTENT = {
 
   /* 九組官方圖騰：檔案 assets/motifs/m1.png ~ m9.png，letters = 組成的注音 */
   motifs: [
@@ -186,3 +186,4 @@
     { key: "keycap", name: "紓壓鍵盤吊飾", en: "Keycap Fidget Charm", note: "注音鍵帽・按壓紓壓・規格即將公布", noteEn: "Zhuyin keycap · press to unwind · details coming soon", images: [] }
   ]
 };
+
