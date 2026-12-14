@@ -3090,7 +3090,7 @@ C.merch.forEach((p, i) => {
   addEventListener('pointermove', e => { if (fx === null) return; const dx = e.clientX - fx, step = Math.round(-dx / 70); if (Math.abs(dx) > 8) dragged = true; if (fstart + step !== fanI) fan(fstart + step); });
   addEventListener('pointerup', () => { fx = null; setTimeout(() => dragged = false, 0); });
   strip.addEventListener('dragstart', e => e.preventDefault());
-  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; const letters = C.motifs[cur]?.letters || []; $('#vdSymbols').textContent = `組成符號 ${letters.join(' · ')} · Built from ${letters.join(' · ')}`; }
+  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.load(); video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; const letters = C.motifs[cur]?.letters || []; $('#vdSymbols').textContent = `組成符號 ${letters.join(' · ')} · Built from ${letters.join(' · ')}`; }
   function open(k) { last = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('open')); show(k); $('#vdClose').focus(); document.body.style.overflow = 'hidden'; }
   function close() { dlg.classList.remove('open'); video.pause(); setTimeout(() => { dlg.hidden = true; video.removeAttribute('src'); video.load(); }, 250); document.body.style.overflow = ''; last && last.focus && last.focus({preventScroll: true}); }
 
@@ -3602,7 +3602,7 @@ C.merch.forEach((p, i) => {
       .catch(() => { loadedFor = null; say('暫時連不上，作業先存在這台裝置', 'Offline · saving on this device'); }); });
   setSym(0, true); restore();
   const go = () => document.fonts && document.fonts.ready ? document.fonts.ready.then(() => { G = null; size(); }) : size();
-  size(); go(); addEventListener('resize', size);
+  size(); go(); addEventListener('resize', size); const wbGrid = document.getElementById('wbGrid'); if ('ResizeObserver' in window && wbGrid) new ResizeObserver(() => size()).observe(wbGrid); requestAnimationFrame(size);
 })();
 
 /* ---------- SAY: type → zhuyin (pinyin-pro, loaded on first use) + English (Claude on claude.ai, a free translation service elsewhere) ---------- */
