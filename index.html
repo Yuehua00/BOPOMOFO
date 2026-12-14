@@ -285,11 +285,11 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .concept>div{padding:1.5rem 1.25rem 1rem 0;min-width:0;display:flex;flex-direction:column}
 .concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}
 .concept>div>p{margin-bottom:0}
-.audience-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:auto;padding-top:1.15rem;counter-reset:flow}
-.audience-flow li{position:relative;min-height:3.2rem;display:grid;place-items:center;text-align:center;background:var(--c);color:#fff;padding:.42rem .25rem;font-size:.72rem;font-weight:700;line-height:1.2}
-.audience-flow li::before{content:counter(flow);counter-increment:flow;position:absolute;left:.35rem;top:.3rem;font:700 .62rem/1 var(--en);opacity:.72}
-.audience-flow li:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;color:var(--c);font-size:1.2rem;font-weight:900;z-index:1}
-.audience-flow .te{display:block;font-size:.62rem;line-height:1.1;margin-top:.15rem}
+/* 目標受眾：理解順序，一行輕量的流程文字（與 02 的 .flow 同語彙） */
+.audience-flow{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .5rem;margin:.75rem 0 0;padding:0;list-style:none;text-align:left}
+.audience-flow li{display:inline-flex;align-items:baseline;gap:.5rem;margin:0;font-size:.82rem;font-weight:700;line-height:1.5;color:var(--c);text-align:left}
+.audience-flow li:not(:last-child)::after{content:"→";font-weight:400;color:var(--muted)}
+.audience-flow .te{display:inline;margin-left:.3rem;font-size:.72em;font-weight:400;color:var(--muted)}
 .concept .n{font-family:var(--en);font-weight:700;font-size:3.2rem;line-height:1;color:var(--c)}
 .concept h4{margin:.6rem 0 .5rem;font-size:1.15rem}
 .concept ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
