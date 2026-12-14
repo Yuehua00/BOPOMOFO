@@ -241,11 +241,8 @@ html.en .st-gcap small{font-size:1.02rem}   /* EN mode: 1.5× */
 .mark-flow li:not(:last-child) .sample::after{content:"";position:absolute;right:-.24rem;top:50%;width:.32rem;height:.32rem;border-right:1.5px solid var(--ink);border-top:1.5px solid var(--ink);transform:translateY(-50%) rotate(45deg)}
 .mark-flow .unit{display:block;font:900 1.8rem/1 var(--zh);color:var(--pink)}
 .mark-flow .turn{transform:rotate(-45deg)}
-/* 反覆堆疊：用兩個 ㄅ 疊出來，不再裁切 mark.png（裁切會帶進旁邊那一撇的黑影） */
-.mark-flow .pair{position:relative;display:block;width:3.4rem;height:100%}
-.mark-flow .pair::before,.mark-flow .pair::after{content:"ㄅ";position:absolute;top:50%;left:50%;font:900 1.5rem/1 var(--zh)}
-.mark-flow .pair::before{color:var(--pink);transform:translate(-78%,-50%) rotate(-45deg)}
-.mark-flow .pair::after{color:var(--ink);transform:translate(-22%,-50%) rotate(135deg)}
+/* 反覆堆疊：兩個 ㄅ 交扣的專用圖（不再裁切完整標誌，避免帶進多餘的黑影） */
+.mark-flow .pair{display:block;width:auto;height:2.5rem;aspect-ratio:156/240;background:url("assets/brand/mark-pair.png") center/contain no-repeat}
 .mark-flow img{width:auto;height:2.5rem;max-width:90%;object-fit:contain}
 .mark-flow .eno{font-family:var(--en)}
 @media (prefers-reduced-motion:no-preference){
