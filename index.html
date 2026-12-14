@@ -283,7 +283,13 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 @media (max-width:640px){.goal3{flex-direction:column;align-items:stretch}.goal3 li{border-radius:12px}}
 .concept{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5rem;border-top:1px dashed var(--line)}
 .concept>div{padding:1.5rem 1.25rem 1rem 0;min-width:0;display:flex;flex-direction:column}
-.concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}\n.concept>div>p{margin-bottom:0}\n.audience-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:auto;padding-top:1.15rem}\n.audience-flow li{position:relative;min-height:3.2rem;display:grid;place-items:center;text-align:center;background:var(--c);color:#fff;padding:.35rem .25rem;font-size:.72rem;font-weight:700;line-height:1.2}\n.audience-flow li:not(:last-child)::after{content:"→";position:absolute;right:-.48rem;color:var(--c);font-size:1rem;font-weight:900;z-index:1}\n.audience-flow .te{display:block;font-size:.62rem;line-height:1.1;margin-top:.15rem}
+.concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}
+.concept>div>p{margin-bottom:0}
+.audience-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:auto;padding-top:1.15rem;counter-reset:flow}
+.audience-flow li{position:relative;min-height:3.2rem;display:grid;place-items:center;text-align:center;background:var(--c);color:#fff;padding:.42rem .25rem;font-size:.72rem;font-weight:700;line-height:1.2}
+.audience-flow li::before{content:counter(flow);counter-increment:flow;position:absolute;left:.35rem;top:.3rem;font:700 .62rem/1 var(--en);opacity:.72}
+.audience-flow li:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;color:var(--c);font-size:1.2rem;font-weight:900;z-index:1}
+.audience-flow .te{display:block;font-size:.62rem;line-height:1.1;margin-top:.15rem}
 .concept .n{font-family:var(--en);font-weight:700;font-size:3.2rem;line-height:1;color:var(--c)}
 .concept h4{margin:.6rem 0 .5rem;font-size:1.15rem}
 .concept ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
@@ -792,7 +798,8 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-45px;height:46px
 .md-de{font-family:var(--en);font-size:.88rem;color:var(--muted);line-height:1.65!important;margin-top:-.4rem}
 .md-nav{display:flex;gap:.5rem;margin-top:1rem}
 .md-nav .vd-b{background:var(--dot);color:var(--ink)} .md-nav .vd-b:active{background:var(--pink);color:#fff}
-@media (max-width:700px){.md-box{grid-template-columns:1fr}.md-view{aspect-ratio:4/3}.md-txt{padding:1.25rem}}\n@media (max-width:500px){.vd-bar{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}.vd-symbols{font-size:.78rem;padding:.4rem .55rem;order:2}.vd-bar #vdNext{order:3}.vd-bar .vd-share,.vd-bar .vd-x{order:4}}
+@media (max-width:700px){.md-box{grid-template-columns:1fr}.md-view{aspect-ratio:4/3}.md-txt{padding:1.25rem}}
+@media (max-width:500px){.vd-bar{flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px)}.vd-symbols{font-size:.78rem;padding:.4rem .55rem;order:2}.vd-bar #vdNext{order:3}.vd-bar .vd-share,.vd-bar .vd-x{order:4}}
 
 /* ---------- bilingual helpers ---------- */
 .te{display:block;font-family:var(--en);font-weight:400;font-size:.74em;letter-spacing:.01em;line-height:1.35;opacity:.72;font-style:normal;text-transform:none}
@@ -2868,7 +2875,9 @@ C.merch.forEach((p, i) => {
   $('#pSave').onclick = async () => save(await patternBlob());
   $('#pShare').onclick = async () => {
     const blob = await patternBlob(), file = new File([blob], fname(), {type: 'image/png'});
-    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'BOPOMOFO 注音印花', text: '我用名字的注音排了一款臺灣印花！\nMy name, as a Zhuyin pattern!\n#BOPOMOFO #注音 #臺灣注音 @bopomofo.ntnu'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'BOPOMOFO 注音印花', text: '我用名字的注音排了一款臺灣印花！
+My name, as a Zhuyin pattern!
+#BOPOMOFO #注音 #臺灣注音 @bopomofo.ntnu'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     msg('這個環境不支援直接分享，先幫你存成圖片 · Sharing isn’t supported here, so the image was saved instead'); save(blob);
   };
 
@@ -3693,7 +3702,9 @@ C.merch.forEach((p, i) => {
   async function viaClaude(text) {
     if (sampler === undefined) sampler = await window.claude.use('sample').catch(() => null);
     if (!sampler) return null;
-    const r = await sampler(`Translate this Traditional Chinese (Taiwan) text into natural English. Reply with the English only, no quotes or notes.\n\n${text}`, {modelTier: 'quick'});
+    const r = await sampler(`Translate this Traditional Chinese (Taiwan) text into natural English. Reply with the English only, no quotes or notes.
+
+${text}`, {modelTier: 'quick'});
     return (r && r.text || '').trim() || null;
   }
   async function viaMyMemory(text) {
