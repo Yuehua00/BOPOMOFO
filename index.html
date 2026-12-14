@@ -282,8 +282,8 @@ html.en .goal3 b{font-size:0}html.en .goal3 b .te{font-size:.8rem}
 html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--ink)}
 @media (max-width:640px){.goal3{flex-direction:column;align-items:stretch}.goal3 li{border-radius:12px}}
 .concept{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5rem;border-top:1px dashed var(--line)}
-.concept>div{padding:1.5rem 1.25rem 1rem 0;min-width:0}
-.concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}
+.concept>div{padding:1.5rem 1.25rem 1rem 0;min-width:0;display:flex;flex-direction:column}
+.concept>div+div{padding-left:1.25rem;border-left:1px dashed var(--line)}\n.concept>div>p{margin-bottom:0}\n.audience-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;margin-top:auto;padding-top:1.15rem}\n.audience-flow li{position:relative;min-height:3.2rem;display:grid;place-items:center;text-align:center;background:var(--c);color:#fff;padding:.35rem .25rem;font-size:.72rem;font-weight:700;line-height:1.2}\n.audience-flow li:not(:last-child)::after{content:"→";position:absolute;right:-.48rem;color:var(--c);font-size:1rem;font-weight:900;z-index:1}\n.audience-flow .te{display:block;font-size:.62rem;line-height:1.1;margin-top:.15rem}
 .concept .n{font-family:var(--en);font-weight:700;font-size:3.2rem;line-height:1;color:var(--c)}
 .concept h4{margin:.6rem 0 .5rem;font-size:1.15rem}
 .concept ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem}
@@ -1484,7 +1484,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
     <div class="concept rv">
       <div style="--c:var(--grey)"><div class="n">01</div><h4>為什麼選注音<span class="te">Why Zhuyin</span></h4><ul><li>臺灣獨特的文化符號<span class="te">A cultural symbol unique to Taiwan</span></li><li>具身分認同、文化辨識度<span class="te">Carries identity and cultural recognition</span></li><li>承載百年語言教育歷史<span class="te">A century of language education</span></li></ul></div>
       <div style="--c:var(--teal)"><div class="n">02</div><h4>注音遇到的困境<span class="te">The challenge</span></h4><ul><li>不夠接軌國際<span class="te">Little known internationally</span></li><li>常被視為兒童化、非正式<span class="te">Often seen as childish or informal</span></li><li>缺乏現代視覺美感與生活應用<span class="te">Lacks modern visual appeal and everyday use</span></li></ul></div>
-      <div style="--c:var(--gold)"><div class="n">03</div><h4>目標受眾<span class="te">Audience</span></h4><p>來臺灣的外國旅客，以及對臺灣文化、語言與設計有興趣的人。<span class="te">Visitors to Taiwan, and anyone curious about its culture, language and design.</span></p></div>
+      <div style="--c:var(--gold)"><div class="n">03</div><h4>目標受眾<span class="te">Audience</span></h4><p>來臺灣的外國旅客，以及對臺灣文化、語言與設計有興趣的人。<span class="te">Visitors to Taiwan, and anyone curious about its culture, language and design.</span></p><ol class="audience-flow" aria-label="理解順序"><li>看見注音<span class="te">See Zhuyin</span></li><li>產生好奇<span class="te">Get curious</span></li><li>建立指認與理解<span class="te">Recognise &amp; understand</span></li></ol></div>
       <div style="--c:var(--pink)"><div class="n">04</div><h4>預期成果<span class="te">Goal</span></h4><p>讓旅客在探索臺灣時，有一段「能指認、能互動、能帶走」的注音體驗。<span class="te">Visitors can recognise Zhuyin, play with it and take a piece of the experience home.</span></p></div>
     </div>
     <ul class="goal3 rv">
