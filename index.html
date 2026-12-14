@@ -1915,7 +1915,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/page-flip.js"></script>
 <script src="assets/auth.js?v=4"></script>
-<script src="content.js?v=20261214b"></script>
+<script src="content.js?v=20261214c"></script>
 <script>
 (() => {
 const C = window.BPMF_CONTENT;
@@ -2875,9 +2875,7 @@ C.merch.forEach((p, i) => {
   $('#pSave').onclick = async () => save(await patternBlob());
   $('#pShare').onclick = async () => {
     const blob = await patternBlob(), file = new File([blob], fname(), {type: 'image/png'});
-    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'BOPOMOFO 注音印花', text: '我用名字的注音排了一款臺灣印花！
-My name, as a Zhuyin pattern!
-#BOPOMOFO #注音 #臺灣注音 @bopomofo.ntnu'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: 'BOPOMOFO 注音印花', text: '我用名字的注音排了一款臺灣印花！\nMy name, as a Zhuyin pattern!\n#BOPOMOFO #注音 #臺灣注音 @bopomofo.ntnu'}); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     msg('這個環境不支援直接分享，先幫你存成圖片 · Sharing isn’t supported here, so the image was saved instead'); save(blob);
   };
 
@@ -3074,6 +3072,7 @@ My name, as a Zhuyin pattern!
 
 /* ---------- PATTERN MOTION (video window) ---------- */
 (() => {
+  const C = window.BPMF_CONTENT || {motifs: []};
   const $ = q => document.querySelector(q);
   const N = 6, vids = Array.from({length: N}, (_, k) => ({mp4: `assets/video/anim${k + 1}.mp4`, jpg: `assets/video/anim${k + 1}.jpg`}));
   const strip = $('#mvStrip'), dlg = $('#vdlg'), video = $('#vdVideo'); let cur = 0, last = null;
@@ -3702,9 +3701,7 @@ My name, as a Zhuyin pattern!
   async function viaClaude(text) {
     if (sampler === undefined) sampler = await window.claude.use('sample').catch(() => null);
     if (!sampler) return null;
-    const r = await sampler(`Translate this Traditional Chinese (Taiwan) text into natural English. Reply with the English only, no quotes or notes.
-
-${text}`, {modelTier: 'quick'});
+    const r = await sampler(`Translate this Traditional Chinese (Taiwan) text into natural English. Reply with the English only, no quotes or notes.\n\n${text}`, {modelTier: 'quick'});
     return (r && r.text || '').trim() || null;
   }
   async function viaMyMemory(text) {
