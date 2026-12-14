@@ -490,12 +490,12 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 #pile{padding-block:6rem 4rem}
 .pile-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem}
 .pile{position:relative;width:100%;aspect-ratio:2/1;margin-top:2rem;--k:1}
-.dish{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * var(--k));border:0;padding:0;background:none;cursor:pointer;z-index:var(--z);transform:rotate(var(--r));transition:left .8s var(--ease),top .8s var(--ease),transform .5s var(--spring),filter .3s,opacity .3s}
-.dish img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 10px rgba(57,53,54,.22));pointer-events:none}
+.dish{position:absolute;left:var(--x);top:var(--y);width:calc(var(--w) * var(--k));aspect-ratio:1;border:1px solid rgba(220,219,220,.9);padding:clamp(5px,1vw,10px);background:rgba(255,255,255,.88);cursor:pointer;z-index:var(--z);transform:rotate(var(--r));transition:left .8s var(--ease),top .8s var(--ease),transform .5s var(--spring),filter .3s,opacity .3s,box-shadow .3s}
+.dish img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(57,53,54,.16));pointer-events:none}
 .dish .lbl{position:absolute;left:50%;top:-6px;translate:-50% -100%;white-space:nowrap;background:var(--ink);color:#fff;font-size:.82rem;font-weight:700;padding:.25rem .65rem;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .3s var(--spring);pointer-events:none}
 .dish .lbl b{color:var(--pink);margin-right:.35rem}
 .pile.has-hover .dish{opacity:.55;filter:saturate(.7)}
-.pile .dish:hover,.pile .dish:focus-visible{opacity:1;filter:none;transform:translateY(-16px) rotate(0deg) scale(1.1);z-index:50}
+.pile .dish:hover,.pile .dish:focus-visible{opacity:1;filter:none;transform:translateY(-10px) rotate(0deg) scale(1.06);z-index:50;box-shadow:0 16px 28px -18px rgba(57,53,54,.55)}
 .dish:hover .lbl,.dish:focus-visible .lbl{opacity:1;transform:none}
 .pile.drop .dish{animation:dishDrop .8s var(--spring) backwards;animation-delay:calc(var(--i) * 70ms)}
 @keyframes dishDrop{from{translate:0 -120px;opacity:0}}
@@ -3637,7 +3637,7 @@ C.merch.forEach((p, i) => {
   // words whose second syllable the Ministry of Education dictionary (國語辭典) reads in the neutral tone (輕聲), e.g. 謝謝 ㄒㄧㄝˋ ˙ㄒㄧㄝ
   const MOE_LIGHT = new Set(('謝謝 爸爸 媽媽 哥哥 弟弟 姊姊 姐姐 妹妹 爺爺 奶奶 叔叔 伯伯 舅舅 姑姑 婆婆 公公 太太 寶寶 娃娃 星星 猩猩 '
     + '先生 東西 衣服 朋友 時候 什麼 怎麼 這麼 那麼 多麼 豆腐 葡萄 蘿蔔 玻璃 琵琶 枇杷 狐狸 窗戶 眼睛 耳朵 '
-    + '石頭 木頭 骨頭 饅頭 枕頭 舌頭 指頭 拳頭 喜歡 認識 漂亮 便宜 舒服 清楚 麻煩 熱鬧 地方 關係 意思 告訴 休息 消息 客氣').split(' '));
+    + '石頭 木頭 骨頭 饅頭 枕頭 舌頭 指頭 拳頭 喜歡 認識 便宜 舒服 清楚 麻煩 熱鬧 地方 關係 意思 告訴 休息 消息 客氣').split(' '));
   let lib = null, loading = null;
   function load() { if (lib) return Promise.resolve(lib); if (loading) return loading;
     loading = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/vendor/zhuyin.js'; sc.onload = () => { lib = window.BPMF_PINYIN; res(lib); }; sc.onerror = rej; document.head.appendChild(sc); });
