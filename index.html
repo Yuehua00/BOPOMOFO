@@ -764,7 +764,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:-45px;height:46px
 .vd-box{display:flex;flex-direction:column;align-items:center;gap:.75rem;transform:scale(.94);transition:transform .4s var(--spring)}
 .vdlg.open .vd-box{transform:none}
 .vd-box video{border-radius:16px;height:min(78dvh,calc((100vw - 32px) * 16 / 9));aspect-ratio:9/16;max-width:calc(100vw - 32px);background:#000;box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
-.vd-bar{display:flex;align-items:center;gap:.6rem;color:#fff;font-family:var(--en);font-size:.85rem}
+.vd-bar{display:flex;align-items:center;gap:.6rem;color:#fff;font-family:var(--en);font-size:.85rem}.vd-symbols{font-family:var(--zh);font-size:.92rem;letter-spacing:.08em;color:#fff;background:rgba(255,255,255,.14);padding:.55rem .75rem;border-radius:999px;white-space:nowrap}
 .vd-b{width:42px;height:42px;border:0;border-radius:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;cursor:pointer}
 .vd-b:hover{background:rgba(255,255,255,.26)} .vd-b:active{background:var(--pink)}
 .vd-x{margin-left:.6rem}
@@ -1783,7 +1783,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <div>
         <div class="eyebrow rv">Patterns in motion</div>
         <h2 class="sec rv">印花動起來<small>Bringing patterns to life</small></h2>
-        <p class="lead rv" style="margin-top:.75rem">透過旋轉、位移與重複，讓靜態的注音圖形動起來。六款動態印花，滑過就會播放，點一下可以放大觀看。<span class="te">Rotation, movement and repetition bring static Zhuyin motifs to life. Six animated patterns play as you scroll; tap one to watch it larger.</span></p>
+        <p class="lead rv" style="margin-top:.75rem">讓注音不只被看見，也能動起來。六款動態印花，把旋轉、位移與重複變成一段段視覺節奏；滑過看圖騰展開，點開探索它由哪些注音組成。<span class="te">See Zhuyin move. Six animated patterns turn rotation, shifting and repetition into visual rhythm. Hover to watch a motif unfold, then open it to discover the symbols behind it.</span></p>
       </div>
     </div>
     <div class="mv-strip" id="mvStrip" role="list" aria-label="印花動畫，左右滑動挑一張"></div>
@@ -1801,7 +1801,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <div class="vdlg" id="vdlg" role="dialog" aria-modal="true" aria-label="印花動畫播放" hidden>
   <div class="vd-box">
     <video id="vdVideo" playsinline muted loop autoplay preload="metadata"></video>
-    <div class="vd-bar"><button class="vd-b" id="vdPrev" aria-label="上一支">←</button><span id="vdN">1 / 6</span><button class="vd-b" id="vdNext" aria-label="下一支">→</button><button class="vd-b vd-share" id="vdShare" aria-label="分享這支動畫"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="vd-b vd-x" id="vdClose" aria-label="關閉">✕</button></div>
+    <div class="vd-bar"><button class="vd-b" id="vdPrev" aria-label="上一支">←</button><span id="vdN">1 / 6</span><span class="vd-symbols" id="vdSymbols" aria-live="polite"></span><button class="vd-b" id="vdNext" aria-label="下一支">→</button><button class="vd-b vd-share" id="vdShare" aria-label="分享這支動畫"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="vd-b vd-x" id="vdClose" aria-label="關閉">✕</button></div>
   </div>
 </div>
 
@@ -3069,7 +3069,7 @@ C.merch.forEach((p, i) => {
   const N = 6, vids = Array.from({length: N}, (_, k) => ({mp4: `assets/video/anim${k + 1}.mp4`, jpg: `assets/video/anim${k + 1}.jpg`}));
   const strip = $('#mvStrip'), dlg = $('#vdlg'), video = $('#vdVideo'); let cur = 0, last = null;
   let fanI = 2, dragged = false;
-  vids.forEach((v, k) => { const b = document.createElement('button'); b.className = 'mv-card'; b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', `播放第 ${k + 1} 支印花動畫`);
+  vids.forEach((v, k) => { const b = document.createElement('button'); b.className = 'mv-card'; b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', `播放第 ${k + 1} 支印花動畫，組成符號 ${C.motifs[k]?.letters.join('、') || ''}`);
     b.innerHTML = `<video muted loop playsinline preload="none" poster="${v.jpg}" src="${v.mp4}"></video><span class="pl" aria-hidden="true">⤢</span><span class="no">NO.0${k + 1}</span>`; b.onclick = () => { if (dragged) return; k === fanI ? open(k) : fan(k); }; strip.appendChild(b); });
   // thumbnails play by themselves while they're on screen (and pause off screen to save battery)
   const tio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const vd = e.target; if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) vd.play().catch(() => {}); else vd.pause(); }), {threshold: .25}) : null;
@@ -3090,7 +3090,7 @@ C.merch.forEach((p, i) => {
   addEventListener('pointermove', e => { if (fx === null) return; const dx = e.clientX - fx, step = Math.round(-dx / 70); if (Math.abs(dx) > 8) dragged = true; if (fstart + step !== fanI) fan(fstart + step); });
   addEventListener('pointerup', () => { fx = null; setTimeout(() => dragged = false, 0); });
   strip.addEventListener('dragstart', e => e.preventDefault());
-  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; }
+  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; const letters = C.motifs[cur]?.letters || []; $('#vdSymbols').textContent = `組成符號 ${letters.join(' · ')} · Built from ${letters.join(' · ')}`; }
   function open(k) { last = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('open')); show(k); $('#vdClose').focus(); document.body.style.overflow = 'hidden'; }
   function close() { dlg.classList.remove('open'); video.pause(); setTimeout(() => { dlg.hidden = true; video.removeAttribute('src'); video.load(); }, 250); document.body.style.overflow = ''; last && last.focus && last.focus({preventScroll: true}); }
 
