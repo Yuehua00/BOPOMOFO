@@ -180,7 +180,7 @@ window.BPMF_CONTENT = {
   /* 周邊商品：images 先留空 = 顯示佔位框。之後填入 ["assets/merch/xxx-a.jpg","assets/merch/xxx-b.jpg"] */
   merch: [
     { key: "book", name: "特色讀本", en: "Culture Reader", note: "A5・食景物各 20 篇，共 60 篇・中英日三語", noteEn: "A5 · 60 entries, 20 each on food, scenery & objects · Chinese / English / Japanese", images: ["assets/merch/book-cover.webp", "assets/merch/book-tatung.webp", "assets/merch/book-penghu.webp", "assets/merch/book-bando.webp"] },
-    { key: "charm", name: "注音吊飾", en: "Zhuyin Charm", note: "規格即將公布", noteEn: "Details coming soon", images: [] },
+    { key: "charm", name: "注音吊飾", en: "Zhuyin Charm", note: "以半透明綠色材質呈現注音圖騰，搭配雙鑰匙圈與可拆式符號，讓專屬的注音組合成為每天都能帶著走的文化記號。每組吊飾皆以 BOPOMOFO 的圖形語言製作，把注音從讀本與螢幕延伸到日常。", noteEn: "Translucent green charms turn Zhuyin motifs into a piece of everyday culture. Each set pairs two key rings with detachable symbols, extending BOPOMOFO’s visual language from the reader and screen into something you can carry every day.", images: ["assets/merch/zhuyin-charm.jpg"] },
     { key: "diy", name: "自組飾品", en: "Mix & Match Accessories", note: "規格即將公布", noteEn: "Details coming soon", images: ["assets/merch/diy-1.webp"] },
     { key: "nfc", name: "NFC 明信片", en: "NFC Postcard", note: "感應後連到對應詞彙頁", noteEn: "Tap to open the matching word page", images: ["assets/merch/nfc-1.webp"] },
     { key: "keycap", name: "紓壓鍵盤吊飾", en: "Keycap Fidget Charm", note: "注音鍵帽・按壓紓壓・規格即將公布", noteEn: "Zhuyin keycap · press to unwind · details coming soon", images: [] }
