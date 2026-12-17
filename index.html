@@ -2776,7 +2776,7 @@ C.merch.forEach((p, i) => {
   const vs = p.images.map((s, j) => `<img class="v" src="${s}" alt="${p.name} 視角 ${j + 1}" loading="lazy">`);
   if (vs.length < 1) vs.push(ph(1, '', p.en)); if (vs.length < 2) vs.push(ph(2, '', '<span class="zh-o">情境／細節 · </span>In use / detail'));
   d.innerHTML = `<div class="card" tabindex="0" aria-label="${p.name}，按 Enter 切換視角"><div class="views${vs.length < 2 ? ' one' : ''}">${vs.map(() => '<i></i>').join('')}</div><div class="vw">${vs.join('')}</div></div>
-    <div class="meta"><h3>${p.name}</h3><span class="en">${p.en}</span></div><p class="note">${p.note}${p.noteEn ? `<span class="te">${p.noteEn}</span>` : ''}</p>${p.desc ? `<p class="pdesc">${p.desc}${p.descEn ? `<span class="te">${p.descEn}</span>` : ''}</p>` : ''}`;
+    <div class="meta"><h3>${p.name}</h3><span class="en">${p.en}</span></div><p class="note">${p.note}${p.noteEn ? `<span class="te">${p.noteEn}</span>` : ''}</p>`;
   const card = d.querySelector('.card'), dots = [...d.querySelectorAll('.views i')], imgs = [...d.querySelectorAll('.vw .v')];
   let cur = 0; const set = k => { cur = (k + imgs.length) % imgs.length; imgs.forEach((v, j) => v.classList.toggle('on', j === cur)); dots.forEach((v, j) => v.classList.toggle('on', j === cur)); };
   set(0);
@@ -3006,19 +3006,28 @@ C.merch.forEach((p, i) => {
     wallEl.scrollTo({left: 0}); setTimeout(() => $('#wall').scrollIntoView({behavior: 'smooth'}), 150);
   }
   // the wall drifts slowly by itself; it pauses while someone points at it, touches it, or it is off screen
+  let navHold = 0;   // the ← → buttons pause the drift for a moment, otherwise it cancels their smooth scroll
   (() => { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let hold = false, seen = false, last = 0, acc = 0;
     ['pointerenter', 'touchstart', 'focusin'].forEach(e => wallEl.addEventListener(e, () => hold = true, {passive: true}));
     ['pointerleave', 'touchend', 'focusout'].forEach(e => wallEl.addEventListener(e, () => setTimeout(() => hold = false, 1500), {passive: true}));
     new IntersectionObserver(es => es.forEach(x => seen = x.isIntersecting)).observe(wallEl);
     const tick = now => { const dt = Math.min(50, now - (last || now)); last = now;
-      if (seen && !hold && !document.hidden && wallEl.scrollWidth > wallEl.clientWidth + 4) {
+      if (seen && !hold && now > navHold && !document.hidden && wallEl.scrollWidth > wallEl.clientWidth + 4) {
         wallEl.style.scrollSnapType = 'none';
         acc += dt * .03; if (acc >= 1) { const n = Math.floor(acc); acc -= n; if (wallEl.scrollLeft + wallEl.clientWidth >= wallEl.scrollWidth - 2) wallEl.scrollLeft = 0; else wallEl.scrollLeft += n; }
       } else wallEl.style.scrollSnapType = '';
       requestAnimationFrame(tick); };
     requestAnimationFrame(tick); })();
-  $('#wPrev').onclick = () => wallEl.scrollBy({left: -step(), behavior: 'smooth'});
-  $('#wNext').onclick = () => wallEl.scrollBy({left: step(), behavior: 'smooth'});
+  // ← → step one card; past either end they wrap around to the other end
+  const wallGo = dir => {
+    navHold = performance.now() + 4000; wallEl.style.scrollSnapType = '';
+    const max = wallEl.scrollWidth - wallEl.clientWidth, x = wallEl.scrollLeft;
+    if (max <= 2) return;
+    const to = dir > 0 ? (x >= max - 2 ? 0 : Math.min(max, x + step())) : (x <= 2 ? max : Math.max(0, x - step()));
+    wallEl.scrollTo({left: to, behavior: 'smooth'});
+  };
+  $('#wPrev').onclick = () => wallGo(-1);
+  $('#wNext').onclick = () => wallGo(1);
   let removeMine = async function (id) {
     if (!db || !myId) return;
     const next = mine.filter(w => w.a !== id);
@@ -3088,9 +3097,11 @@ C.merch.forEach((p, i) => {
   const C = window.BPMF_CONTENT || {motifs: []};
   const $ = q => document.querySelector(q);
   const N = 6, vids = Array.from({length: N}, (_, k) => ({mp4: `assets/video/anim${k + 1}.mp4`, jpg: `assets/video/anim${k + 1}.jpg`}));
+  // which symbols each animation (anim1–anim6) is built from — the videos don't follow the nine-motif order
+  const MV_LETTERS = [['ㄍ', 'ㄑ'], ['ㄛ', 'ㄜ'], ['ㄆ', 'ㄨ', 'ㄡ'], ['ㄊ', 'ㄙ'], ['ㄎ', 'ㄋ'], ['ㄅ', 'ㄉ', 'ㄌ']];
   const strip = $('#mvStrip'), dlg = $('#vdlg'), video = $('#vdVideo'); let cur = 0, last = null;
   let fanI = 2, dragged = false;
-  vids.forEach((v, k) => { const b = document.createElement('button'); b.className = 'mv-card'; b.style.setProperty('--poster', `url("${v.jpg}")`); b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', `播放第 ${k + 1} 支印花動畫，組成符號 ${C.motifs[k]?.letters.join('、') || ''}`);
+  vids.forEach((v, k) => { const b = document.createElement('button'); b.className = 'mv-card'; b.style.setProperty('--poster', `url("${v.jpg}")`); b.setAttribute('role', 'listitem'); b.setAttribute('aria-label', `播放第 ${k + 1} 支印花動畫，組成符號 ${MV_LETTERS[k].join('、')}`);
     b.innerHTML = `<video muted loop playsinline preload="none" poster="${v.jpg}" src="${v.mp4}"></video><span class="pl" aria-hidden="true">⤢</span><span class="no">NO.0${k + 1}</span>`; b.onclick = () => { if (dragged) return; k === fanI ? open(k) : fan(k); }; strip.appendChild(b); });
   // thumbnails play by themselves while they're on screen (and pause off screen to save battery)
   const tio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const vd = e.target; if (e.isIntersecting && !matchMedia('(prefers-reduced-motion: reduce)').matches) vd.play().catch(() => {}); else vd.pause(); }), {threshold: .25}) : null;
@@ -3111,7 +3122,7 @@ C.merch.forEach((p, i) => {
   addEventListener('pointermove', e => { if (fx === null) return; const dx = e.clientX - fx, step = Math.round(-dx / 70); if (Math.abs(dx) > 8) dragged = true; if (fstart + step !== fanI) fan(fstart + step); });
   addEventListener('pointerup', () => { fx = null; setTimeout(() => dragged = false, 0); });
   strip.addEventListener('dragstart', e => e.preventDefault());
-  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.load(); video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; const letters = C.motifs[cur]?.letters || []; $('#vdSymbols').textContent = `組成符號 ${letters.join(' · ')} · Built from ${letters.join(' · ')}`; }
+  function show(k) { cur = (k + N) % N; video.src = vids[cur].mp4; video.poster = vids[cur].jpg; video.load(); video.play().catch(() => {}); $('#vdN').textContent = `${cur + 1} / ${N}`; const letters = MV_LETTERS[cur]; $('#vdSymbols').textContent = `組成符號 ${letters.join(' · ')} · Built from ${letters.join(' · ')}`; }
   function open(k) { last = document.activeElement; dlg.hidden = false; requestAnimationFrame(() => dlg.classList.add('open')); show(k); $('#vdClose').focus(); document.body.style.overflow = 'hidden'; }
   function close() { dlg.classList.remove('open'); video.pause(); setTimeout(() => { dlg.hidden = true; video.removeAttribute('src'); video.load(); }, 250); document.body.style.overflow = ''; last && last.focus && last.focus({preventScroll: true}); }
 
