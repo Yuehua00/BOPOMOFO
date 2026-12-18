@@ -665,6 +665,8 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .prod h3{margin:0;font-size:1.2rem}
 .prod .meta .en{font-size:.8rem;color:var(--muted)}
 .prod .note{font-size:.82rem;color:var(--muted);margin:.2rem 0 0}
+.prod .pline{margin:.45rem 0 0;font-size:.9rem;line-height:1.6;color:var(--ink)}
+.prod .pline .te{display:block;font-size:.78rem;color:var(--muted)}
 .prod .pdesc{margin:.55rem 0 0;font-size:.88rem;line-height:1.75;color:var(--ink);text-align:justify}
 .prod .pdesc .te{display:block;margin-top:.35rem;font-size:.78rem;line-height:1.6;color:var(--muted)}
 .prod .views{position:absolute;right:.6rem;top:.6rem;display:flex;gap:4px;z-index:2}
@@ -1918,7 +1920,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/page-flip.js"></script>
 <script src="assets/auth.js?v=4"></script>
-<script src="content.js?v=20261218b"></script>
+<script src="content.js?v=20261218d"></script>
 <script>
 (() => {
 const C = window.BPMF_CONTENT;
@@ -2777,9 +2779,9 @@ C.merch.forEach((p, i) => {
   // views: every photo given, padded with placeholders up to two (shot 1 / in-use detail)
   const ph = (k, t, sub) => `<div class="ph v"><div class="t"><b>商品照即將公開<span class="te">Photos coming soon</span></b>${sub}</div></div>`;
   const vs = p.images.map((s, j) => `<img class="v" src="${s}" alt="${p.name} 視角 ${j + 1}" loading="lazy">`);
-  if (vs.length < 1) vs.push(ph(1, '', p.en)); if (vs.length < 2) vs.push(ph(2, '', '<span class="zh-o">情境／細節 · </span>In use / detail'));
+  if (vs.length < 1) vs.push(ph(1, '', p.en)); if (vs.length < 2 && !p.images.length) vs.push(ph(2, '', '<span class="zh-o">情境／細節 · </span>In use / detail'));   // one real photo is shown on its own
   d.innerHTML = `<div class="card" tabindex="0" aria-label="${p.name}，按 Enter 切換視角"><div class="views${vs.length < 2 ? ' one' : ''}">${vs.map(() => '<i></i>').join('')}</div><div class="vw">${vs.join('')}</div></div>
-    <div class="meta"><h3>${p.name}</h3><span class="en">${p.en}</span></div><p class="note">${p.note}${p.noteEn ? `<span class="te">${p.noteEn}</span>` : ''}</p>`;
+    <div class="meta"><h3>${p.name}</h3><span class="en">${p.en}</span></div>${p.line ? `<p class="pline">${p.line}${p.lineEn ? `<span class="te">${p.lineEn}</span>` : ''}</p>` : ''}<p class="note">${p.note}${p.noteEn ? `<span class="te">${p.noteEn}</span>` : ''}</p>`;
   const card = d.querySelector('.card'), dots = [...d.querySelectorAll('.views i')], imgs = [...d.querySelectorAll('.vw .v')];
   let cur = 0; const set = k => { cur = (k + imgs.length) % imgs.length; imgs.forEach((v, j) => v.classList.toggle('on', j === cur)); dots.forEach((v, j) => v.classList.toggle('on', j === cur)); };
   set(0);
