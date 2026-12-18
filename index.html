@@ -1204,6 +1204,17 @@ main{overflow-x:clip}
 .nm-zy small{flex-basis:100%;font-size:.72rem;color:var(--muted);line-height:1.35}
 .pv-print{width:100%;justify-content:center;text-align:center;margin-top:.4rem}
 .pv-print .te{color:rgba(255,255,255,.75)}
+/* iPhone / iPad print window: preview + PDF / JPG */
+.prdlg{position:fixed;inset:0;z-index:95;background:rgba(20,18,19,.82);display:grid;place-items:center;padding:16px;overflow:auto}
+.pr-box{position:relative;background:#fff;color:var(--ink);width:min(100%,400px);padding:1.5rem 1.25rem 1.25rem;text-align:center}
+.pr-box h3{margin:0 2rem .9rem;font-size:1.15rem}
+.pr-box .te{display:block;font-size:.78rem;font-weight:400}
+.pr-box h3 .te,.pr-box p .te{color:var(--muted)}
+.pr-box img{display:block;margin:0 auto;max-width:100%;max-height:46vh;max-height:46dvh;box-shadow:0 0 0 1px var(--line),0 14px 28px -18px rgba(57,53,54,.5);-webkit-touch-callout:default}
+.pr-box p{margin:.9rem 0;font-size:.88rem;line-height:1.6}
+.pr-acts{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.pr-acts button{width:100%;margin:0;justify-content:center;text-align:center}
+.pr-x{position:absolute;top:.5rem;right:.5rem;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:1.1rem;cursor:pointer}
 #printSheet{display:none}
 @media print{
   html,body{background:#fff!important;margin:0!important;padding:0!important}
@@ -2903,7 +2914,7 @@ C.merch.forEach((p, i) => {
   const PAPERS = {'4x6': [101.6, 152.4, '4in 6in'], '5x7': [127, 177.8, '5in 7in'], '3x5': [89, 127, '89mm 127mm'], a5: [148, 210, 'A5'], a6: [105, 148, 'A6'], a4: [210, 297, 'A4']};
   const PAPER = PAPERS[(new URLSearchParams(location.search).get('paper') || '').toLowerCase()] || PAPERS.a6;
   const loadImg = src => new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
-  async function sheetBlob() {
+  async function sheetBlob(type = 'image/png', quality) {
     const px = mm => Math.round(mm / 25.4 * 300), W = px(PAPER[0]), H = px(PAPER[1]);
     const M = px(6), capH = Math.round(W * .36), pw = W - 2 * M;   // 6 mm white edge: this printer can't print borderless
     const name = window.__bpmfName && window.__bpmfName();
@@ -2953,7 +2964,47 @@ C.merch.forEach((p, i) => {
     const d = new Date();
     x.globalAlpha = .7; x.fillStyle = '#929399'; x.textAlign = 'center'; x.font = `400 ${capH * .055}px Lato, ${zh}`;   // caption 30% lighter
     x.fillText(`臺灣注音印花 · @bopomofo.ntnu · ${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`, W / 2, y);
-    return new Promise(r => c.toBlob(r, 'image/png'));
+    return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('no image')), type, quality));
+  }
+  // iPhone / iPad: window.print() is unreliable there (blocked once the tap has expired, or a blank page), so the card is
+  // made into real files first; a second, fresh tap hands the PDF or JPG to the iOS share sheet (Print, Save to Files, Save Image)
+  const isIOS = () => /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  // a one-page PDF at the exact paper size, with the JPEG placed edge to edge
+  async function jpegToPdf(jpg) {
+    const bytes = new Uint8Array(await jpg.arrayBuffer()), pt = mm => (mm / 25.4 * 72).toFixed(2), px = mm => Math.round(mm / 25.4 * 300);
+    const w = pt(PAPER[0]), h = pt(PAPER[1]), draw = `q ${w} 0 0 ${h} 0 0 cm /Im0 Do Q`, enc = new TextEncoder(), parts = [], at = []; let len = 0;
+    const put = d => { const b = typeof d === 'string' ? enc.encode(d) : d; parts.push(b); len += b.length; };
+    const obj = (n, ...body) => { at[n] = len; put(`${n} 0 obj\n`); body.forEach(put); put('\nendobj\n'); };
+    put('%PDF-1.4\n');
+    obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+    obj(2, '<< /Type /Pages /Kids [3 0 R] /Count 1 >>');
+    obj(3, `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${w} ${h}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`);
+    obj(4, `<< /Type /XObject /Subtype /Image /Width ${px(PAPER[0])} /Height ${px(PAPER[1])} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${bytes.length} >>\nstream\n`, bytes, '\nendstream');
+    obj(5, `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`);
+    const xref = len;
+    put(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map(n => String(at[n]).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+    return new Blob(parts, {type: 'application/pdf'});
+  }
+  async function iosPrint() {
+    const jpg = await sheetBlob('image/jpeg', .94), pdf = await jpegToPdf(jpg), base = fname().replace(/\.png$/, '');
+    const files = {pdf: new File([pdf], base + '.pdf', {type: 'application/pdf'}), jpg: new File([jpg], base + '.jpg', {type: 'image/jpeg'})};
+    const url = URL.createObjectURL(jpg), back = document.activeElement, dlg = document.createElement('div');
+    dlg.className = 'prdlg'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'prT');
+    dlg.innerHTML = `<div class="pr-box"><button class="pr-x" type="button" aria-label="關閉 Close">✕</button>
+      <h3 id="prT">列印我的注音印花<span class="te">Print my Zhuyin pattern</span></h3>
+      <img src="${url}" alt="注音印花列印預覽">
+      <p>點下面的按鈕，在跳出的選單選「列印」，或儲存下來。<span class="te">Tap a button, then choose Print or save it from the menu.</span></p>
+      <div class="pr-acts"><button class="btn" type="button" data-f="pdf"><span>PDF 列印<span class="te">Print / save PDF</span></span></button><button class="sbtn" type="button" data-f="jpg">JPG 圖片<span class="te">Print / save JPG</span></button></div></div>`;
+    const key = e => { if (e.key === 'Escape') close(); };
+    const close = () => { removeEventListener('keydown', key); dlg.remove(); document.body.style.overflow = ''; setTimeout(() => URL.revokeObjectURL(url), 1000); back && back.focus && back.focus({preventScroll: true}); };
+    dlg.addEventListener('click', async e => {
+      if (e.target === dlg || e.target.closest('.pr-x')) { close(); return; }
+      const b = e.target.closest('[data-f]'); if (!b) return;
+      const file = files[b.dataset.f];
+      try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file]}); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+      const u = URL.createObjectURL(file), a = document.createElement('a'); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);   // no share sheet: plain download
+    });
+    addEventListener('keydown', key); document.body.appendChild(dlg); document.body.style.overflow = 'hidden'; dlg.querySelector('[data-f]').focus({preventScroll: true});
   }
   let printing = false;
   $('#pPrint').onclick = async () => {
@@ -2961,6 +3012,10 @@ C.merch.forEach((p, i) => {
     let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
     if (framed) { msg('這個預覽畫面不能列印，請用瀏覽器開啟 yuehua00.github.io/BOPOMOFO 再按一次 · Printing isn’t available in this preview — open the site in your browser', 'err'); return; }
     printing = true; msg('準備列印… · Preparing the print…');
+    if (isIOS()) {
+      try { await iosPrint(); msg(''); } catch (e) { msg('列印失敗，請再試一次 · Couldn’t print, please try again', 'err'); }
+      printing = false; return;
+    }
     try {
       const url = URL.createObjectURL(await sheetBlob());
       let sheet = document.getElementById('printSheet');
