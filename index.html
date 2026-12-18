@@ -1250,6 +1250,23 @@ main{overflow-x:clip}
 .st-tip{margin:-.3rem 0 .6rem;font-size:.8rem;color:var(--muted);line-height:1.4}
 @media (max-width:600px){.lab-steps{gap:.25rem}.lab-steps a{flex-direction:column;gap:.25rem;padding:.5rem .2rem;text-align:center;font-size:.72rem}.lab-steps .ti{display:none}}
 @media (prefers-reduced-motion:reduce){.st-h.now i{animation:none}}
+/* computers: three sections side by side — arrange (1, 2) | live preview, stays in view | colour, size, finish (3, 4, 5) */
+@media (min-width:1000px){
+  .lab{grid-template-columns:minmax(0,1fr) minmax(0,2.05fr);gap:clamp(1rem,1.8vw,1.75rem);align-items:stretch}
+  .lab>.panel{padding:clamp(1rem,1.4vw,1.25rem)}
+  .lab>.panel.pv{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:inherit;padding:0;background:none}
+  .lab #pv{grid-column:1;grid-row:1;align-self:start;top:88px}
+  .lab .stamp{grid-column:1;grid-row:1;top:170px}
+  .lab .pv-ctl{grid-column:2;grid-row:1;min-width:0;padding:clamp(1rem,1.4vw,1.25rem);background:rgba(255,255,255,.55)}
+  .lab .pv-ctl>.st-h:first-child{margin-top:0}
+  .lab .pv-ctl>.st-h:not(:first-child){margin-top:2.2rem}
+  .lab .ed-ctl{grid-template-columns:repeat(3,1fr)}
+  .lab .palette{max-height:none;overflow:visible}
+  .lab .pickers{gap:.2rem}.lab .pk{gap:.5rem;padding-right:.35rem}.lab .pk-swap{width:26px}
+  .lab .motif-pick{grid-template-columns:repeat(5,1fr)}
+  .lab .pv-acts{grid-template-columns:1fr 1fr}
+  .lab .pv-acts .btn{grid-column:1/-1;order:9}
+}
 
 /* ---------- INTRO (2s): symbols 0–.8s → wordmark .8–1.5s → curtain lifts 1.5–2s ---------- */
 .intro{position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center;cursor:pointer;animation:inLift .5s cubic-bezier(.7,0,.2,1) 1.5s forwards}
@@ -1753,6 +1770,8 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
       <div class="panel pv">
         <canvas id="pv" aria-label="印花預覽"></canvas>
         <div class="pv-tabs" id="pvTabs"></div>
+        <div class="stamp" id="stamp" aria-hidden="true"><span>BOPOMOFO<b>已儲存</b><i class="en2">SAVED</i></span></div>
+        <div class="pv-ctl">
         <div class="st-h" id="step3"><i>3</i><span><b>幫它配色</b><span class="ti">Pick the colours</span></span></div>
         <p class="st-tip">點色塊可任選顏色，或直接用下面的快速配色<span class="ti">Tap a swatch for any colour, or use a preset below</span></p>
         <div class="pickers">
@@ -1767,7 +1786,6 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <div class="range"><span style="font-size:.8rem">小<span class="ti">S</span></span><input type="range" id="scale" min="40" max="200" value="96" aria-label="圖案大小"><span style="font-size:.8rem">大<span class="ti">L</span></span></div>
         <span class="lbl">單位間距<span class="ti">Spacing</span></span>
         <div class="range"><span style="font-size:.8rem">窄<span class="ti">Tight</span></span><input type="range" id="gap" min="60" max="180" value="100" aria-label="單位間距"><span style="font-size:.8rem">寬<span class="ti">Loose</span></span></div>
-        <div class="stamp" id="stamp" aria-hidden="true"><span>BOPOMOFO<b>已儲存</b><i class="en2">SAVED</i></span></div>
         <div class="st-h" id="step5"><i>5</i><span><b>完成！存下來或分享</b><span class="ti">Save or share it</span></span></div>
         <div class="pv-acts">
           <button class="sbtn" id="pSave" type="button">儲存圖片<span class="te">Save</span></button>
@@ -1779,6 +1797,7 @@ html.en .shopcta h3 small{margin:0;font-size:clamp(1.6rem,4.2vw,2.3rem);font-wei
         <p class="pv-msg" id="pMsg" aria-live="polite"></p>
         <p class="pv-note">商品為模擬示意，實際印刷效果以成品為準。<span class="te">Mock-ups for illustration; actual prints may vary.</span></p>
         <div class="favs" id="favs" hidden><span class="lbl">我的印花收藏<span class="ti">My saved patterns · tap to open</span></span><div class="fav-row" id="favRow"></div></div>
+        </div>
       </div>
     </div>
   </div>
