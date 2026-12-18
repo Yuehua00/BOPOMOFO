@@ -452,7 +452,7 @@ html.en .goal3 p{font-size:0}html.en .goal3 p .te{font-size:.85rem;color:var(--i
 .dr-img img{width:100%;border:0;cursor:zoom-in;box-shadow:0 8px 20px -10px rgba(57,53,54,.3)}
 .dr-illus{margin-top:2rem;display:grid;place-items:center;padding:.5rem 1rem;background:none}
 .dr-illus{flex-direction:column}
-.vars{display:flex;gap:.6rem;margin-top:1rem}
+.vars{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1rem;max-width:calc(4 * 56px + 3 * .6rem)}   /* many colours wrap into rows of 4 instead of running off the drawer */
 /* variants: small illustration thumbnails, the chosen one gets the same colour underline as the other tabs */
 .var{position:relative;width:56px;height:56px;border:0;background:none;padding:0 0 6px;cursor:pointer;opacity:.45;transition:opacity .25s,transform .25s var(--spring)}
 .var img{width:100%;height:100%;object-fit:contain;display:block}
@@ -2212,7 +2212,7 @@ function openDrawer(ci, ii) {
   drBody.innerHTML = `
     <div class="dr-hero"><div class="dr-z">${it.z}</div><div>${bpmfTitle(it)}<div class="py">${(it.zhuyin || '').trim().split(/\s+/).map(zy2py).join(' ')}</div><div class="e">${it.en || ''}</div></div></div>
     <div class="dr-txt">${it.zh ? `<p>${it.zh}</p><p class="en">${it.enDesc || ''}</p>` : `<p style="color:var(--muted)">${ci === 3 ? '這件插畫收錄在「挑一樣臺灣味」，文化介紹即將公開。<span class="te">Part of the illustration pile — story coming soon.</span>' : `此詞彙已列入「${c.glyph}」詞彙表，文化介紹與插畫即將公開。<span class="te">Listed under ${c.en}; story and illustration coming soon.</span>`}</p>`}</div>
-    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" style="width:calc(min(80%,300px) * ${illusShrink(it.illustration)})" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : `<div class="dr-slot"><div class="ph"><div><b>插畫待補<span class="eno">Illustration coming soon</span></b><span class="zh-o">Illustration coming soon<br>${it.word}</span></div></div></div>`}
+    ${it.illustration ? `<div class="dr-illus"><img id="drIllus" src="${it.illustration}" alt="${it.word} 插畫">${it.variants ? `<div class="vars" role="group" aria-label="款式">${it.variants.map((v, k) => `<button class="var${k ? '' : ' on'}" data-var="${k}" style="--vc:${v.c}" aria-label="${v.name}" title="${v.name}"><img src="${v.img}" alt="" loading="lazy"></button>`).join('')}</div><p class="var-name" id="varName">${it.variants[0].name}${it.variants[0].en ? `<span class="ti">${it.variants[0].en}</span>` : ''}</p>` : ''}</div>` : `<div class="dr-slot"><div class="ph"><div><b>插畫待補<span class="eno">Illustration coming soon</span></b><span class="zh-o">Illustration coming soon<br>${it.word}</span></div></div></div>`}
     <div class="dr-spread">${it.featured
       ? `<div class="sp">${[it.page, it.page + 1].map(pg => `<img src="assets/book/${String(pg).padStart(2,'0')}.jpg" alt="${it.word} 讀本第 ${pg} 頁" data-page="${it.page}" title="點擊放大" onerror="this.remove()">`).join('')}</div><p class="cap">讀本跨頁<span class="te">Book spread · tap to zoom</span></p>`
       : `<div class="ph"><div><b>跨頁設計即將公開<span class="eno">Book spread coming soon</span></b><span class="zh-o">Book spread coming soon<br>${it.word}</span></div></div>`}</div>
@@ -2273,7 +2273,7 @@ function buildSpots() {   // phone: 4 per row; tablet/desktop: 6 per row
   }
 }
 buildSpots();
-// illustrations that fill their whole canvas and read too large next to the rest: drawn smaller in the heap and the drawer
+// illustrations that fill their whole canvas and read too large next to the rest: drawn smaller in the heap
 const SHRINK = {'slip-': .8, 'tiandeng-': .8};
 function illusShrink(src) { const f = (src || '').split('/').pop(); for (const k in SHRINK) if (f.startsWith(k)) return SHRINK[k]; return 1; }
 const TALL = {qingwa:.55, 'mango-cup':.72, opera:.8, qianliyan:.78, lantern:.85, tiandeng:.82, 'dgq-':.8, azalea:.9, slip:.75, tuoluo:.75, kendama:.75, zhuchan:.8, 'scoop-':.8, tao:.62, potlid:.8, tatung:.85, flyingfish:.9};
